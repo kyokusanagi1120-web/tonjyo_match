@@ -280,6 +280,2026 @@
       border-radius: var(--radius-sm);
       background: #FFFDFB;
       padding: 8px 12px;
+      font-size: 16px;
+      outline: none;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(200, 109, 45, 0.14);
+      background: #fff;
+    }
+    .textarea { min-height: 76px; resize: vertical; }
+
+    /* Segmented Control (西元 / 民國) */
+    .cal-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+    .cal-btn {
+      min-height: 44px;
+      border: none;
+      background: transparent;
+      border-radius: 9px;
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .cal-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(200, 109, 45, 0.28);
+    }
+
+    .dob-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .dob-year-row {
+      width: 100%;
+    }
+    .dob-hint {
+      margin-top: 8px;
+      background: var(--surface-soft);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 13px;
+      color: var(--text);
+    }
+    .minor-warn {
+      margin-top: 6px;
+      background: var(--red-bg);
+      border: 1px solid var(--red-border);
+      color: var(--red);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .smart-tip {
+      margin-top: 6px;
+      font-size: 12.5px;
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    /* Mode Switch */
+    .mode-switch {
+      display: inline-flex;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .mode-btn {
+      min-height: 38px;
+      border: none;
+      background: transparent;
+      border-radius: 8px;
+      padding: 4px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .mode-btn.active {
+      background: var(--surface);
+      color: var(--primary-dark);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+
+    /* Choice Pills */
+    .choice-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .choice-btn {
+      min-height: 44px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .choice-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* Result Banner */
+    .result-banner {
+      border-radius: 14px;
+      padding: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      border: 1.5px solid transparent;
+    }
+    .result-banner.green { background: var(--green-bg); border-color: var(--green-border); color: var(--green); }
+    .result-banner.yellow { background: var(--yellow-bg); border-color: var(--yellow-border); color: var(--yellow); }
+    .result-banner.red { background: var(--red-bg); border-color: var(--red-border); color: var(--red); }
+    .score-circle {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      background: #fff;
+      border: 3px solid currentColor;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.07);
+    }
+    .score-circle .num { font-size: 27px; font-weight: 900; line-height: 1; }
+    .score-circle .lbl { font-size: 11px; font-weight: 800; }
+
+    /* Grids */
+    .two-col { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 680px) { .two-col { grid-template-columns: 1fr 1fr; } }
+
+    .info-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .info-box h4 { margin: 0 0 4px; font-size: 14px; font-weight: 800; }
+    .info-box p, .info-box ul { margin: 0; font-size: 14px; }
+    .info-box ul { padding-left: 18px; }
+
+    .cta-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    @media (min-width: 600px) {
+      .cta-grid { grid-template-columns: 1.2fr 1.2fr 0.8fr; }
+    }
+
+    /* Fold (details) */
+    details.fold {
+      margin-top: 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #FFFDFB;
+      overflow: hidden;
+    }
+    details.fold summary {
+      min-height: 46px;
+      padding: 10px 14px;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--surface-soft);
+      color: var(--primary-dark);
+    }
+    details.fold summary::-webkit-details-marker { display: none; }
+    details.fold .fold-body { padding: 14px; }
+
+    /* House SVG */
+    .house-wrap { display: flex; justify-content: center; }
+    .house-svg { width: 100%; max-width: 310px; height: auto; display: block; }
+
+    /* Spectrum */
+    .spec-row { margin-bottom: 10px; }
+    .spec-head { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+    .spec-track { position: relative; height: 12px; background: #EAE2D6; border-radius: 999px; }
+    .spec-dot {
+      position: absolute; top: 50%; transform: translate(-50%, -50%);
+      width: 14px; height: 14px; border-radius: 50%;
+      border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.28);
+    }
+    .spec-dot.boss { background: var(--primary); z-index: 2; }
+    .spec-dot.cand { background: var(--green); z-index: 3; width: 12px; height: 12px; }
+
+    /* Sub-tabs inside 比較與儲存 */
+    .seg-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 4px;
+      gap: 4px;
+      margin-bottom: 14px;
+    }
+    .seg-btn {
+      min-height: 44px;
+      border: none;
+      background: transparent;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--primary-dark);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    /* Compare Cards (Horizontal scroll on mobile) */
+    .cmp-scroll {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .cmp-card {
+      min-width: 248px;
+      flex: 1 0 248px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+    .cmp-card.green { border-top: 5px solid var(--green); }
+    .cmp-card.yellow { border-top: 5px solid var(--yellow); }
+    .cmp-card.red { border-top: 5px solid var(--red); }
+
+    /* Saved Cards */
+    .saved-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+    .saved-card + .saved-card { margin-top: 10px; }
+    .saved-card.green { border-left-color: var(--green); }
+    .saved-card.yellow { border-left-color: var(--yellow); }
+    .saved-card.red { border-left-color: var(--red); }
+
+    /* Atlas 3x3 */
+    .atlas-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .atlas-tile {
+      min-height: 76px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 8px 4px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-weight: 800;
+      font-size: 13px;
+    }
+    .atlas-tile .em { font-size: 22px; }
+    .atlas-tile.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* Callout & Empty */
+    .callout {
+      border-radius: 12px;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 14px;
+    }
+    .callout.green { background: var(--green-bg); border-color: var(--green-border); }
+    .callout.yellow { background: var(--yellow-bg); border-color: var(--yellow-border); }
+    .callout.red { background: var(--red-bg); border-color: var(--red-border); }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 18px;
+      background: var(--surface);
+      border: 1.5px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(20, 22, 26, 0.56);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    @media (min-width: 700px) {
+      .modal-backdrop { align-items: center; padding: 20px; }
+    }
+    .modal {
+      background: var(--surface);
+      width: 100%;
+      max-width: 600px;
+      max-height: 92vh;
+      border-radius: 20px 20px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+    @media (min-width: 700px) { .modal { border-radius: 20px; } }
+    .modal-head {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #FFFDF9;
+    }
+    .modal-body { padding: 16px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    .close-x {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 20px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: calc(76px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1F242B;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      z-index: 120;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: var(--shadow-lg);
+      white-space: nowrap;
+    }
+    .toast button {
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <div class="brand-title">🍜 豚將拉麵岡山店・配對小幫手</div>
+        <div class="brand-sub">支援西元／民國雙制・100% 離線可用</div>
+      </div>
+      <button type="button" class="btn btn-primary btn-sm" id="btnDownloadOffline">⬇️ 下載離線版</button>
+    </div>
+  </header>
+
+  <!-- 3 Main Tabs -->
+  <nav class="nav-bar" aria-label="主導覽">
+    <button type="button" class="nav-btn active" data-tab="match">
+      <span class="ico">⚡</span><span>快速配對</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="compare">
+      <span class="ico">⚖️</span><span>比較與儲存</span>
+      <span class="nav-badge hidden" id="navBadge">0</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="atlas">
+      <span class="ico">📖</span><span>1～9 號圖鑑</span>
+    </button>
+  </nav>
+
+  <main class="container">
+    <section id="tab-match" class="tab-panel"></section>
+    <section id="tab-compare" class="tab-panel hidden"></section>
+    <section id="tab-atlas" class="tab-panel hidden"></section>
+  </main>
+
+  <div id="modalRoot"></div>
+  <input type="file" id="jsonImportInput" accept=".json,application/json" class="hidden" />
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================
+       * 1. Storage 鍵值（完整保留空白名單相容性）
+       * ========================================================= */
+      const STORAGE_KEY = 'tonjyo_match_v2_empty';
+      const CAL_MODE_KEY = 'tonjyo_cal_mode';
+
+      const BOSS = {
+        name: '黃聖晏',
+        shop: '豚將拉麵岡山店',
+        year: 1988,
+        month: 11,
+        day: 20
+      };
+
+      const STATUS_OPTS = ['考慮中', '已邀面試', '錄取', '暫不考慮'];
+      const EXP_OPTS = ['無經驗但肯學', '有餐飲經驗', '內場煮麵熟手'];
+      const SHIFT_OPTS = ['早班', '晚班', '假日', '彈性'];
+      const COMMUTE_OPTS = ['10分鐘內', '10～25分鐘', '25分鐘以上'];
+
+      /* =========================================================
+       * 2. 1～9 號人完整課程資料庫（拉麵店白話版）
+       * ========================================================= */
+      const NUM_DB = {
+        1: {
+          num: 1, name: '白板筆', emoji: '🖊️',
+          keyword: '創意與領導力',
+          quote: '我是先鋒，目標確定就往前衝。',
+          axis: { rational: 70, emotional: 30, efficiency: 80, flexible: 20, self: 80, others: 20 },
+          comp: [2, 4, 6],
+          harm: [3, 5, 8],
+          high: '果斷有擔當、主動解決問題、效率極快，能獨立把一區顧好。',
+          low: '固執己見、急躁覺得別人太慢，容易自己硬扛。',
+          roles: ['煮麵主力', '獨立收尾', '活動執行'],
+          bossTip: '3 號店長給他「目標和完成時間」就好，別盯每個小步驟。肯定他的速度，他會自動把站點扛起來！',
+          interviewQ: '過去打工或社團裡，有沒有哪件事是你主動想出更快更好的做法？'
+        },
+        2: {
+          num: 2, name: '便利貼', emoji: '🗒️',
+          keyword: '人際協調與和諧',
+          quote: '大家相處舒服、互相幫忙最重要。',
+          axis: { rational: 30, emotional: 70, efficiency: 40, flexible: 60, self: 80, others: 20 },
+          comp: [1, 4, 8],
+          harm: [3, 6, 9],
+          high: '親切溫暖、很會察覺客人與夥伴情緒，是團隊最棒的黏著劑。',
+          low: '容易委屈吞忍、忙不過來也不敢說，被兇會直接當機。',
+          roles: ['外場帶位', '收銀招呼', '內外場協調'],
+          bossTip: '跟 3 號店長天生互補！尖峰忙亂時語氣放軟一點，私下多問一句「今天累不累？」，他會是最忠心的左右手。',
+          interviewQ: '如果尖峰時段很忙、同事語氣有點急，你通常會怎麼調適或反應？'
+        },
+        3: {
+          num: 3, name: '簡報筆', emoji: '🎤',
+          keyword: '表達與行動力',
+          quote: '跟著我一起動起來，熱情有掌聲！',
+          axis: { rational: 40, emotional: 60, efficiency: 80, flexible: 20, self: 35, others: 65 },
+          comp: [2, 4, 7],
+          harm: [1, 5, 9],
+          high: '招牌招呼聲宏亮、帶動氣氛超強、點子多又立刻行動。',
+          low: '有時太心急忘了小細節、情緒寫在臉上、講話太快。',
+          roles: ['外場喊單', '尖峰帶氣氛', '店內宣傳'],
+          bossTip: '兩個 3 號店長與員工同頻衝勁強，但尖峰要先把「誰顧喊單、誰顧收銀」劃分清楚，才不會一起急。',
+          interviewQ: '如果現場很忙又要兼顧招呼和桌面清潔，你會怎麼排順序？'
+        },
+        4: {
+          num: 4, name: '資料夾', emoji: '🗂️',
+          keyword: '規則實踐與 SOP',
+          quote: '照步驟做、按標準來，最安全可靠。',
+          axis: { rational: 75, emotional: 25, efficiency: 75, flexible: 25, self: 45, others: 55 },
+          comp: [1, 3, 5],
+          harm: [2, 6, 8],
+          high: '守時守規矩、備料精準、清潔徹底，給店長滿滿安心感。',
+          low: '非常不喜歡臨時改流程或沒標準答案，突發混亂容易緊張。',
+          roles: ['備料切菜', '庫存盤點', '精準煮麵', '收銀核帳'],
+          bossTip: '3 號店長的黃金神隊友！提前把 SOP 清單講清楚、別臨時亂改步驟，他穩下來就是你的定海神針。',
+          interviewQ: '你喜歡照著明確的步驟把事情學熟，還是邊做邊自己摸索？'
+        },
+        5: {
+          num: 5, name: '行動電源', emoji: '🔋',
+          keyword: '自由應變與活力',
+          quote: '給我一點彈性，我能玩出好表現！',
+          axis: { rational: 45, emotional: 55, efficiency: 25, flexible: 75, self: 75, others: 25 },
+          comp: [4, 6, 8],
+          harm: [1, 3, 9],
+          high: '學新站點超快、臨場反應靈活、幽默不怕生，越忙越有勁。',
+          low: '覺得流程太死板無聊會想拖延或離職，偶爾漏掉收尾細節。',
+          roles: ['機動支援', '跨站輪調', '假日尖峰外場'],
+          bossTip: '跟 3 號店長很合拍！別用死板規矩壓他，偶爾讓他換站點學習並設定小目標，他會越做越起勁。',
+          interviewQ: '如果每天都要做差不多的備料或重複工作，你會怎麼保持動力？'
+        },
+        6: {
+          num: 6, name: '放大鏡', emoji: '🔍',
+          keyword: '品質細節與責任感',
+          quote: '要做就做到有質感、零瑕疵。',
+          axis: { rational: 60, emotional: 40, efficiency: 70, flexible: 30, self: 30, others: 70 },
+          comp: [1, 5, 7],
+          harm: [2, 4, 9],
+          high: '擺盤精緻、衛生零死角、眼尖抓出小問題，責任感很強。',
+          low: '要求太高容易心累，看到別人敷衍會心裡不平衡。',
+          roles: ['出餐品管', '環境衛生', '資深帶新人'],
+          bossTip: '請他幫忙把關擺盤與桌面清潔，並常肯定「多虧有你把關，客人評價才好」，同時提醒尖峰先求快再求美。',
+          interviewQ: '尖峰客人很多、必須先求快做到 80 分時，你會怎麼調整自己的步調？'
+        },
+        7: {
+          num: 7, name: '計算機', emoji: '🧮',
+          keyword: '邏輯鑽研與分析',
+          quote: '告訴我「為什麼」，我就做得最好。',
+          axis: { rational: 80, emotional: 20, efficiency: 60, flexible: 40, self: 70, others: 30 },
+          comp: [3, 6, 9],
+          harm: [4, 5, 8],
+          high: '冷靜不慌亂、技術學得紮實，能找出更省力快速的出餐流程。',
+          low: '話不多有時顯得冷淡，對沒邏輯的指令容易困惑。',
+          roles: ['湯頭控溫', '麵條計時', '流程優化'],
+          bossTip: '跟 3 號店長是絕佳工作互補！教他時多講「原理」（為什麼先下麵再燙菜），把需要專注的內場交給他。',
+          interviewQ: '你學新工作時，是不是喜歡先搞懂每個步驟的原因再動手？'
+        },
+        8: {
+          num: 8, name: '咖啡機', emoji: '☕',
+          keyword: '帶隊目標與抗壓',
+          quote: '抗壓交給我，大家一起打漂亮一仗。',
+          axis: { rational: 65, emotional: 35, efficiency: 85, flexible: 15, self: 45, others: 55 },
+          comp: [2, 5, 9],
+          harm: [1, 4, 7],
+          high: '抗壓爆表、越爆單越穩、肯扛責任，有值班幹部潛力。',
+          low: '控制慾偏強、愛面子悶氣，兩人同時指揮容易互搶。',
+          roles: ['假日控台', '儲備幹部', '內外調度'],
+          bossTip: '先講清楚「這時段內場交給你罩、外場我顧」，給他被信任的舞台，他會非常賣力幫你守住整間店。',
+          interviewQ: '以前有沒有過需要你扛責任或帶新人的經驗？'
+        },
+        9: {
+          num: 9, name: '電腦支架', emoji: '💻',
+          keyword: '圓滿包容與支援',
+          quote: '只要能幫到大家，我就覺得很圓滿。',
+          axis: { rational: 30, emotional: 70, efficiency: 35, flexible: 65, self: 20, others: 80 },
+          comp: [4, 7, 8],
+          harm: [2, 3, 6],
+          high: '笑容舒服、配合度高、好相處，幾乎跟任何同事都能搭班。',
+          low: '動作節奏有時偏溫和慢一點，怕起衝突不敢主動講問題。',
+          roles: ['微笑接待', '跨站彈性支援', '顧客關懷'],
+          bossTip: '跟 3 號店長很合拍！多給認可與鼓勵（例如「客人剛剛誇你很親切」），尖峰時溫柔提醒一下出餐節奏即可。',
+          interviewQ: '尖峰出餐很趕的時候，你有沒有自己加快節奏的小方法？'
+        }
+      };
+
+      /* =========================================================
+       * 3. 狀態讀寫（完全不預載任何應徵者）
+       * ========================================================= */
+      function loadStore() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const p = JSON.parse(raw);
+            if (p && typeof p === 'object') {
+              return {
+                candidates: Array.isArray(p.candidates) ? p.candidates : [],
+                compareIds: Array.isArray(p.compareIds) ? p.compareIds.slice(0, 4) : []
+              };
+            }
+          }
+        } catch (e) {}
+        return { candidates: [], compareIds: [] };
+      }
+
+      function loadCalMode() {
+        try {
+          const m = localStorage.getItem(CAL_MODE_KEY);
+          if (m === 'roc' || m === 'ad') return m;
+        } catch (e) {}
+        return 'ad';
+      }
+
+      const store = loadStore();
+      function saveStore() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch (e) {}
+      }
+      function saveCalMode(mode) {
+        try { localStorage.setItem(CAL_MODE_KEY, mode); } catch (e) {}
+      }
+
+      const ui = {
+        activeTab: 'match',
+        compareSub: 'board',   // board | saved
+        calMode: loadCalMode(), // ad | roc
+        scoreMode: 'all',      // 'all' (含實務加權) | 'pure' (純生命數字)
+        atlasNum: 3,
+        smartTip: '',
+        form: {
+          name: '',
+          year: 1999,
+          month: 5,
+          day: 12,
+          quick: '',
+          exp: '',
+          commute: '',
+          shift: '',
+          note: '',
+          status: '考慮中'
+        },
+        filter: { q: '', status: 'all', sort: 'score_desc' },
+        editDraft: null,
+        editSmartTip: '',
+        lastDeleted: null,
+        undoTimer: null
+      };
+
+      /* =========================================================
+       * 4. 日期與西元／民國雙制轉換工具
+       * ========================================================= */
+      function pad2(n) { return String(n).padStart(2, '0'); }
+      function maxDays(y, m) { return new Date(y, m, 0).getDate(); }
+      function clampYmd(y, m, d) {
+        const yy = Math.min(2026, Math.max(1920, parseInt(y, 10) || 1999));
+        const mm = Math.min(12, Math.max(1, parseInt(m, 10) || 1));
+        const md = maxDays(yy, mm);
+        const dd = Math.min(md, Math.max(1, parseInt(d, 10) || 1));
+        return { year: yy, month: mm, day: dd };
+      }
+      function fmtAd(y, m, d) { return `${y}/${pad2(m)}/${pad2(d)}`; }
+      function fmtRocShort(y, m, d) { return `民國 ${y - 1911}/${pad2(m)}/${pad2(d)}`; }
+      function fmtRocFull(y, m, d) { return `民國 ${y - 1911} 年 ${pad2(m)} 月 ${pad2(d)} 日`; }
+      function fmtDual(y, m, d) { return `${fmtAd(y, m, d)}（${fmtRocShort(y, m, d)}）`; }
+
+      function calcAges(y, m, d) {
+        const now = new Date();
+        let actual = now.getFullYear() - y;
+        const mDiff = (now.getMonth() + 1) - m;
+        if (mDiff < 0 || (mDiff === 0 && now.getDate() < d)) actual--;
+        const nominal = (now.getFullYear() - y) + 1;
+        return { actual, nominal };
+      }
+
+      /* 智慧快填解析：支援西元 & 民國 */
+      function parseQuickDob(raw, mode) {
+        const s = String(raw || '').trim();
+        if (!s) return null;
+
+        // 分隔符格式 (e.g. 1999/05/12, 88-5-12, 100.01.15)
+        const sep = s.match(/^(\d{2,4})[\/\-.](\d{1,2})[\/\-.](\d{1,2})$/);
+        if (sep) {
+          let yy = parseInt(sep[1], 10);
+          const mm = parseInt(sep[2], 10);
+          const dd = parseInt(sep[3], 10);
+          let tip = '';
+          if (mode === 'roc') {
+            if (yy >= 1912) {
+              tip = `已自動辨識為西元 ${yy} 年並換算為民國 ${yy - 1911} 年`;
+            } else {
+              yy += 1911;
+            }
+          } else {
+            if (yy < 1912 && yy >= 29 && yy <= 115) {
+              tip = `已自動辨識為民國 ${yy} 年並換算為西元 ${yy + 1911} 年`;
+              yy += 1911;
+            }
+          }
+          if (yy >= 1940 && yy <= 2026 && mm >= 1 && mm <= 12 && dd >= 1 && dd <= maxDays(yy, mm)) {
+            return { year: yy, month: mm, day: dd, tip };
+          }
+          return null;
+        }
+
+        // 純數字格式
+        const d = s.replace(/\D/g, '');
+        if (d.length === 8) {
+          const yy = parseInt(d.slice(0, 4), 10);
+          const mm = parseInt(d.slice(4, 6), 10);
+          const dd = parseInt(d.slice(6, 8), 10);
+          if (yy >= 1940 && yy <= 2026 && mm >= 1 && mm <= 12 && dd >= 1 && dd <= maxDays(yy, mm)) {
+            const tip = (mode === 'roc') ? `已自動辨識西元 8 碼 ${yy} 年並換算為民國 ${yy - 1911} 年` : '';
+            return { year: yy, month: mm, day: dd, tip };
+          }
+        } else if (d.length === 7 && mode === 'roc') {
+          const rocY = parseInt(d.slice(0, 3), 10);
+          const yy = rocY + 1911;
+          const mm = parseInt(d.slice(3, 5), 10);
+          const dd = parseInt(d.slice(5, 7), 10);
+          if (yy >= 1940 && yy <= 2026 && mm >= 1 && mm <= 12 && dd >= 1 && dd <= maxDays(yy, mm)) {
+            return { year: yy, month: mm, day: dd, tip: `已將民國 ${rocY} 年換算為西元 ${yy} 年` };
+          }
+        } else if (d.length === 6 && mode === 'roc') {
+          const rocY = parseInt(d.slice(0, 2), 10);
+          const yy = rocY + 1911;
+          const mm = parseInt(d.slice(2, 4), 10);
+          const dd = parseInt(d.slice(4, 6), 10);
+          if (yy >= 1940 && yy <= 2026 && mm >= 1 && mm <= 12 && dd >= 1 && dd <= maxDays(yy, mm)) {
+            return { year: yy, month: mm, day: dd, tip: `已將民國 ${rocY} 年換算為西元 ${yy} 年` };
+          }
+        }
+        return null;
+      }
+
+      /* =========================================================
+       * 5. 全息能量房子圖核心演算法（含 2000 年 D=5 規則）
+       * ========================================================= */
+      function red(n) {
+        let x = Math.abs(parseInt(n, 10) || 0);
+        if (x === 0) return 0;
+        while (x >= 10) {
+          let sum = 0;
+          while (x > 0) {
+            sum += x % 10;
+            x = Math.floor(x / 10);
+          }
+          x = sum;
+        }
+        return x;
+      }
+
+      function calcHolo(year, month, day) {
+        const c = clampYmd(year, month, day);
+        const yyyy = String(c.year).padStart(4, '0');
+        const mm = pad2(c.month);
+        const dd = pad2(c.day);
+        const [y1, y2, y3, y4, m1, m2, d1, d2] = (yyyy + mm + dd).split('').map(Number);
+
+        const A = red(d1 + d2);
+        const B = red(m1 + m2);
+        const C = red(y1 + y2);
+        const isYear2000 = (y3 === 0 && y4 === 0);
+        const D = isYear2000 ? 5 : red(y3 + y4);
+
+        const E = red(A + B);
+        const F = red(C + D);
+        const G = red(E + F);
+
+        const L1 = red(A + E);
+        const L2 = red(B + E);
+        const L3 = red(L1 + L2);
+
+        const R1 = red(C + F);
+        const R2 = red(D + F);
+        const R3 = red(R1 + R2);
+
+        const roofLeft = red(G + F);
+        const roofRight = red(G + E);
+        const roofApex = red(roofLeft + roofRight);
+
+        return {
+          ...c, isYear2000,
+          digits: { y1, y2, y3, y4, m1, m2, d1, d2 },
+          A, B, C, D, E, F, G,
+          L1, L2, L3,
+          R1, R2, R3,
+          roofLeft, roofRight, roofApex
+        };
+      }
+
+      /* =========================================================
+       * 6. 配對評分（紅綠燈：80+綠、65-79黃、64-紅）
+       * ========================================================= */
+      function evalPair(candHolo, prac, scoreMode) {
+        const mode = scoreMode || ui.scoreMode;
+        const bh = calcHolo(BOSS.year, BOSS.month, BOSS.day);
+        const bInfo = NUM_DB[bh.G];
+        const cInfo = NUM_DB[candHolo.G];
+
+        let base = 58;
+        let relLabel = '需要磨合分工';
+        if (bInfo.comp.includes(candHolo.G)) { base = 82; relLabel = '工作最互補'; }
+        else if (bInfo.harm.includes(candHolo.G)) { base = 74; relLabel = '相處最合拍'; }
+        else if (candHolo.G === bh.G) { base = 66; relLabel = '同頻衝勁強'; }
+
+        const steps = [`主性格 ${candHolo.G}號 ${cInfo.name}（${relLabel}）基礎 ${base} 分`];
+        let bonus = 0;
+
+        // 入口碼 A 互動
+        if (bInfo.comp.includes(candHolo.A)) { bonus += 6; steps.push(`入口碼 ${candHolo.A}號 互補店長主碼 (+6)`); }
+        else if (candHolo.A === bh.A) { bonus += 4; steps.push(`入口碼 ${candHolo.A}號 與店長同頻 (+4)`); }
+
+        // 光譜互補度
+        const dEff = Math.abs(bInfo.axis.efficiency - cInfo.axis.efficiency);
+        if (dEff <= 25) { bonus += 4; steps.push(`做事節奏相近（效率差 ${dEff}%）(+4)`); }
+        const dRat = Math.abs(bInfo.axis.rational - cInfo.axis.rational);
+        if (dRat >= 20 && dRat <= 45) { bonus += 3; steps.push(`理性感性適度互補 (+3)`); }
+
+        const pureScore = Math.min(98, Math.max(48, base + bonus));
+
+        // 實務加權
+        let pracAdd = 0;
+        if (mode === 'all' && prac) {
+          if (prac.exp === '內場煮麵熟手') { pracAdd += 8; steps.push('餐飲經驗：內場熟手 (+8)'); }
+          else if (prac.exp === '有餐飲經驗') { pracAdd += 5; steps.push('餐飲經驗：有經驗 (+5)'); }
+          else if (prac.exp === '無經驗但肯學') { pracAdd += 2; steps.push('態度：願意從頭學 (+2)'); }
+
+          if (prac.commute === '10分鐘內') { pracAdd += 4; steps.push('通勤：10分鐘內超穩 (+4)'); }
+          else if (prac.commute === '10～25分鐘') { pracAdd += 2; steps.push('通勤：距離適中 (+2)'); }
+
+          if (prac.shift === '彈性' || prac.shift === '假日') { pracAdd += 3; steps.push(`排班：${prac.shift}高配合 (+3)`); }
+        }
+
+        const score = Math.min(99, Math.max(45, pureScore + pracAdd));
+
+        let light = 'red', lightText = '溝通成本較高／多留意', lightEmoji = '🔴';
+        if (score >= 80) { light = 'green'; lightText = '優先面試／推薦錄用'; lightEmoji = '🟢'; }
+        else if (score >= 65) { light = 'yellow'; lightText = '可以試做觀察'; lightEmoji = '🟡'; }
+
+        let summary = '';
+        if (light === 'green') {
+          summary = `你是 ${bh.G} 號（${bInfo.name}）店長，他是 ${candHolo.G} 號（${cInfo.name}），剛好能幫你把店裡顧得更穩！很適合約來面試試做。`;
+        } else if (light === 'yellow') {
+          summary = `跟店長節奏算合，安排試做時先觀察他對出餐速度的適應度，適合先從「${cInfo.roles[0]}」上手。`;
+        } else {
+          summary = `兩人做事節奏不太一樣，如果想錄用，務必先把各自負責的站點與規則講清楚，避免尖峰時互相急躁。`;
+        }
+
+        return { score, pureScore, light, lightText, lightEmoji, relLabel, steps, summary };
+      }
+
+      /* =========================================================
+       * 7. 共用元件：逃逸、Toast、雙制日期選擇器、房子圖 SVG
+       * ========================================================= */
+      function esc(s) {
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      function showToast(msg, undoFn) {
+        const old = document.querySelector('.toast');
+        if (old) old.remove();
+        clearTimeout(ui.undoTimer);
+        const el = document.createElement('div');
+        el.className = 'toast';
+        el.innerHTML = `<span>${esc(msg)}</span>${undoFn ? '<button type="button" id="btnToastUndo">復原</button>' : ''}`;
+        document.body.appendChild(el);
+        if (undoFn) {
+          document.getElementById('btnToastUndo').addEventListener('click', () => {
+            undoFn();
+            el.remove();
+          });
+        }
+        ui.undoTimer = setTimeout(() => el.remove(), undoFn ? 5000 : 2500);
+      }
+
+      function renderDobWidget(prefix, year, month, day, quickVal, smartTipText) {
+        const isRoc = ui.calMode === 'roc';
+        const md = maxDays(year, month);
+        const ages = calcAges(year, month, day);
+        const yearOpts = [];
+        for (let y = 2026; y >= 1920; y--) {
+          const rocY = y - 1911;
+          const label = isRoc
+            ? `民國${rocY}年 / 西元${y}年`
+            : `西元${y}年 / 民國${rocY}年`;
+          yearOpts.push(`<option value="${y}" ${y === year ? 'selected' : ''}>${label}</option>`);
+        }
+        const ph = isRoc
+          ? '快填範例：0880512、880512 或 88/05/12'
+          : '快填範例：19990512 或 1999/05/12';
+
+        return `
+          <div class="cal-switch" role="group" aria-label="曆法切換">
+            <button type="button" class="cal-btn ${!isRoc ? 'active' : ''}" data-cal="${prefix}:ad">西元</button>
+            <button type="button" class="cal-btn ${isRoc ? 'active' : ''}" data-cal="${prefix}:roc">民國</button>
+          </div>
+          <div class="dob-year-row">
+            <select id="${prefix}Year" class="select" aria-label="年份">${yearOpts.join('')}</select>
+          </div>
+          <div class="dob-grid">
+            <select id="${prefix}Month" class="select" aria-label="月份">
+              ${Array.from({ length: 12 }, (_, i) => i + 1).map(m => `<option value="${m}" ${m === month ? 'selected' : ''}>${pad2(m)} 月</option>`).join('')}
+            </select>
+            <select id="${prefix}Day" class="select" aria-label="日期">
+              ${Array.from({ length: md }, (_, i) => i + 1).map(d => `<option value="${d}" ${d === Math.min(day, md) ? 'selected' : ''}>${pad2(d)} 日</option>`).join('')}
+            </select>
+          </div>
+          <div class="field" style="margin-top:8px;margin-bottom:0;">
+            <input type="text" id="${prefix}Quick" class="input" inputmode="numeric" placeholder="${ph}" value="${esc(quickVal || '')}" />
+            ${smartTipText ? `<div class="smart-tip">💡 ${esc(smartTipText)}</div>` : ''}
+          </div>
+          <div class="dob-hint">
+            目前日期：<strong>西元 ${fmtAd(year, month, day)}（民國 ${year - 1911}/${pad2(month)}/${pad2(day)}）</strong>｜實歲 <strong>${ages.actual} 歲</strong>・虛歲 <strong>${ages.nominal} 歲</strong>
+            <div class="small muted" style="margin-top:2px;">全息生命數字固定以西元年計算，系統已自動完成換算</div>
+          </div>
+          ${ages.actual < 18 ? `<div class="minor-warn">⚠ 未滿 18 歲（需注意勞基法童工工時限制）</div>` : ''}
+        `;
+      }
+
+      function renderHouseSVG(h, label) {
+        const m = NUM_DB[h.G];
+        return `
+          <div class="house-wrap">
+            <svg class="house-svg" viewBox="0 0 320 264" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="全息能量房子圖">
+              <polygon points="160,16 56,92 264,92" fill="#FEF6E0" stroke="#C86D2D" stroke-width="2.5" stroke-linejoin="round"/>
+              <rect x="66" y="92" width="188" height="148" rx="10" fill="#FFFFFF" stroke="#E8E0D4" stroke-width="2"/>
+              <line x1="66" y1="146" x2="254" y2="146" stroke="#E8E0D4" stroke-width="1.5"/>
+              <line x1="66" y1="194" x2="254" y2="194" stroke="#E8E0D4" stroke-width="1.5"/>
+              <line x1="160" y1="146" x2="160" y2="240" stroke="#E8E0D4" stroke-width="1.5"/>
+              <line x1="113" y1="194" x2="113" y2="240" stroke="#E8E0D4" stroke-width="1.5"/>
+              <line x1="207" y1="194" x2="207" y2="240" stroke="#E8E0D4" stroke-width="1.5"/>
+
+              <circle cx="160" cy="40" r="16" fill="#C86D2D"/>
+              <text x="160" y="45" text-anchor="middle" font-size="16" font-weight="900" fill="#FFFFFF">${h.roofApex}</text>
+              <circle cx="118" cy="72" r="13" fill="#FFF" stroke="#C86D2D" stroke-width="1.8"/>
+              <text x="118" y="77" text-anchor="middle" font-size="13" font-weight="800" fill="#A6551E">${h.roofLeft}</text>
+              <circle cx="202" cy="72" r="13" fill="#FFF" stroke="#C86D2D" stroke-width="1.8"/>
+              <text x="202" y="77" text-anchor="middle" font-size="13" font-weight="800" fill="#A6551E">${h.roofRight}</text>
+              <text x="160" y="88" text-anchor="middle" font-size="9" font-weight="700" fill="#A6551E">屋頂 ${h.roofApex}（左${h.roofLeft} 右${h.roofRight}）</text>
+
+              <circle cx="160" cy="119" r="22" fill="#C86D2D"/>
+              <text x="160" y="126" text-anchor="middle" font-size="22" font-weight="900" fill="#FFFFFF">${h.G}</text>
+              <text x="208" y="116" text-anchor="middle" font-size="10" font-weight="800" fill="#C86D2D">主性格60%</text>
+              <text x="208" y="129" text-anchor="middle" font-size="10" font-weight="700" fill="#5B626E">${m.emoji}${m.name}</text>
+
+              <text x="113" y="164" text-anchor="middle" font-size="10" font-weight="700" fill="#5B626E">左合碼 E</text>
+              <text x="113" y="185" text-anchor="middle" font-size="20" font-weight="900" fill="#1F242B">${h.E}</text>
+              <text x="207" y="164" text-anchor="middle" font-size="10" font-weight="700" fill="#5B626E">右合碼 F</text>
+              <text x="207" y="185" text-anchor="middle" font-size="20" font-weight="900" fill="#1F242B">${h.F}</text>
+
+              <text x="89.5" y="210" text-anchor="middle" font-size="9" font-weight="800" fill="#C86D2D">入口A</text>
+              <text x="89.5" y="230" text-anchor="middle" font-size="18" font-weight="900" fill="#C86D2D">${h.A}</text>
+              <text x="136.5" y="210" text-anchor="middle" font-size="9" font-weight="700" fill="#5B626E">月B</text>
+              <text x="136.5" y="230" text-anchor="middle" font-size="18" font-weight="900" fill="#1F242B">${h.B}</text>
+              <text x="183.5" y="210" text-anchor="middle" font-size="9" font-weight="700" fill="#5B626E">年前C</text>
+              <text x="183.5" y="230" text-anchor="middle" font-size="18" font-weight="900" fill="#1F242B">${h.C}</text>
+              <text x="230.5" y="210" text-anchor="middle" font-size="9" font-weight="700" fill="#5B626E">年後D</text>
+              <text x="230.5" y="230" text-anchor="middle" font-size="18" font-weight="900" fill="#1F242B">${h.D}</text>
+
+              <rect x="8" y="140" width="48" height="72" rx="9" fill="#E8F6EE" stroke="#B8E1C9" stroke-width="1.5"/>
+              <text x="32" y="155" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1E7A50">左外圍</text>
+              <text x="32" y="176" text-anchor="middle" font-size="14" font-weight="900" fill="#1E7A50">${h.L3} ${h.L1} ${h.L2}</text>
+              <text x="32" y="196" text-anchor="middle" font-size="8" fill="#5B626E">L3 L1 L2</text>
+
+              <rect x="264" y="140" width="48" height="72" rx="9" fill="#FDF0E6" stroke="#F0C7A9" stroke-width="1.5"/>
+              <text x="288" y="155" text-anchor="middle" font-size="8.5" font-weight="700" fill="#C86D2D">右外圍</text>
+              <text x="288" y="176" text-anchor="middle" font-size="14" font-weight="900" fill="#C86D2D">${h.R3} ${h.R1} ${h.R2}</text>
+              <text x="288" y="196" text-anchor="middle" font-size="8" fill="#5B626E">R3 R1 R2</text>
+
+              <text x="160" y="258" text-anchor="middle" font-size="10.2" font-weight="700" fill="#5B626E">${esc(label)}${h.isYear2000 ? '（2000年 D=5）' : ''}</text>
+            </svg>
+          </div>
+        `;
+      }
+
+      function renderDualAxis(candG, candName) {
+        const bA = NUM_DB[3].axis;
+        const cA = NUM_DB[candG].axis;
+        const rows = [
+          { l: '偏理性', r: '偏感性', vo: bA.emotional, vc: cA.emotional },
+          { l: '偏效率', r: '偏隨性', vo: bA.flexible, vc: cA.flexible },
+          { l: '自我導向', r: '他人導向', vo: bA.others, vc: cA.others }
+        ];
+        return `
+          <div class="small muted" style="margin-bottom:6px;">
+            <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--primary);margin-right:4px;"></span>店長黃聖晏 (3號)
+            <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--green);margin:0 4px 0 12px;"></span>${esc(candName)} (${candG}號)
+          </div>
+          ${rows.map(r => `
+            <div class="spec-row">
+              <div class="spec-head"><span>${r.l}</span><span>${r.r}</span></div>
+              <div class="spec-track">
+                <div class="spec-dot boss" style="left:${r.vo}%;"></div>
+                <div class="spec-dot cand" style="left:${r.vc}%;"></div>
+              </div>
+            </div>
+          `).join('')}
+        `;
+      }
+
+      function updateNavBadge() {
+        const badge = document.getElementById('navBadge');
+        const n = store.candidates.length;
+        badge.textContent = String(n);
+        badge.classList.toggle('hidden', n === 0);
+      }
+
+      function switchTab(tab) {
+        ui.activeTab = tab;
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== 'tab-' + tab));
+        renderActive();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function renderActive() {
+        updateNavBadge();
+        if (ui.activeTab === 'match') renderMatch();
+        else if (ui.activeTab === 'compare') renderCompare();
+        else if (ui.activeTab === 'atlas') renderAtlas();
+      }
+
+      /* =========================================================
+       * 8. 分頁 1：快速配對（首頁）
+       * ========================================================= */
+      function renderMatch() {
+        const el = document.getElementById('tab-match');
+        const bh = calcHolo(BOSS.year, BOSS.month, BOSS.day);
+        const f = ui.form;
+        const ch = calcHolo(f.year, f.month, f.day);
+        const cInfo = NUM_DB[ch.G];
+        const ev = evalPair(ch, { exp: f.exp, commute: f.commute, shift: f.shift }, ui.scoreMode);
+
+        el.innerHTML = `
+          <div class="boss-bar">
+            <div class="small">
+              店長基準：<strong>${BOSS.name}（${BOSS.shop}）</strong><br/>
+              生日：<strong>${fmtDual(BOSS.year, BOSS.month, BOSS.day)}</strong>
+            </div>
+            <span class="tag tag-primary">主 ${bh.G}號 簡報筆｜入口 ${bh.A}號</span>
+          </div>
+
+          <div class="card">
+            <div class="section-title">
+              <span>⚡ 輸入應徵者生日，立即配對</span>
+              <div class="mode-switch">
+                <button type="button" class="mode-btn ${ui.scoreMode === 'all' ? 'active' : ''}" data-smode="all">含實務加權</button>
+                <button type="button" class="mode-btn ${ui.scoreMode === 'pure' ? 'active' : ''}" data-smode="pure">純生命數字</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>姓名／稱呼（選填，存入名單建議填寫）</label>
+              <input type="text" id="fmName" class="input" placeholder="例如：小陳、林同學" value="${esc(f.name)}" />
+            </div>
+
+            <div class="field">
+              <label>出生年月日（可自由切換西元／民國）</label>
+              ${renderDobWidget('fm', f.year, f.month, f.day, f.quick, ui.smartTip)}
+            </div>
+
+            <details class="fold">
+              <summary>＋ 補充面試資訊（經驗、通勤、班別、備註）▼</summary>
+              <div class="fold-body">
+                <div class="field">
+                  <label>餐飲經驗</label>
+                  <div class="choice-group">
+                    ${EXP_OPTS.map(x => `<button type="button" class="choice-btn ${f.exp === x ? 'active' : ''}" data-fexp="${x}">${x}</button>`).join('')}
+                  </div>
+                </div>
+                <div class="field">
+                  <label>通勤時間</label>
+                  <div class="choice-group">
+                    ${COMMUTE_OPTS.map(x => `<button type="button" class="choice-btn ${f.commute === x ? 'active' : ''}" data-fcom="${x}">${x}</button>`).join('')}
+                  </div>
+                </div>
+                <div class="field">
+                  <label>想排班別</label>
+                  <div class="choice-group">
+                    ${SHIFT_OPTS.map(x => `<button type="button" class="choice-btn ${f.shift === x ? 'active' : ''}" data-fsh="${x}">${x}</button>`).join('')}
+                  </div>
+                </div>
+                <div class="field" style="margin-bottom:0;">
+                  <label>備註</label>
+                  <input type="text" id="fmNote" class="input" placeholder="例如：感覺很積極、可以週末支援" value="${esc(f.note)}" />
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <!-- 配對結果大卡 -->
+          <div class="card">
+            <div class="result-banner ${ev.light}">
+              <div>
+                <div style="font-size:18px;font-weight:900;">${ev.lightEmoji} ${ev.lightText}</div>
+                <div style="font-size:15px;font-weight:800;margin-top:3px;">${cInfo.emoji} 主性格 ${ch.G} 號・${cInfo.name}（${ev.relLabel}）</div>
+                <div class="small" style="margin-top:2px;">入口碼 ${ch.A} 號 ${NUM_DB[ch.A].name}｜${fmtDual(ch.year, ch.month, ch.day)}</div>
+              </div>
+              <div class="score-circle">
+                <div class="num">${ev.score}</div>
+                <div class="lbl">配對分</div>
+              </div>
+            </div>
+
+            <div class="callout ${ev.light}" style="margin-bottom:10px;">
+              <strong>一句話結論：</strong>${esc(ev.summary)}
+            </div>
+
+            <div class="two-col" style="margin-bottom:10px;">
+              <div class="info-box">
+                <h4>🍜 適合崗位</h4>
+                <div class="chip-row">${cInfo.roles.map(r => `<span class="tag tag-green">${esc(r)}</span>`).join('')}</div>
+              </div>
+              <div class="info-box">
+                <h4>💬 面試可以問的一句話</h4>
+                <p>${esc(cInfo.interviewQ)}</p>
+              </div>
+            </div>
+
+            <div class="info-box">
+              <h4>🤝 店長帶人撇步（給 3 號簡報筆店長）</h4>
+              <p>${esc(cInfo.bossTip)}</p>
+            </div>
+
+            <div class="cta-grid">
+              <button type="button" class="btn btn-primary" id="btnSaveCand">💾 存入名單</button>
+              <button type="button" class="btn btn-green" id="btnSaveAndCmp">⚖️ 加入並排比較 (${store.compareIds.length}/4)</button>
+              <button type="button" class="btn" id="btnClearForm">↺ 清空重算</button>
+            </div>
+
+            <details class="fold">
+              <summary>展開看進階明細：全息能量房子圖、計算步驟與三軸光譜對比 ▼</summary>
+              <div class="fold-body">
+                <div class="two-col">
+                  <div>
+                    ${renderHouseSVG(ch, `${f.name || '應徵者'} ${fmtAd(ch.year, ch.month, ch.day)}`)}
+                  </div>
+                  <div>
+                    <div class="callout" style="margin-bottom:10px;">
+                      <strong>🧮 計算步驟（固定以西元 ${fmtAd(ch.year, ch.month, ch.day)}）：</strong><br/>
+                      <span class="small">
+                        A=${ch.A} (${ch.digits.d1}+${ch.digits.d2})，B=${ch.B} (${ch.digits.m1}+${ch.digits.m2})，C=${ch.C} (${ch.digits.y1}+${ch.digits.y2})，D=${ch.D}${ch.isYear2000 ? ' (2000年特殊規則=5)' : ` (${ch.digits.y3}+${ch.digits.y4})`}<br/>
+                        左合 E=${ch.E} (A+B)，右合 F=${ch.F} (C+D)，主性格 G=${ch.G} (E+F)<br/>
+                        左外圍 ${ch.L3} ${ch.L1} ${ch.L2}｜右外圍 ${ch.R3} ${ch.R1} ${ch.R2}｜屋頂 ${ch.roofApex}（左${ch.roofLeft} 右${ch.roofRight}）
+                      </span>
+                    </div>
+                    <div class="callout" style="margin-bottom:10px;">
+                      <strong>📊 評分組成明細（${ev.score} 分）：</strong>
+                      <ul style="margin:4px 0 0;padding-left:18px;font-size:13px;">
+                        ${ev.steps.map(s => `<li>${esc(s)}</li>`).join('')}
+                      </ul>
+                    </div>
+                    <div class="callout">
+                      <strong>⚖️ 三軸性格光譜對比</strong>
+                      <div style="margin-top:6px;">${renderDualAxis(ch.G, f.name || '應徵者')}</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </div>
+        `;
+
+        // 綁定事件
+        el.querySelectorAll('[data-smode]').forEach(b => b.addEventListener('click', () => {
+          ui.scoreMode = b.dataset.smode; renderMatch();
+        }));
+        el.querySelectorAll('[data-cal^="fm:"]').forEach(b => b.addEventListener('click', () => {
+          ui.calMode = b.dataset.cal.split(':')[1];
+          saveCalMode(ui.calMode);
+          ui.smartTip = '';
+          ui.form.quick = '';
+          renderMatch();
+        }));
+        document.getElementById('fmName').addEventListener('input', e => { ui.form.name = e.target.value; });
+        document.getElementById('fmNote')?.addEventListener('input', e => { ui.form.note = e.target.value; });
+        document.getElementById('fmYear').addEventListener('change', e => {
+          const c = clampYmd(e.target.value, ui.form.month, ui.form.day);
+          ui.form.year = c.year; ui.form.day = c.day; ui.smartTip = ''; renderMatch();
+        });
+        document.getElementById('fmMonth').addEventListener('change', e => {
+          const c = clampYmd(ui.form.year, e.target.value, ui.form.day);
+          ui.form.month = c.month; ui.form.day = c.day; ui.smartTip = ''; renderMatch();
+        });
+        document.getElementById('fmDay').addEventListener('change', e => {
+          ui.form.day = parseInt(e.target.value, 10); ui.smartTip = ''; renderMatch();
+        });
+        document.getElementById('fmQuick').addEventListener('input', e => {
+          ui.form.quick = e.target.value;
+          const res = parseQuickDob(ui.form.quick, ui.calMode);
+          if (res) {
+            ui.form.year = res.year; ui.form.month = res.month; ui.form.day = res.day;
+            ui.smartTip = res.tip;
+            renderMatch();
+            const qEl = document.getElementById('fmQuick');
+            if (qEl) { qEl.focus(); qEl.setSelectionRange(qEl.value.length, qEl.value.length); }
+          }
+        });
+        el.querySelectorAll('[data-fexp]').forEach(b => b.addEventListener('click', () => {
+          ui.form.exp = ui.form.exp === b.dataset.fexp ? '' : b.dataset.fexp; renderMatch();
+        }));
+        el.querySelectorAll('[data-fcom]').forEach(b => b.addEventListener('click', () => {
+          ui.form.commute = ui.form.commute === b.dataset.fcom ? '' : b.dataset.fcom; renderMatch();
+        }));
+        el.querySelectorAll('[data-fsh]').forEach(b => b.addEventListener('click', () => {
+          ui.form.shift = ui.form.shift === b.dataset.fsh ? '' : b.dataset.fsh; renderMatch();
+        }));
+
+        const saveCurrent = () => {
+          const name = (ui.form.name || '').trim() || `應徵者 ${store.candidates.length + 1}`;
+          const item = {
+            id: 'c_' + Date.now() + '_' + Math.floor(Math.random() * 999),
+            name,
+            year: ui.form.year, month: ui.form.month, day: ui.form.day,
+            exp: ui.form.exp, commute: ui.form.commute, shift: ui.form.shift,
+            note: (ui.form.note || '').trim(),
+            status: ui.form.status || '考慮中',
+            updatedAt: Date.now()
+          };
+          store.candidates.unshift(item);
+          saveStore();
+          updateNavBadge();
+          return item;
+        };
+
+        document.getElementById('btnSaveCand').addEventListener('click', () => {
+          const saved = saveCurrent();
+          showToast(`已存入名單：${saved.name}`);
+        });
+        document.getElementById('btnSaveAndCmp').addEventListener('click', () => {
+          const saved = saveCurrent();
+          if (store.compareIds.length >= 4) {
+            showToast('已存入名單！比較區已滿 4 人，請先去移出一位');
+            return;
+          }
+          store.compareIds.push(saved.id);
+          saveStore();
+          renderMatch();
+          showToast(`已存入並加入比較 (${store.compareIds.length}/4)`);
+        });
+        document.getElementById('btnClearForm').addEventListener('click', () => {
+          ui.form = { name: '', year: 1999, month: 5, day: 12, quick: '', exp: '', commute: '', shift: '', note: '', status: '考慮中' };
+          ui.smartTip = '';
+          renderMatch();
+        });
+      }
+
+      /* =========================================================
+       * 9. 分頁 2：比較與儲存
+       * ========================================================= */
+      function renderCompare() {
+        const el = document.getElementById('tab-compare');
+        el.innerHTML = `
+          <div class="seg-tabs">
+            <button type="button" class="seg-btn ${ui.compareSub === 'board' ? 'active' : ''}" data-csub="board">並排比較 (${store.compareIds.length}/4)</button>
+            <button type="button" class="seg-btn ${ui.compareSub === 'saved' ? 'active' : ''}" data-csub="saved">已儲存名單 (${store.candidates.length})</button>
+          </div>
+          <div id="cmpBody"></div>
+        `;
+        el.querySelectorAll('[data-csub]').forEach(b => b.addEventListener('click', () => {
+          ui.compareSub = b.dataset.csub; renderCompare();
+        }));
+        if (ui.compareSub === 'board') renderCmpBoard();
+        else renderSavedList();
+      }
+
+      function renderCmpBoard() {
+        const body = document.getElementById('cmpBody');
+        if (store.candidates.length === 0) {
+          body.innerHTML = `
+            <div class="empty-state">
+              <div style="font-size:38px;margin-bottom:8px;">⚖️</div>
+              <h3 style="margin:0 0 6px;">還沒有儲存任何應徵者</h3>
+              <p class="muted small" style="margin:0 0 14px;">先到「快速配對」輸入生日並點「加入並排比較」，就能在這裡橫向對比最多 4 位！</p>
+              <button type="button" class="btn btn-primary" id="btnGoMatch1">⚡ 前往快速配對</button>
+            </div>
+          `;
+          document.getElementById('btnGoMatch1').addEventListener('click', () => switchTab('match'));
+          return;
+        }
+
+        const chosen = store.compareIds
+          .map(id => store.candidates.find(x => x.id === id))
+          .filter(Boolean)
+          .map(c => {
+            const h = calcHolo(c.year, c.month, c.day);
+            const ev = evalPair(h, c, ui.scoreMode);
+            return { c, h, ev, info: NUM_DB[h.G], age: calcAges(c.year, c.month, c.day).actual };
+          });
+        const top = chosen.length ? [...chosen].sort((a, b) => b.ev.score - a.ev.score)[0] : null;
+
+        body.innerHTML = `
+          <div class="card" style="margin-bottom:12px;">
+            <div class="section-title">
+              <span>點選要比較的對象（最多 4 位）</span>
+              ${chosen.length ? '<button type="button" class="btn btn-sm" id="btnClearCmpAll">清空勾選</button>' : ''}
+            </div>
+            <div class="choice-group">
+              ${store.candidates.map(c => {
+                const h = calcHolo(c.year, c.month, c.day);
+                const on = store.compareIds.includes(c.id);
+                return `<button type="button" class="choice-btn ${on ? 'active' : ''}" data-tg-cmp="${c.id}">${on ? '✓ ' : ''}${esc(c.name)} (${h.G}號)</button>`;
+              }).join('')}
+            </div>
+          </div>
+
+          ${!chosen.length ? `<div class="empty-state"><p class="muted" style="margin:0;">請從上方勾選至少 1～4 位開始比較</p></div>` : `
+            ${top ? `
+              <div class="callout green" style="margin-bottom:12px;">
+                <strong>🏆 目前優先推薦對象：${esc(top.c.name)}（${top.ev.score} 分｜${top.h.G}號 ${top.info.name}）</strong><br/>
+                <span class="small">${esc(top.ev.summary)}</span>
+              </div>
+            ` : ''}
+            <div class="cmp-scroll">
+              ${chosen.map(x => `
+                <div class="cmp-card ${x.ev.light}">
+                  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">
+                    <div>
+                      <strong style="font-size:17px;">${esc(x.c.name)}</strong>
+                      <div class="small muted">${x.age} 歲・${esc(x.c.status)}</div>
+                    </div>
+                    <div style="font-size:24px;font-weight:900;">${x.ev.score}</div>
+                  </div>
+                  <div class="small" style="margin:6px 0;">${fmtDual(x.c.year, x.c.month, x.c.day)}</div>
+                  <div class="chip-row" style="margin-bottom:8px;">
+                    <span class="tag tag-${x.ev.light}">${x.ev.lightEmoji} ${x.ev.relLabel}</span>
+                    <span class="tag">主${x.h.G} ${x.info.name}</span>
+                    <span class="tag">入口${x.h.A}</span>
+                  </div>
+                  <div class="small" style="margin-bottom:6px;"><strong>適合崗位：</strong>${x.info.roles.join('、')}</div>
+                  <div class="small" style="margin-bottom:6px;"><strong>優點：</strong>${x.info.high}</div>
+                  <div class="small" style="margin-bottom:10px;"><strong>留意：</strong>${x.info.low}</div>
+                  <button type="button" class="btn btn-danger btn-sm btn-block" data-rm-cmp="${x.c.id}">移出比較</button>
+                </div>
+              `).join('')}
+            </div>
+          `}
+        `;
+
+        body.querySelectorAll('[data-tg-cmp]').forEach(b => b.addEventListener('click', () => {
+          const id = b.dataset.tgCmp;
+          if (store.compareIds.includes(id)) store.compareIds = store.compareIds.filter(x => x !== id);
+          else {
+            if (store.compareIds.length >= 4) { showToast('最多只能同時比較 4 位喔！'); return; }
+            store.compareIds.push(id);
+          }
+          saveStore(); renderCompare();
+        }));
+        document.getElementById('btnClearCmpAll')?.addEventListener('click', () => {
+          store.compareIds = []; saveStore(); renderCompare();
+        });
+        body.querySelectorAll('[data-rm-cmp]').forEach(b => b.addEventListener('click', () => {
+          store.compareIds = store.compareIds.filter(x => x !== b.dataset.rmCmp);
+          saveStore(); renderCompare();
+        }));
+      }
+
+      function renderSavedList() {
+        const body = document.getElementById('cmpBody');
+        if (store.candidates.length === 0) {
+          body.innerHTML = `
+            <div class="empty-state">
+              <div style="font-size:38px;margin-bottom:8px;">📋</div>
+              <h3 style="margin:0 0 6px;">名單目前是空的</h3>
+              <p class="muted small" style="margin:0 0 14px;">所有新增的資料只保存在你這台手機瀏覽器中，不預載任何測試資料。</p>
+              <button type="button" class="btn btn-primary" id="btnGoMatch2">⚡ 去新增第一位應徵者</button>
+            </div>
+          `;
+          document.getElementById('btnGoMatch2').addEventListener('click', () => switchTab('match'));
+          return;
+        }
+
+        const f = ui.filter;
+        const q = f.q.trim().toLowerCase();
+        let list = store.candidates.map(c => {
+          const h = calcHolo(c.year, c.month, c.day);
+          const ev = evalPair(h, c, ui.scoreMode);
+          return { c, h, ev, info: NUM_DB[h.G], age: calcAges(c.year, c.month, c.day).actual };
+        }).filter(x => {
+          if (f.status === 'green' && x.ev.light !== 'green') return false;
+          if (f.status === 'yellow' && x.ev.light !== 'yellow') return false;
+          if (f.status === 'red' && x.ev.light !== 'red') return false;
+          if (STATUS_OPTS.includes(f.status) && x.c.status !== f.status) return false;
+          if (q) {
+            const blob = `${x.c.name} ${x.c.note || ''} ${fmtDual(x.c.year, x.c.month, x.c.day)} ${x.h.G}號 ${x.info.name}`.toLowerCase();
+            if (!blob.includes(q)) return false;
+          }
+          return true;
+        });
+
+        list.sort((a, b) => {
+          if (f.sort === 'newest') return (b.c.updatedAt || 0) - (a.c.updatedAt || 0);
+          if (f.sort === 'name') return a.c.name.localeCompare(b.c.name, 'zh-Hant');
+          return b.ev.score - a.ev.score;
+        });
+
+        const filterChips = [
+          { id: 'all', label: '全部' },
+          { id: 'green', label: '🟢推薦' },
+          { id: 'yellow', label: '🟡觀察' },
+          { id: 'red', label: '🔴留意' },
+          { id: '已邀面試', label: '已邀面試' },
+          { id: '錄取', label: '錄取' },
+          { id: '暫不考慮', label: '暫不考慮' }
+        ];
+
+        body.innerHTML = `
+          <div class="card" style="margin-bottom:12px;">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+              <input type="text" id="svQ" class="input" style="flex:1;min-width:160px;" placeholder="搜尋姓名、生日、幾號人..." value="${esc(f.q)}" />
+              <select id="svSort" class="select" style="width:auto;min-width:130px;">
+                <option value="score_desc" ${f.sort === 'score_desc' ? 'selected' : ''}>分數高低</option>
+                <option value="newest" ${f.sort === 'newest' ? 'selected' : ''}>最新加入</option>
+                <option value="name" ${f.sort === 'name' ? 'selected' : ''}>姓名排序</option>
+              </select>
+            </div>
+            <div class="choice-group">
+              ${filterChips.map(fc => `<button type="button" class="choice-btn ${f.status === fc.id ? 'active' : ''}" data-svf="${fc.id}">${fc.label}</button>`).join('')}
+            </div>
+          </div>
+
+          ${list.map(({ c, h, ev, info, age }) => {
+            const inCmp = store.compareIds.includes(c.id);
+            return `
+              <div class="saved-card ${ev.light}">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+                  <div>
+                    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                      <strong style="font-size:17px;">${esc(c.name)}</strong>
+                      <span class="small muted">${age} 歲</span>
+                      <span class="tag tag-${ev.light}">${ev.lightEmoji} ${ev.score} 分</span>
+                      <span class="tag">${esc(c.status)}</span>
+                    </div>
+                    <div class="small muted" style="margin-top:3px;">${fmtDual(c.year, c.month, c.day)}｜主 ${h.G}號 ${info.emoji}${info.name}</div>
+                    <div class="chip-row" style="margin-top:5px;">
+                      ${c.exp ? `<span class="tag">${esc(c.exp)}</span>` : ''}
+                      ${c.commute ? `<span class="tag">${esc(c.commute)}</span>` : ''}
+                      ${c.shift ? `<span class="tag">${esc(c.shift)}</span>` : ''}
+                    </div>
+                    ${c.note ? `<div class="small muted" style="margin-top:4px;">📝 ${esc(c.note)}</div>` : ''}
+                  </div>
+                </div>
+                <div class="chip-row" style="margin-top:10px;justify-content:space-between;">
+                  <div class="chip-row">
+                    <button type="button" class="btn btn-sm ${inCmp ? 'btn-green' : ''}" data-sv-cmp="${c.id}">${inCmp ? '✓ 比較中' : '⚖️ 加比較'}</button>
+                    <button type="button" class="btn btn-sm" data-sv-edit="${c.id}">✏️ 編輯</button>
+                  </div>
+                  <button type="button" class="btn btn-sm btn-danger" data-sv-del="${c.id}">🗑️ 刪除</button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+
+          <div class="card" style="margin-top:14px;">
+            <div class="section-title small">💾 匯出與備份</div>
+            <div class="chip-row">
+              <button type="button" class="btn btn-sm" id="btnExpCsv">📄 匯出 Excel (CSV)</button>
+              <button type="button" class="btn btn-sm" id="btnExpJson">💾 匯出 JSON 備份</button>
+              <button type="button" class="btn btn-sm" id="btnImpJson">📂 匯入 JSON 備份</button>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('svQ').addEventListener('input', e => {
+          ui.filter.q = e.target.value;
+          const pos = e.target.selectionStart;
+          renderSavedList();
+          const ni = document.getElementById('svQ');
+          if (ni) { ni.focus(); ni.setSelectionRange(pos, pos); }
+        });
+        document.getElementById('svSort').addEventListener('change', e => { ui.filter.sort = e.target.value; renderSavedList(); });
+        body.querySelectorAll('[data-svf]').forEach(b => b.addEventListener('click', () => { ui.filter.status = b.dataset.svf; renderSavedList(); }));
+        body.querySelectorAll('[data-sv-cmp]').forEach(b => b.addEventListener('click', () => {
+          const id = b.dataset.svCmp;
+          if (store.compareIds.includes(id)) store.compareIds = store.compareIds.filter(x => x !== id);
+          else {
+            if (store.compareIds.length >= 4) { showToast('最多只能同時比較 4 位喔！'); return; }
+            store.compareIds.push(id);
+          }
+          saveStore(); renderCompare();
+        }));
+        body.querySelectorAll('[data-sv-edit]').forEach(b => b.addEventListener('click', () => openEditModal(b.dataset.svEdit)));
+        body.querySelectorAll('[data-sv-del]').forEach(b => b.addEventListener('click', () => {
+          const id = b.dataset.svDel;
+          const target = store.candidates.find(x => x.id === id);
+          if (!target) return;
+          ui.lastDeleted = { item: target, wasInCmp: store.compareIds.includes(id) };
+          store.candidates = store.candidates.filter(x => x.id !== id);
+          store.compareIds = store.compareIds.filter(x => x !== id);
+          saveStore(); updateNavBadge(); renderCompare();
+          showToast(`已刪除「${target.name}」`, () => {
+            if (!ui.lastDeleted) return;
+            store.candidates.unshift(ui.lastDeleted.item);
+            if (ui.lastDeleted.wasInCmp && store.compareIds.length < 4) store.compareIds.push(ui.lastDeleted.item.id);
+            ui.lastDeleted = null; saveStore(); updateNavBadge(); renderCompare();
+          });
+        }));
+        document.getElementById('btnExpCsv').addEventListener('click', exportCsv);
+        document.getElementById('btnExpJson').addEventListener('click', exportJson);
+        document.getElementById('btnImpJson').addEventListener('click', () => document.getElementById('jsonImportInput').click());
+      }
+
+      /* 編輯應徵者彈窗（同樣支援西元／民國無縫切換） */
+      function openEditModal(id) {
+        const target = store.candidates.find(x => x.id === id);
+        if (!target) return;
+        ui.editDraft = Object.assign({ quick: '' }, target);
+        ui.editSmartTip = '';
+        renderEditModal();
+      }
+
+      function renderEditModal() {
+        const root = document.getElementById('modalRoot');
+        const d = ui.editDraft;
+        if (!d) { root.innerHTML = ''; return; }
+        root.innerHTML = `
+          <div class="modal-backdrop" id="editBg">
+            <div class="modal" role="dialog" aria-modal="true">
+              <div class="modal-head">
+                <strong>✏️ 編輯應徵者：${esc(d.name)}</strong>
+                <button type="button" class="close-x" id="btnCloseEdit">×</button>
+              </div>
+              <div class="modal-body">
+                <div class="field">
+                  <label>姓名／稱呼</label>
+                  <input type="text" id="edName" class="input" value="${esc(d.name)}" />
+                </div>
+                <div class="field">
+                  <label>出生年月日（西元／民國切換）</label>
+                  ${renderDobWidget('ed', d.year, d.month, d.day, d.quick, ui.editSmartTip)}
+                </div>
+                <div class="field">
+                  <label>面試狀態</label>
+                  <select id="edStatus" class="select">
+                    ${STATUS_OPTS.map(st => `<option value="${st}" ${d.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+                  </select>
+                </div>
+                <div class="field">
+                  <label>備註</label>
+                  <textarea id="edNote" class="textarea">${esc(d.note || '')}</textarea>
+                </div>
+                <div style="display:flex;gap:8px;">
+                  <button type="button" class="btn btn-primary" style="flex:1;" id="btnSaveEdit">💾 儲存修改</button>
+                  <button type="button" class="btn" id="btnCancelEdit">取消</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        const close = () => { ui.editDraft = null; root.innerHTML = ''; };
+        document.getElementById('btnCloseEdit').addEventListener('click', close);
+        document.getElementById('btnCancelEdit').addEventListener('click', close);
+        document.getElementById('editBg').addEventListener('click', e => { if (e.target.id === 'editBg') close(); });
+
+        root.querySelectorAll('[data-cal^="ed:"]').forEach(b => b.addEventListener('click', () => {
+          ui.calMode = b.dataset.cal.split(':')[1];
+          saveCalMode(ui.calMode);
+          ui.editSmartTip = '';
+          ui.editDraft.quick = '';
+          renderEditModal();
+        }));
+        document.getElementById('edName').addEventListener('input', e => { ui.editDraft.name = e.target.value; });
+        document.getElementById('edStatus').addEventListener('change', e => { ui.editDraft.status = e.target.value; });
+        document.getElementById('edNote').addEventListener('input', e => { ui.editDraft.note = e.target.value; });
+        document.getElementById('edYear').addEventListener('change', e => {
+          const c = clampYmd(e.target.value, ui.editDraft.month, ui.editDraft.day);
+          ui.editDraft.year = c.year; ui.editDraft.day = c.day; ui.editSmartTip = ''; renderEditModal();
+        });
+        document.getElementById('edMonth').addEventListener('change', e => {
+          const c = clampYmd(ui.editDraft.year, e.target.value, ui.editDraft.day);
+          ui.editDraft.month = c.month; ui.editDraft.day = c.day; ui.editSmartTip = ''; renderEditModal();
+        });
+        document.getElementById('edDay').addEventListener('change', e => {
+          ui.editDraft.day = parseInt(e.target.value, 10); ui.editSmartTip = ''; renderEditModal();
+        });
+        document.getElementById('edQuick').addEventListener('input', e => {
+          ui.editDraft.quick = e.target.value;
+          const res = parseQuickDob(ui.editDraft.quick, ui.calMode);
+          if (res) {
+            ui.editDraft.year = res.year; ui.editDraft.month = res.month; ui.editDraft.day = res.day;
+            ui.editSmartTip = res.tip;
+            renderEditModal();
+            const qEl = document.getElementById('edQuick');
+            if (qEl) { qEl.focus(); qEl.setSelectionRange(qEl.value.length, qEl.value.length); }
+          }
+        });
+        document.getElementById('btnSaveEdit').addEventListener('click', () => {
+          const idx = store.candidates.findIndex(x => x.id === d.id);
+          if (idx >= 0) {
+            store.candidates[idx] = Object.assign({}, store.candidates[idx], {
+              name: d.name.trim() || store.candidates[idx].name,
+              year: d.year, month: d.month, day: d.day,
+              status: d.status, note: d.note.trim(), updatedAt: Date.now()
+            });
+            saveStore();
+          }
+          close();
+          renderCompare();
+          showToast('已更新應徵者資料！');
+        });
+      }
+
+      /* =========================================================
+       * 10. 分頁 3：1～9 號圖鑑
+       * ========================================================= */
+      function renderAtlas() {
+        const el = document.getElementById('tab-atlas');
+        const info = NUM_DB[ui.atlasNum];
+        const bComp = NUM_DB[3].comp;
+        const bHarm = NUM_DB[3].harm;
+        const rel = bComp.includes(info.num) ? { t: '🟢 與 3 號店長工作最互補', c: 'green' }
+                  : (bHarm.includes(info.num) ? { t: '🟡 與 3 號店長相處最合拍', c: 'yellow' }
+                  : { t: '🔴 與 3 號店長需清楚分工', c: 'red' });
+
+        el.innerHTML = `
+          <div class="atlas-grid">
+            ${[1,2,3,4,5,6,7,8,9].map(n => `
+              <button type="button" class="atlas-tile ${ui.atlasNum === n ? 'active' : ''}" data-at="${n}">
+                <span class="em">${NUM_DB[n].emoji}</span>
+                <span>${n}號 ${NUM_DB[n].name}</span>
+              </button>
+            `).join('')}
+          </div>
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;">
+              <div>
+                <h2 style="margin:0;font-size:20px;">${info.emoji} ${info.num} 號・${info.name}（${info.keyword}）</h2>
+                <div class="muted small" style="margin-top:3px;">「${info.quote}」</div>
+              </div>
+              <span class="tag tag-${rel.c}">${rel.t}</span>
+            </div>
+            <div class="callout ${rel.c}" style="margin:12px 0;">
+              <strong>🍜 適合拉麵店崗位：</strong>${info.roles.join('、')}<br/>
+              <strong>🤝 跟 3 號店長相處建議：</strong>${info.bossTip}
+            </div>
+            <div class="two-col">
+              <div class="info-box"><h4>🌟 高能量狀態</h4><p>${info.high}</p></div>
+              <div class="info-box"><h4>⚠️ 低能量提醒</h4><p>${info.low}</p></div>
+            </div>
+          </div>
+        `;
+        el.querySelectorAll('[data-at]').forEach(b => b.addEventListener('click', () => {
+          ui.atlasNum = parseInt(b.dataset.at, 10); renderAtlas();
+        }));
+      }
+
+      /* =========================================================
+       * 11. 匯出 / 匯入 / 下載離線版 index.html
+       * ========================================================= */
+      function exportCsv() {
+        const header = ['姓名','西元生日','民國生日','實歲','主性格','入口碼','純數字分','總分','燈號','關係','經驗','通勤','班別','狀態','備註'];
+        const rows = store.candidates.map(c => {
+          const h = calcHolo(c.year, c.month, c.day);
+          const ev = evalPair(h, c, 'all');
+          return [
+            c.name, fmtAd(c.year, c.month, c.day), fmtRocShort(c.year, c.month, c.day),
+            calcAges(c.year, c.month, c.day).actual, `${h.G}號${NUM_DB[h.G].name}`, h.A,
+            ev.pureScore, ev.score, ev.lightText, ev.relLabel,
+            c.exp || '', c.commute || '', c.shift || '', c.status, c.note || ''
+          ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(',');
+        });
+        const csv = '\uFEFF' + [header.join(','), ...rows].join('\r\n');
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+        a.download = '豚將岡山店_生命數字配對名單.csv';
+        a.click();
+        showToast('已匯出 CSV（含西元＋民國雙制生日）');
+      }
+
+      function exportJson() {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([JSON.stringify(store, null, 2)], { type: 'application/json;charset=utf-8' }));
+        a.download = `tonjyo_backup_${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        showToast('已匯出 JSON 備份');
+      }
+
+      function openDownloadModal() {
+        const root = document.getElementById('modalRoot');
+        root.innerHTML = `
+          <div class="modal-backdrop" id="dlBg">
+            <div class="modal">
+              <div class="modal-head">
+                <strong>⬇️ 下載離線單檔 index.html</strong>
+                <button type="button" class="close-x" id="btnCloseDl">×</button>
+              </div>
+              <div class="modal-body">
+                <button type="button" class="btn btn-primary btn-block" id="btnDoDl" style="margin-bottom:12px;">📲 立即下載 index.html</button>
+                <div class="callout green" style="margin-bottom:10px;">
+                  <strong>🤖 Android Chrome 加到主畫面：</strong><br/>
+                  開啟檔案或 GitHub Pages 網址 → 右上角「⋮」→「加到主畫面」。
+                </div>
+                <div class="callout yellow">
+                  <strong>🍎 iPhone Safari 加到主畫面：</strong><br/>
+                  用 Safari 開啟 → 下方「分享」圖示 →「加入主畫面」。
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        const close = () => { root.innerHTML = ''; };
+        document.getElementById('btnCloseDl').addEventListener('click', close);
+        document.getElementById('dlBg').addEventListener('click', e => { if (e.target.id === 'dlBg') close(); });
+        document.getElementById('btnDoDl').addEventListener('click', () => {
+          const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([html], { type: 'text/html;charset=utf-8' }));
+          a.download = 'index.html';
+          a.click();
+          showToast('已開始下載 index.html！');
+        });
+      }
+
+      /* =========================================================
+       * 12. 啟動
+       * ========================================================= */
+      document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+      document.getElementById('btnDownloadOffline').addEventListener('click', openDownloadModal);
+      document.getElementById('jsonImportInput').addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const r = new FileReader();
+        r.onload = () => {
+          try {
+            const p = JSON.parse(r.result);
+            if (!p || !Array.isArray(p.candidates)) throw new Error('bad');
+            store.candidates = p.candidates;
+            if (Array.isArray(p.compareIds)) store.compareIds = p.compareIds.slice(0, 4);
+            saveStore(); renderActive();
+            showToast('成功匯入 JSON 備份！');
+          } catch (err) {
+            showToast('匯入失敗：JSON 格式錯誤');
+          }
+        };
+        r.readAsText(file);
+        e.target.value = '';
+      });
+
+      renderActive();
+    })();
+  </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#C86D2D" />
+  <title>豚將拉麵岡山店・員工生命數字配對小幫手</title>
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --surface-soft: #F3EDE2;
+      --border: #E8E0D4;
+      --text: #1F242B;
+      --muted: #5B626E;
+      --primary: #C86D2D;
+      --primary-dark: #A6551E;
+      --primary-soft: #FDF0E6;
+
+      --green: #1E7A50;
+      --green-bg: #E8F6EE;
+      --green-border: #B8E1C9;
+
+      --yellow: #9E6900;
+      --yellow-bg: #FEF6E0;
+      --yellow-border: #F2D99B;
+
+      --red: #B4382A;
+      --red-bg: #FDECEB;
+      --red-border: #F3C4BF;
+
+      --radius: 16px;
+      --radius-sm: 11px;
+      --shadow: 0 3px 14px rgba(31, 36, 43, 0.06);
+      --shadow-lg: 0 12px 32px rgba(31, 36, 43, 0.16);
+      --font: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 15px;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 15px;
+      color: inherit;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 247, 242, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      padding-top: max(10px, env(safe-area-inset-top));
+    }
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.25;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Bottom Navigation (Mobile) / Top Navigation (Desktop) */
+    .nav-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding-bottom: env(safe-area-inset-bottom);
+      box-shadow: 0 -3px 14px rgba(31, 36, 43, 0.06);
+    }
+    .nav-btn {
+      border: none;
+      background: transparent;
+      min-height: 58px;
+      padding: 6px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      position: relative;
+    }
+    .nav-btn .ico { font-size: 19px; line-height: 1; }
+    .nav-btn.active { color: var(--primary); }
+    .nav-btn.active::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 20%; right: 20%;
+      height: 3px;
+      background: var(--primary);
+      border-radius: 0 0 3px 3px;
+    }
+    .nav-badge {
+      position: absolute;
+      top: 5px;
+      right: calc(50% - 34px);
+      background: var(--primary);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (min-width: 820px) {
+      .nav-bar {
+        position: sticky;
+        top: 63px;
+        bottom: auto;
+        border-top: none;
+        border-bottom: 1px solid var(--border);
+        box-shadow: none;
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        padding: 0 16px;
+      }
+      .nav-btn {
+        flex-direction: row;
+        gap: 6px;
+        min-height: 48px;
+        padding: 10px 22px;
+        font-size: 15px;
+      }
+      .nav-btn.active::before {
+        top: auto; bottom: 0; left: 10%; right: 10%;
+        border-radius: 3px 3px 0 0;
+      }
+      .nav-badge {
+        position: static;
+        margin-left: 4px;
+      }
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 14px calc(88px + env(safe-area-inset-bottom));
+    }
+    @media (min-width: 820px) {
+      .container { padding: 20px 20px 56px; }
+    }
+
+    /* Buttons (min-height >= 44px) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .btn:hover { background: var(--surface-soft); }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-green { background: var(--green); border-color: var(--green); color: #fff; }
+    .btn-danger { background: var(--red-bg); border-color: var(--red-border); color: var(--red); }
+    .btn-sm { min-height: 44px; padding: 6px 12px; font-size: 13px; }
+    .btn-block { width: 100%; }
+
+    /* Cards & Layout */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .card + .card { margin-top: 14px; }
+    .section-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .muted { color: var(--muted); }
+    .small { font-size: 13px; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+    /* Boss Banner */
+    .boss-bar {
+      background: linear-gradient(135deg, #FFFDF9 0%, #FBF0E4 100%);
+      border: 1px solid #EAD6BF;
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .boss-bar strong { color: var(--primary-dark); }
+
+    /* Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .tag-primary { background: var(--primary-soft); color: var(--primary-dark); border-color: #F0C7A9; }
+    .tag-green { background: var(--green-bg); color: var(--green); border-color: var(--green-border); }
+    .tag-yellow { background: var(--yellow-bg); color: var(--yellow); border-color: var(--yellow-border); }
+    .tag-red { background: var(--red-bg); color: var(--red); border-color: var(--red-border); }
+    .tag-dark { background: #2D333B; color: #fff; }
+
+    /* Form */
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+    .input, .select, .textarea {
+      width: 100%;
+      min-height: 46px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #FFFDFB;
+      padding: 8px 12px;
       font-size: 15px;
       outline: none;
     }
