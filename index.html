@@ -1,0 +1,2244 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#C85A32" />
+  <title>豚將拉麵岡山店・員工生命數字配對小幫手</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --surface-warm: #F4EFE7;
+      --border: #EAE3D8;
+      --text: #24201C;
+      --muted: #6B625A;
+      --primary: #C85A32;
+      --primary-dark: #A94522;
+      --primary-soft: #FCECE6;
+
+      /* 評價燈號 */
+      --green-text: #1F6F4A;
+      --green-bg: #E8F5EE;
+      --green-border: #BFE2CE;
+
+      --yellow-text: #9A6700;
+      --yellow-bg: #FEF5DF;
+      --yellow-border: #F2DB9F;
+
+      --orange-text: #B04120;
+      --orange-bg: #FDEEE8;
+      --orange-border: #F4C8B6;
+
+      --radius: 18px;
+      --radius-sm: 12px;
+      --shadow: 0 4px 16px rgba(36, 32, 28, 0.06);
+      --shadow-lg: 0 14px 36px rgba(36, 32, 28, 0.16);
+      --font: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 15px;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 15px;
+      color: inherit;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 247, 242, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      padding-top: max(10px, env(safe-area-inset-top));
+    }
+    .topbar-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand-title {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      line-height: 1.2;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* Navigation: Mobile bottom, Desktop top */
+    .nav-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding-bottom: env(safe-area-inset-bottom);
+      box-shadow: 0 -4px 16px rgba(36, 32, 28, 0.06);
+    }
+    .nav-btn {
+      border: none;
+      background: transparent;
+      min-height: 58px;
+      padding: 7px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      position: relative;
+    }
+    .nav-btn .ico { font-size: 19px; line-height: 1; }
+    .nav-btn.active { color: var(--primary); }
+    .nav-btn.active::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 18%; right: 18%;
+      height: 3px;
+      background: var(--primary);
+      border-radius: 0 0 3px 3px;
+    }
+    .nav-badge {
+      position: absolute;
+      top: 5px;
+      right: calc(50% - 26px);
+      background: var(--primary);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (min-width: 820px) {
+      .nav-bar {
+        position: sticky;
+        top: 63px;
+        bottom: auto;
+        border-top: none;
+        border-bottom: 1px solid var(--border);
+        box-shadow: none;
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        padding: 0 16px;
+      }
+      .nav-btn {
+        flex-direction: row;
+        gap: 6px;
+        min-height: 48px;
+        padding: 10px 18px;
+        font-size: 15px;
+      }
+      .nav-btn.active::before {
+        top: auto; bottom: 0; left: 12%; right: 12%;
+        border-radius: 3px 3px 0 0;
+      }
+      .nav-badge {
+        position: static;
+        margin-left: 4px;
+      }
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 16px 14px calc(90px + env(safe-area-inset-bottom));
+    }
+    @media (min-width: 820px) {
+      .container { padding: 20px 20px 56px; }
+    }
+
+    /* Buttons (min-height 44px for touch) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--surface-warm); }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-green {
+      background: var(--green-text);
+      border-color: var(--green-text);
+      color: #fff;
+    }
+    .btn-soft {
+      background: var(--primary-soft);
+      border-color: #F2C9BA;
+      color: var(--primary-dark);
+    }
+    .btn-danger {
+      background: var(--orange-bg);
+      border-color: var(--orange-border);
+      color: var(--orange-text);
+    }
+    .btn-sm {
+      min-height: 36px;
+      padding: 4px 10px;
+      font-size: 13px;
+      border-radius: 10px;
+    }
+    .btn-block { width: 100%; }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .card + .card { margin-top: 14px; }
+    .section-title {
+      font-size: 16px;
+      font-weight: 900;
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .muted { color: var(--muted); }
+    .small { font-size: 13px; }
+
+    /* Chips & Tags */
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--surface-warm);
+      color: var(--text);
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .tag-green { background: var(--green-bg); color: var(--green-text); border-color: var(--green-border); }
+    .tag-yellow { background: var(--yellow-bg); color: var(--yellow-text); border-color: var(--yellow-border); }
+    .tag-orange { background: var(--orange-bg); color: var(--orange-text); border-color: var(--orange-border); }
+    .tag-primary { background: var(--primary-soft); color: var(--primary-dark); border-color: #F2C9BA; }
+    .tag-dark { background: #2D2824; color: #fff; }
+
+    /* Mini Boss Bar */
+    .mini-boss {
+      background: linear-gradient(135deg, #FFFDF9 0%, #FBF0E4 100%);
+      border: 1px solid #EBD7C0;
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .mini-boss strong { color: var(--primary-dark); }
+
+    /* 3-Step Guide */
+    .steps-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .step-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 7px 6px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .step-pill.on {
+      background: var(--primary-soft);
+      border-color: #F0C4B4;
+      color: var(--primary-dark);
+    }
+
+    /* Form Controls */
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+    .input, .select, .textarea {
+      width: 100%;
+      min-height: 46px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #FFFDFB;
+      padding: 9px 12px;
+      font-size: 15px;
+      outline: none;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(200, 90, 50, 0.14);
+      background: #fff;
+    }
+    .textarea { min-height: 76px; resize: vertical; }
+    .dob-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* Toggle Choice Pills */
+    .choice-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .choice-btn {
+      min-height: 38px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .choice-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* Result Banner */
+    .result-banner {
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      border: 1.5px solid transparent;
+    }
+    .result-banner.green { background: var(--green-bg); border-color: var(--green-border); color: var(--green-text); }
+    .result-banner.yellow { background: var(--yellow-bg); border-color: var(--yellow-border); color: var(--yellow-text); }
+    .result-banner.orange { background: var(--orange-bg); border-color: var(--orange-border); color: var(--orange-text); }
+    .score-circle {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+      border: 3px solid currentColor;
+    }
+    .score-circle .num { font-size: 28px; font-weight: 900; line-height: 1; }
+    .score-circle .lbl { font-size: 11px; font-weight: 800; }
+
+    /* 4 Info Boxes */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin: 12px 0;
+    }
+    @media (min-width: 680px) {
+      .info-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .info-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .info-box h4 {
+      margin: 0 0 5px;
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--text);
+    }
+    .info-box p, .info-box ul {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text);
+    }
+    .info-box ul { padding-left: 18px; }
+    .info-box li { margin-bottom: 3px; }
+
+    .cta-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    @media (min-width: 600px) {
+      .cta-row { grid-template-columns: 1.2fr 1.2fr 0.8fr; }
+    }
+
+    /* Collapsible */
+    details.fold {
+      margin-top: 12px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #FFFDFB;
+      overflow: hidden;
+    }
+    details.fold summary {
+      padding: 12px 14px;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--primary-dark);
+      background: var(--surface-warm);
+    }
+    details.fold summary::-webkit-details-marker { display: none; }
+    details.fold .fold-body { padding: 14px; }
+
+    /* Sub-tabs Segmented Toggle */
+    .seg-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 4px;
+      gap: 4px;
+      margin-bottom: 14px;
+    }
+    .seg-btn {
+      min-height: 44px;
+      border: none;
+      background: transparent;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--primary-dark);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .seg-count {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 11px;
+      font-weight: 900;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    /* Compare Table */
+    .table-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+    }
+    .cmp-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      font-size: 13.5px;
+    }
+    .cmp-table th, .cmp-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      vertical-align: top;
+      text-align: left;
+    }
+    .cmp-table th:first-child, .cmp-table td:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      background: #F9F5EE;
+      font-weight: 800;
+      color: var(--text);
+      min-width: 108px;
+      max-width: 120px;
+    }
+    .cmp-table tr:last-child td { border-bottom: none; }
+
+    /* Saved Card */
+    .saved-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+    .saved-card + .saved-card { margin-top: 10px; }
+    .saved-card.green { border-left-color: var(--green-text); }
+    .saved-card.yellow { border-left-color: var(--yellow-text); }
+    .saved-card.orange { border-left-color: var(--orange-text); }
+
+    /* House SVG */
+    .house-wrap { display: flex; justify-content: center; }
+    .house-svg { width: 100%; max-width: 310px; height: auto; display: block; }
+
+    /* Spectrum Bars */
+    .spec-row { margin-bottom: 10px; }
+    .spec-head { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+    .spec-track {
+      position: relative;
+      height: 12px;
+      background: #EAE2D6;
+      border-radius: 999px;
+    }
+    .spec-dot {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.28);
+    }
+    .spec-dot.boss { background: var(--primary); z-index: 2; }
+    .spec-dot.cand { background: var(--green-text); z-index: 3; width: 12px; height: 12px; }
+
+    /* Atlas 3x3 grid */
+    .atlas-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .atlas-tile {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 10px 6px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-weight: 800;
+      font-size: 13px;
+      position: relative;
+    }
+    .atlas-tile .em { font-size: 20px; }
+    .atlas-tile.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .atlas-dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      position: absolute; top: 7px; right: 7px;
+      border: 1.5px solid #fff;
+    }
+    .atlas-dot.green { background: var(--green-text); }
+    .atlas-dot.yellow { background: var(--yellow-text); }
+    .atlas-dot.orange { background: var(--orange-text); }
+
+    /* Two-column helper */
+    .two-col { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 720px) { .two-col { grid-template-columns: 1fr 1fr; } }
+    .three-col { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 720px) { .three-col { grid-template-columns: repeat(3, 1fr); } }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 90;
+      background: rgba(24, 20, 16, 0.56);
+      backdrop-filter: blur(3px);
+      display: flex; align-items: flex-end; justify-content: center;
+    }
+    @media (min-width: 700px) { .modal-backdrop { align-items: center; padding: 20px; } }
+    .modal {
+      background: var(--surface);
+      width: 100%; max-width: 680px; max-height: 90vh;
+      border-radius: 20px 20px 0 0;
+      display: flex; flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+    @media (min-width: 700px) { .modal { border-radius: 20px; } }
+    .modal-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      background: #FFFDF9;
+    }
+    .modal-body { padding: 16px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    .close-x {
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 1px solid var(--border); background: var(--surface);
+      font-size: 18px; font-weight: 800; cursor: pointer;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: calc(80px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      background: #24201C;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      z-index: 120;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: var(--shadow-lg);
+      white-space: nowrap;
+    }
+    .toast button {
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .callout {
+      border-radius: 12px;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 14px;
+    }
+    .callout.green { background: var(--green-bg); border-color: var(--green-border); }
+    .callout.yellow { background: var(--yellow-bg); border-color: var(--yellow-border); }
+    .callout.orange { background: var(--orange-bg); border-color: var(--orange-border); }
+
+    .empty-state {
+      text-align: center;
+      padding: 34px 18px;
+      background: var(--surface);
+      border: 1.5px dashed var(--border);
+      border-radius: var(--radius);
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <div class="brand-title">🍜 豚將岡山店・生命數字配對</div>
+        <div class="brand-sub">白話好懂・離線也能用</div>
+      </div>
+      <button type="button" class="btn btn-primary btn-sm" id="btnSaveToPhone">⬇️ 存到手機</button>
+    </div>
+  </header>
+
+  <!-- Navigation (4 Tabs) -->
+  <nav class="nav-bar" aria-label="主導覽">
+    <button type="button" class="nav-btn active" data-tab="match">
+      <span class="ico">⚡</span><span>立即配對</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="compare">
+      <span class="ico">⚖️</span><span>比較與儲存</span>
+      <span class="nav-badge hidden" id="navSavedBadge">0</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="boss">
+      <span class="ico">👑</span><span>店長檔案</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="atlas">
+      <span class="ico">📖</span><span>1～9 速查</span>
+    </button>
+  </nav>
+
+  <main class="container">
+    <section id="tab-match" class="tab-panel"></section>
+    <section id="tab-compare" class="tab-panel hidden"></section>
+    <section id="tab-boss" class="tab-panel hidden"></section>
+    <section id="tab-atlas" class="tab-panel hidden"></section>
+  </main>
+
+  <div id="modalRoot"></div>
+  <input type="file" id="jsonImportInput" accept=".json,application/json" class="hidden" />
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================
+       * 1. 全新空名單 Storage Key（完全不預載任何應徵者）
+       * ========================================================= */
+      const STORAGE_KEY = 'tonjyo_match_v2_empty';
+      const DEFAULT_OWNER = { name: '黃聖晏', role: '豚將拉麵岡山店・店長', year: 1988, month: 11, day: 20 };
+
+      const STATUS_LIST = ['考慮中', '約面試', '優先錄取', '暫不考慮'];
+      const SHIFT_LIST = ['早班', '晚班', '假日', '彈性'];
+      const EXP_LIST = ['無經驗但肯學', '有餐飲經驗', '內場煮麵熟手'];
+
+      /* =========================================================
+       * 2. 1～9 號人完整資料庫（白話拉麵店版）
+       * ========================================================= */
+      const NUM_DB = {
+        1: {
+          num: 1, name: '白板筆', emoji: '🖊️', archetype: '無中生有的創新者',
+          tagline: '有主見、點子多、動作快',
+          shopStyle: '做事俐落不拖泥帶水，交代清楚目標就能自己衝出來。',
+          bestPositions: ['煮麵主力', '獨立收尾', '活動執行'],
+          strengths: ['行動力超快、不太需要催', '遇到新任務敢主動扛起解法'],
+          watchOut: ['容易覺得別人太慢、急著自己來', '有時主見較強，不愛被盯太細'],
+          expectation: '工作成就感（感覺自己很能幹、做得快）',
+          lowEnergySign: '太獨斷、不聽別人講話',
+          avoidTip: '信任夥伴，別什麼都自己硬扛',
+          talkTip: '「這區交給你負責，照你的方式衝，有需要再喊我！」',
+          interviewQs: [
+            '以前工作或社團有沒有遇過什麼麻煩，是你自己想辦法解決的？',
+            '如果你覺得某個流程太慢，你會怎麼跟店長討論？'
+          ],
+          complementary: [2, 4, 6],
+          compatible: [3, 5, 8],
+          axis: { rational: 70, efficiency: 80, self: 80, note: '精準數值' }
+        },
+        2: {
+          num: 2, name: '便利貼', emoji: '🗒️', archetype: '人際和諧的協調者',
+          tagline: '溫和細心、最會看臉色補位',
+          shopStyle: '服務親切有溫度，客人覺得很舒服，也會主動幫夥伴補位。',
+          bestPositions: ['外場帶位', '收銀招呼', '內外協調'],
+          strengths: ['同理心強、很容易跟團隊打成一片', '對氣氛變化敏銳，能緩和尖峰緊繃'],
+          watchOut: ['太容易把別人的壞臉色往心裡去', '忙不過來時不好意思開口求助'],
+          expectation: '有人聽他說話、被當成知心夥伴',
+          lowEnergySign: '委屈吞忍、突然變得很沉默',
+          avoidTip: '鼓勵他直接說出想法，別用吼的',
+          talkTip: '「今天辛苦啦～有沒有哪裡覺得卡卡的？直接跟店長說沒關係。」',
+          interviewQs: [
+            '如果尖峰時段很忙、同事語氣有點急，你通常會怎麼調適？',
+            '你比較喜歡跟客人互動的外場，還是專心做事的內場？'
+          ],
+          complementary: [1, 3, 8],
+          compatible: [4, 6, 9],
+          axis: { rational: 30, efficiency: 40, self: 80, note: '精準數值' }
+        },
+        3: {
+          num: 3, name: '簡報筆', emoji: '🎤', archetype: '熱情活力的行動派',
+          tagline: '招呼熱情、想到就衝',
+          shopStyle: '嗓音宏亮有朝氣，能帶動整間店的氣氛，尖峰節奏感很強。',
+          bestPositions: ['外場喊單', '尖峰帶氣氛', '行銷支援'],
+          strengths: ['熱情有感染力、不怕生', '反應快，想到好點子就馬上行動'],
+          watchOut: ['有時動作快卻忘了小細節', '忙起來容易心急、語氣衝出來'],
+          expectation: '觀眾與掌聲、被看到與被肯定',
+          lowEnergySign: '太急躁發火、三分鐘熱度',
+          avoidTip: '不要在生氣當下講話或做決定',
+          talkTip: '「剛剛那波你招呼超讚！等等記得先把桌面收完再接下一組喔。」',
+          interviewQs: [
+            '如果現場很忙又要同時顧好招呼跟細節，你會怎麼安排順序？',
+            '你最喜歡工作中有什麼樣的氣氛或成就感？'
+          ],
+          complementary: [2, 4, 7],
+          compatible: [1, 5, 9],
+          axis: { rational: 40, efficiency: 80, self: 35, note: '精準數值' }
+        },
+        4: {
+          num: 4, name: '資料夾', emoji: '🗂️', archetype: '規則至上的實踐家',
+          tagline: '照 SOP 做最穩、可靠細心',
+          shopStyle: '最讓店長安心的定海神針！備料、清潔、時間與帳務都會守得很牢。',
+          bestPositions: ['備料切菜', '庫存盤點', '精準煮麵', '核帳收銀'],
+          strengths: ['守時守規矩，照步驟做幾乎不出錯', '穩定度高，能補齊 3 號店長的衝勁'],
+          watchOut: ['不喜歡臨時改班或沒有標準流程', '突發狀況太亂時容易緊張焦慮'],
+          expectation: '提前準備好流程、講清楚標準',
+          lowEnergySign: '怕臨時變動、臭臉躲起來不說話',
+          avoidTip: '事先講清楚步驟，再慢慢給一點彈性',
+          talkTip: '「我們今天流程就照這張清單走，有臨時變動我會提前先跟你說。」',
+          interviewQs: [
+            '如果你照規定在做，但尖峰臨時需要插單換順序，你會怎麼應變？',
+            '你喜歡先照明確步驟把事情學熟，還是邊做邊自己摸索？'
+          ],
+          complementary: [1, 3, 5],
+          compatible: [2, 6, 8],
+          axis: { rational: 85, efficiency: 75, self: 60, note: '傾向參考：重流程' }
+        },
+        5: {
+          num: 5, name: '行動電源', emoji: '🔋', archetype: '自由奔放的冒險家',
+          tagline: '反應快、適應力強、幽默',
+          shopStyle: '學新站點超快，越有變化越起勁，尖峰突發狀況處理很靈活。',
+          bestPositions: ['機動支援', '跨站輪調', '假日尖峰外場'],
+          strengths: ['不怕生、臨場反應超快', '樂觀幽默，能幫團隊舒緩壓力'],
+          watchOut: ['覺得太死板枯燥會想摸魚或離職', '偶爾容易忘記收尾小細節'],
+          expectation: '明確的目標方向與成長彈性',
+          lowEnergySign: '覺得被管死就想走人、愛拖延',
+          avoidTip: '用目標引領，不要用死板規矩盯人',
+          talkTip: '「學會這站之後你就能多支援一個區域，班表也會更好安排喔！」',
+          interviewQs: [
+            '如果每天重複做差不多的備料工作，你會怎麼讓自己保持熱忱？',
+            '你希望排班上是固定時段，還是彈性輪班？'
+          ],
+          complementary: [4, 6, 7],
+          compatible: [1, 3, 9],
+          axis: { rational: 35, efficiency: 35, self: 75, note: '傾向參考：重彈性' }
+        },
+        6: {
+          num: 6, name: '放大鏡', emoji: '🔍', archetype: '完美主義的策略家',
+          tagline: '重視品質衛生、眼尖抓問題',
+          shopStyle: '一眼就能看出擺盤歪了、桌面黏了或服務少了一句話，是店內品質守門員。',
+          bestPositions: ['出餐品管', '環境衛生', '資深帶新人'],
+          strengths: ['責任心極強，做事有質感零敷衍', '很會照顧團隊，主動發現沒人注意的細節'],
+          watchOut: ['對自己跟別人要求都高，容易心累', '覺得別人在混的時候容易不開心'],
+          expectation: '覺得自己做有價值的事、用心被看見',
+          lowEnergySign: '吹毛求疵、嫌這個不好那個不對',
+          avoidTip: '先求有、再求好，別什麼都要求 100 分',
+          talkTip: '「多虧你幫忙把關擺盤跟清潔，客人評價真的很好！」',
+          interviewQs: [
+            '尖峰客人很多、只能先做到 80 分求快的時候，你會怎麼調整心態？',
+            '你看到同事有個小地方沒弄好，通常會怎麼提醒他？'
+          ],
+          complementary: [1, 5, 9],
+          compatible: [2, 4, 8],
+          axis: { rational: 75, efficiency: 80, self: 55, note: '傾向參考：重質感' }
+        },
+        7: {
+          num: 7, name: '計算機', emoji: '🧮', archetype: '知識鑽研的專家',
+          tagline: '邏輯強、學得快、愛搞懂原理',
+          shopStyle: '冷靜不慌亂，告訴他「為什麼要這樣煮麵」之後，他會做得又穩又有效率。',
+          bestPositions: ['湯頭控溫', '麵條計時', '流程優化'],
+          strengths: ['冷靜觀察力強，能找出省力快方法', '對數字與原理敏銳，學技術很紮實'],
+          watchOut: ['有時話不多，看起來像冷冷的', '碰到沒邏輯的指令會想反問'],
+          expectation: '講清楚真相與原因',
+          lowEnergySign: '愛質疑、鑽牛角尖變冷漠',
+          avoidTip: '直接說清楚「為什麼」，別只喊加油',
+          talkTip: '「這樣先下麵再燙青菜能省 10 秒，出餐會最剛好，你試試看。」',
+          interviewQs: [
+            '你學新工作的時候，會喜歡把每個步驟的原因都問清楚嗎？',
+            '如果需要同時接待比較熱情的客人，你會覺得自在嗎？'
+          ],
+          complementary: [3, 5, 8],
+          compatible: [2, 4, 9],
+          axis: { rational: 90, efficiency: 55, self: 80, note: '傾向參考：重邏輯' }
+        },
+        8: {
+          num: 8, name: '咖啡機', emoji: '☕', archetype: '領導群眾的成功者',
+          tagline: '責任感超強、想扛大事',
+          shopStyle: '抗壓性爆表，越是爆單越穩得住！有當幹部或控台副手的潛力。',
+          bestPositions: ['假日控台', '儲備幹部', '內外調度'],
+          strengths: ['肯扛責任、動作有份量、能罩住現場', '目標感明確，做事看重實際結果'],
+          watchOut: ['愛面子，不高興時容易悶著', '兩個愛指揮的人同班容易搶主導權'],
+          expectation: '被需要、覺得自己幫得上忙',
+          lowEnergySign: '愛面子悶氣、想控制全部細節',
+          avoidTip: '分工清楚，別讓彼此搶主導權',
+          talkTip: '「這時段內場交給你罩，我專心顧外場收銀，有事我們隨時對一下！」',
+          interviewQs: [
+            '以前打工有沒有遇過需要你帶新人或幫大家扛責的經驗？',
+            '如果跟主管對做事方式意見不同，你會怎麼溝通？'
+          ],
+          complementary: [2, 7, 9],
+          compatible: [1, 4, 6],
+          axis: { rational: 70, efficiency: 90, self: 45, note: '傾向參考：重結果' }
+        },
+        9: {
+          num: 9, name: '電腦支架', emoji: '💻', archetype: '圓滿與智慧的賦能者',
+          tagline: '好相處、包容樂觀、人緣好',
+          shopStyle: '氣場很舒服，幾乎跟誰搭班都能處得來，客源與團隊人緣都很加分。',
+          bestPositions: ['微笑接待', '跨站彈性支援', '顧客關懷'],
+          strengths: ['包容力強、配合度高、很少與人衝突', '正向樂觀，能帶給客人溫暖印象'],
+          watchOut: ['尖峰時動作節奏偶爾偏溫和慢一點', '怕起衝突，有問題可能不會主動反映'],
+          expectation: '被認可與重視、工作有意義',
+          lowEnergySign: '容易拖延空想、覺得不被看重就退縮',
+          avoidTip: '給明確小任務，幫忙抓住當下節奏',
+          talkTip: '「客人剛剛誇你笑起來很親切！接下來 10 分鐘我們一起把這排桌收好。」',
+          interviewQs: [
+            '在尖峰很趕的時候，你有沒有自己加速節奏的小方法？',
+            '你最希望在工作中得到主管什麼樣的肯定？'
+          ],
+          complementary: [6, 8],
+          compatible: [2, 3, 5, 7],
+          axis: { rational: 30, efficiency: 45, self: 25, note: '傾向參考：重配合' }
+        }
+      };
+
+      /* =========================================================
+       * 3. 狀態與讀寫（完全清空預設名單）
+       * ========================================================= */
+      function loadStore() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              return {
+                owner: parsed.owner && parsed.owner.year ? parsed.owner : Object.assign({}, DEFAULT_OWNER),
+                candidates: Array.isArray(parsed.candidates) ? parsed.candidates : [],
+                compareIds: Array.isArray(parsed.compareIds) ? parsed.compareIds.slice(0, 4) : []
+              };
+            }
+          }
+        } catch (e) {}
+        return {
+          owner: Object.assign({}, DEFAULT_OWNER),
+          candidates: [],
+          compareIds: []
+        };
+      }
+
+      const store = loadStore();
+      function saveStore() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch (e) {}
+      }
+
+      let ui = {
+        activeTab: 'match',          // match | compare | boss | atlas
+        compareSub: 'board',         // board | saved
+        atlasNum: 3,
+        // 立即配對頁表單
+        form: {
+          editingId: null,
+          name: '',
+          year: 2000,
+          month: 5,
+          day: 12,
+          quickDob: '',
+          shift: '',
+          exp: '',
+          note: '',
+          status: '考慮中',
+          hasCalculated: false
+        },
+        // 已儲存篩選
+        filter: { q: '', status: 'all', sort: 'score_desc' },
+        // 刪除復原暫存
+        lastDeleted: null,
+        undoTimer: null
+      };
+
+      /* =========================================================
+       * 4. 精確全息生命數字演算法（林俊安課程規則）
+       * ========================================================= */
+      function red(n) {
+        let x = Math.abs(parseInt(n, 10) || 0);
+        if (x === 0) return 0;
+        while (x >= 10) {
+          let sum = 0;
+          while (x > 0) {
+            sum += x % 10;
+            x = Math.floor(x / 10);
+          }
+          x = sum;
+        }
+        return x;
+      }
+
+      function maxDaysInMonth(y, m) {
+        return new Date(y, m, 0).getDate();
+      }
+
+      function clampDate(y, m, d) {
+        const yy = Math.min(2015, Math.max(1950, parseInt(y, 10) || 2000));
+        const mm = Math.min(12, Math.max(1, parseInt(m, 10) || 1));
+        const maxD = maxDaysInMonth(yy, mm);
+        const dd = Math.min(maxD, Math.max(1, parseInt(d, 10) || 1));
+        return { year: yy, month: mm, day: dd };
+      }
+
+      function fmtDate(y, m, d) {
+        return `${String(y).padStart(4, '0')}/${String(m).padStart(2, '0')}/${String(d).padStart(2, '0')}`;
+      }
+
+      function calcAge(y, m, d) {
+        const now = new Date();
+        let age = now.getFullYear() - y;
+        const mDiff = (now.getMonth() + 1) - m;
+        if (mDiff < 0 || (mDiff === 0 && now.getDate() < d)) age--;
+        return age;
+      }
+
+      function calcHologram(year, month, day) {
+        const c = clampDate(year, month, day);
+        const yyyy = String(c.year).padStart(4, '0');
+        const mm = String(c.month).padStart(2, '0');
+        const dd = String(c.day).padStart(2, '0');
+        const [y1, y2, y3, y4, m1, m2, d1, d2] = (yyyy + mm + dd).split('').map(Number);
+
+        const A = red(d1 + d2); // 入口碼
+        const B = red(m1 + m2); // 月份碼
+        const C = red(y1 + y2); // 年份前
+        const isYear00 = (y3 === 0 && y4 === 0);
+        const D = isYear00 ? 5 : red(y3 + y4); // 2000年規則：D=5
+
+        const E = red(A + B); // 左合碼
+        const F = red(C + D); // 右合碼
+        const G = red(E + F); // 主性格 60%
+
+        const L1 = red(A + E);
+        const L2 = red(B + E);
+        const L3 = red(L1 + L2);
+
+        const R1 = red(C + F);
+        const R2 = red(D + F);
+        const R3 = red(R1 + R2);
+
+        const roofLeft = red(F + G);
+        const roofRight = red(E + G);
+        const roofTop = red(roofLeft + roofRight);
+
+        const core7 = [A, B, C, D, E, F, G];
+        const counts = { 1:0, 2:0, 3:0, 4:0, 5:0, 6:0, 7:0, 8:0, 9:0 };
+        core7.forEach(n => { if (counts[n] !== undefined) counts[n]++; });
+
+        return {
+          ...c, formatted: fmtDate(c.year, c.month, c.day),
+          digits: { y1, y2, y3, y4, m1, m2, d1, d2 },
+          isYear00,
+          A, B, C, D, E, F, G,
+          L1, L2, L3,
+          R1, R2, R3,
+          roofLeft, roofRight, roofTop,
+          core7, counts
+        };
+      }
+
+      /* =========================================================
+       * 5. 透明易懂的配對評分邏輯（純生命數字 + 實務加分分開呈現）
+       * ========================================================= */
+      function evalPair(ownerHolo, candHolo, prac) {
+        const oInfo = NUM_DB[ownerHolo.G];
+        const cInfo = NUM_DB[candHolo.G];
+
+        let base = 66;
+        let light = 'orange';
+        let lightLabel = '可試試・需清楚分工磨合';
+        let lightEmoji = '🟠';
+        let relText = '分工磨合型';
+
+        if (oInfo.complementary.includes(candHolo.G)) {
+          base = 82; light = 'green'; lightLabel = '強烈推薦！店內神隊友'; lightEmoji = '🟢'; relText = '工作最互補';
+        } else if (oInfo.compatible.includes(candHolo.G)) {
+          base = 75; light = 'yellow'; lightLabel = '合拍好相處・可培養'; lightEmoji = '🟡'; relText = '相處最合拍';
+        }
+
+        const breakdown = [`主性格 ${candHolo.G}號（${relText}）基礎分 ${base}`];
+        let bonus = 0;
+
+        // 入口碼(A)或左合碼(E)命中店長互補碼（上限+10）
+        let aeAdd = 0;
+        if (oInfo.complementary.includes(candHolo.A)) {
+          aeAdd += 6;
+          breakdown.push(`入口碼 ${candHolo.A}號 命中店長互補 (+6)`);
+        }
+        if (candHolo.E !== candHolo.A && oInfo.complementary.includes(candHolo.E)) {
+          aeAdd += 6;
+          breakdown.push(`左合碼 ${candHolo.E}號 命中店長互補 (+6)`);
+        }
+        if (aeAdd > 10) aeAdd = 10;
+        bonus += aeAdd;
+
+        // 對方入口碼與店長入口碼同頻或互補
+        const oEntry = NUM_DB[ownerHolo.A];
+        if (candHolo.A === ownerHolo.A || oEntry.complementary.includes(candHolo.A)) {
+          bonus += 4;
+          breakdown.push(`入口碼 ${candHolo.A}號 與店長入口 ${ownerHolo.A}號 合拍/互補 (+4)`);
+        }
+
+        // 核心碼是否補齊 4(SOP)、6(細節)、2(協調)
+        const otherCores = [candHolo.A, candHolo.B, candHolo.C, candHolo.D, candHolo.E, candHolo.F];
+        const hasHelp = otherCores.some(n => n === 4 || n === 6 || n === 2);
+        if (hasHelp) {
+          bonus += 4;
+          breakdown.push(`核心數字自帶 2/4/6 穩健補位碼 (+4)`);
+        }
+
+        let score = Math.min(98, Math.max(55, base + bonus));
+
+        // 實務加分（獨立顯示，不混淆純數字分）
+        const pracTags = [];
+        let starBonus = 0;
+        if (prac && prac.exp === '內場煮麵熟手') { pracTags.push('經驗強・即戰力'); starBonus += 0.6; }
+        else if (prac && prac.exp === '有餐飲經驗') { pracTags.push('有餐飲經驗'); starBonus += 0.35; }
+        else if (prac && prac.exp === '無經驗但肯學') { pracTags.push('願意從頭學'); }
+
+        if (prac && prac.shift) { pracTags.push(`班別：${prac.shift}`); if (prac.shift === '彈性' || prac.shift === '假日') starBonus += 0.2; }
+
+        let stars = 3;
+        if (score >= 88) stars = 4.6;
+        else if (score >= 80) stars = 4.2;
+        else if (score >= 73) stars = 3.6;
+        else stars = 3.0;
+        stars = Math.min(5, Math.round(stars + starBonus));
+
+        // 一句話白話總結
+        let summary = '';
+        if (light === 'green') {
+          summary = `你是${ownerHolo.G}號（${oInfo.name}）店長，他是${candHolo.G}號（${cInfo.name}），剛好是工作最互補的組合！他能幫你把店裡顧得更穩。`;
+        } else if (light === 'yellow') {
+          summary = `你是${ownerHolo.G}號（${oInfo.name}），他是${candHolo.G}號（${cInfo.name}），兩人相處起來順暢好溝通，很適合慢慢培養成得力夥伴。`;
+        } else {
+          summary = `你跟他都很有自己的節奏（${ownerHolo.G}號 vs ${candHolo.G}號）。只要事先把分工與負責區域講清楚，依然能合作得很好！`;
+        }
+
+        return {
+          score, light, lightLabel, lightEmoji, relText,
+          breakdown, summary, pracTags, stars
+        };
+      }
+
+      /* =========================================================
+       * 6. 共用元件：安全逃逸、Toast、房子圖 SVG、三軸對比條
+       * ========================================================= */
+      function esc(s) {
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function showToast(msg, undoFn) {
+        const old = document.querySelector('.toast');
+        if (old) old.remove();
+        clearTimeout(ui.undoTimer);
+        const el = document.createElement('div');
+        el.className = 'toast';
+        el.innerHTML = `<span>${esc(msg)}</span>${undoFn ? '<button type="button" id="btnUndoToast">復原</button>' : ''}`;
+        document.body.appendChild(el);
+        if (undoFn) {
+          document.getElementById('btnUndoToast').addEventListener('click', () => {
+            undoFn();
+            el.remove();
+          });
+        }
+        ui.undoTimer = setTimeout(() => el.remove(), undoFn ? 5000 : 2500);
+      }
+
+      function renderHouseSVG(h, label) {
+        const m = NUM_DB[h.G];
+        return `
+          <div class="house-wrap">
+            <svg class="house-svg" viewBox="0 0 320 264" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="全息能量房子圖">
+              <polygon points="160,16 56,92 264,92" fill="#FEF5DF" stroke="#C88A2E" stroke-width="2.5" stroke-linejoin="round"/>
+              <rect x="66" y="92" width="188" height="148" rx="10" fill="#FFFFFF" stroke="#EAE3D8" stroke-width="2"/>
+              <line x1="66" y1="146" x2="254" y2="146" stroke="#EAE3D8" stroke-width="1.5"/>
+              <line x1="66" y1="194" x2="254" y2="194" stroke="#EAE3D8" stroke-width="1.5"/>
+              <line x1="160" y1="146" x2="160" y2="240" stroke="#EAE3D8" stroke-width="1.5"/>
+              <line x1="113" y1="194" x2="113" y2="240" stroke="#EAE3D8" stroke-width="1.5"/>
+              <line x1="207" y1="194" x2="207" y2="240" stroke="#EAE3D8" stroke-width="1.5"/>
+
+              <circle cx="160" cy="40" r="16" fill="#C88A2E"/>
+              <text x="160" y="45" text-anchor="middle" font-size="16" font-weight="900" fill="#FFFFFF">${h.roofTop}</text>
+              <circle cx="118" cy="72" r="13" fill="#FFF" stroke="#C88A2E" stroke-width="1.8"/>
+              <text x="118" y="77" text-anchor="middle" font-size="13" font-weight="800" fill="#9A6700">${h.roofLeft}</text>
+              <circle cx="202" cy="72" r="13" fill="#FFF" stroke="#C88A2E" stroke-width="1.8"/>
+              <text x="202" y="77" text-anchor="middle" font-size="13" font-weight="800" fill="#9A6700">${h.roofRight}</text>
+              <text x="160" y="88" text-anchor="middle" font-size="9" font-weight="700" fill="#9A6700">屋頂 ${h.roofTop}（左${h.roofLeft} 右${h.roofRight}）</text>
+
+              <circle cx="160" cy="119" r="22" fill="#C85A32"/>
+              <text x="160" y="126" text-anchor="middle" font-size="22" font-weight="900" fill="#FFFFFF">${h.G}</text>
+              <text x="207" y="116" text-anchor="middle" font-size="10" font-weight="800" fill="#C85A32">主性格60%</text>
+              <text x="207" y="129" text-anchor="middle" font-size="10" font-weight="700" fill="#6B625A">${m.emoji}${m.name}</text>
+
+              <text x="113" y="164" text-anchor="middle" font-size="10" font-weight="700" fill="#6B625A">左合 10%</text>
+              <text x="113" y="185" text-anchor="middle" font-size="20" font-weight="900" fill="#24201C">${h.E}</text>
+              <text x="207" y="164" text-anchor="middle" font-size="10" font-weight="700" fill="#6B625A">右合 10%</text>
+              <text x="207" y="185" text-anchor="middle" font-size="20" font-weight="900" fill="#24201C">${h.F}</text>
+
+              <text x="89.5" y="210" text-anchor="middle" font-size="9" font-weight="800" fill="#C85A32">入口A</text>
+              <text x="89.5" y="230" text-anchor="middle" font-size="18" font-weight="900" fill="#C85A32">${h.A}</text>
+              <text x="136.5" y="210" text-anchor="middle" font-size="9" font-weight="700" fill="#6B625A">月B</text>
+              <text x="136.5" y="230" text-anchor="middle" font-size="18" font-weight="900" fill="#24201C">${h.B}</text>
+              <text x="183.5" y="210" text-anchor="middle" font-size="9" font-weight="700" fill="#6B625A">年前C</text>
+              <text x="183.5" y="230" text-anchor="middle" font-size="18" font-weight="900" fill="#24201C">${h.C}</text>
+              <text x="230.5" y="210" text-anchor="middle" font-size="9" font-weight="700" fill="#6B625A">年後D</text>
+              <text x="230.5" y="230" text-anchor="middle" font-size="18" font-weight="900" fill="#24201C">${h.D}</text>
+
+              <rect x="8" y="140" width="48" height="72" rx="9" fill="#E8F5EE" stroke="#BFE2CE" stroke-width="1.5"/>
+              <text x="32" y="155" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1F6F4A">左外圍</text>
+              <text x="32" y="176" text-anchor="middle" font-size="14" font-weight="900" fill="#1F6F4A">${h.L3} ${h.L1} ${h.L2}</text>
+              <text x="32" y="196" text-anchor="middle" font-size="8" fill="#6B625A">L3 L1 L2</text>
+
+              <rect x="264" y="140" width="48" height="72" rx="9" fill="#FCECE6" stroke="#F2C9BA" stroke-width="1.5"/>
+              <text x="288" y="155" text-anchor="middle" font-size="8.5" font-weight="700" fill="#C85A32">右外圍</text>
+              <text x="288" y="176" text-anchor="middle" font-size="14" font-weight="900" fill="#C85A32">${h.R3} ${h.R1} ${h.R2}</text>
+              <text x="288" y="196" text-anchor="middle" font-size="8" fill="#6B625A">R3 R1 R2</text>
+
+              <text x="160" y="258" text-anchor="middle" font-size="10.5" font-weight="700" fill="#6B625A">${esc(label || h.formatted)}${h.isYear00 ? '（2000年特殊規則 D=5）' : ''}</text>
+            </svg>
+          </div>
+        `;
+      }
+
+      function renderDualAxis(ownerG, candG, ownerName, candName) {
+        const aO = NUM_DB[ownerG].axis;
+        const aC = NUM_DB[candG].axis;
+        const items = [
+          { l: '偏理性', r: '偏感性', vo: 100 - aO.rational, vc: 100 - aC.rational },
+          { l: '偏快手', r: '偏彈性', vo: 100 - aO.efficiency, vc: 100 - aC.efficiency },
+          { l: '偏自主', r: '偏配合', vo: 100 - aO.self, vc: 100 - aC.self }
+        ];
+        return `
+          <div class="small muted" style="margin-bottom:6px;">
+            <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--primary);margin-right:4px;"></span>${esc(ownerName)}(${ownerG}號)
+            <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--green-text);margin:0 4px 0 12px;"></span>${esc(candName)}(${candG}號)
+          </div>
+          ${items.map(it => `
+            <div class="spec-row">
+              <div class="spec-head"><span>${it.l}</span><span>${it.r}</span></div>
+              <div class="spec-track">
+                <div class="spec-dot boss" style="left:${it.vo}%;"></div>
+                <div class="spec-dot cand" style="left:${it.vc}%;"></div>
+              </div>
+            </div>
+          `).join('')}
+        `;
+      }
+
+      function updateNavBadge() {
+        const badge = document.getElementById('navSavedBadge');
+        const n = store.candidates.length;
+        badge.textContent = String(n);
+        badge.classList.toggle('hidden', n === 0);
+      }
+
+      function switchTab(tab) {
+        ui.activeTab = tab;
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== 'tab-' + tab));
+        renderActiveTab();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function renderActiveTab() {
+        updateNavBadge();
+        if (ui.activeTab === 'match') renderMatchTab();
+        else if (ui.activeTab === 'compare') renderCompareTab();
+        else if (ui.activeTab === 'boss') renderBossTab();
+        else if (ui.activeTab === 'atlas') renderAtlasTab();
+      }
+
+      /* =========================================================
+       * 7. 分頁 1：立即配對
+       * ========================================================= */
+      function renderMatchTab() {
+        const el = document.getElementById('tab-match');
+        const oh = calcHologram(store.owner.year, store.owner.month, store.owner.day);
+        const oMain = NUM_DB[oh.G];
+        const oEntry = NUM_DB[oh.A];
+
+        const f = ui.form;
+        const ch = calcHologram(f.year, f.month, f.day);
+        const cInfo = NUM_DB[ch.G];
+        const age = calcAge(ch.year, ch.month, ch.day);
+        const ev = evalPair(oh, ch, { shift: f.shift, exp: f.exp });
+        const maxD = maxDaysInMonth(f.year, f.month);
+
+        const isSavedMatch = f.editingId && store.candidates.some(x => x.id === f.editingId);
+        const inCompare = isSavedMatch && store.compareIds.includes(f.editingId);
+
+        el.innerHTML = `
+          <!-- 迷你店長基準卡 -->
+          <div class="mini-boss">
+            <div class="small">
+              配對基準：<strong>${esc(store.owner.name)}（${oh.formatted}）</strong><br/>
+              <span class="muted">${oh.G}號 ${oMain.emoji}${oMain.name} ｜ 入口 ${oh.A}號 ${oEntry.emoji}${oEntry.name}</span>
+            </div>
+            <button type="button" class="btn btn-sm" id="btnGoBoss">看我的圖</button>
+          </div>
+
+          <!-- 3步驟指引 -->
+          <div class="steps-bar">
+            <div class="step-pill on">① 輸生日</div>
+            <div class="step-pill ${f.hasCalculated ? 'on' : ''}">② 看結果</div>
+            <div class="step-pill ${isSavedMatch ? 'on' : ''}">③ 存起來／加比較</div>
+          </div>
+
+          <!-- 輸入卡 -->
+          <div class="card">
+            <div class="section-title">
+              <span>${f.editingId ? '✏️ 編輯應徵者資料' : '✨ 輸入應徵者生日，馬上知道合不合'}</span>
+              ${f.editingId ? '<button type="button" class="btn btn-sm" id="btnCancelEditForm">取消編輯</button>' : ''}
+            </div>
+            <div class="field">
+              <label>應徵者姓名 / 暱稱</label>
+              <input type="text" id="fmName" class="input" placeholder="例如：小陳、阿明（儲存時建議填寫）" value="${esc(f.name)}" />
+            </div>
+            <div class="field">
+              <label>西元出生年月日</label>
+              <div class="dob-grid">
+                <select id="fmYear" class="select">
+                  ${Array.from({ length: 66 }, (_, i) => 2015 - i).map(y => `<option value="${y}" ${y === f.year ? 'selected' : ''}>${y} 年</option>`).join('')}
+                </select>
+                <select id="fmMonth" class="select">
+                  ${Array.from({ length: 12 }, (_, i) => i + 1).map(m => `<option value="${m}" ${m === f.month ? 'selected' : ''}>${m} 月</option>`).join('')}
+                </select>
+                <select id="fmDay" class="select">
+                  ${Array.from({ length: maxD }, (_, i) => i + 1).map(d => `<option value="${d}" ${d === Math.min(f.day, maxD) ? 'selected' : ''}>${d} 日</option>`).join('')}
+                </select>
+              </div>
+              <div style="margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <input type="text" id="fmQuickDob" class="input" style="max-width:190px;min-height:40px;" placeholder="快填如 19990512" value="${esc(f.quickDob)}" />
+                <span class="small muted">西元 <strong>${ch.formatted}</strong>・實歲 <strong>${age} 歲</strong></span>
+                ${age < 18 ? '<span class="tag tag-yellow">未滿 18 歲（提醒留意工時與家長同意規定）</span>' : ''}
+              </div>
+            </div>
+
+            <details class="fold" style="margin-bottom:12px;">
+              <summary>＋ 選填：班別 / 餐飲經驗 / 一句話備註 ▼</summary>
+              <div class="fold-body">
+                <div class="field">
+                  <label>可配合班別</label>
+                  <div class="choice-group">
+                    ${SHIFT_LIST.map(s => `<button type="button" class="choice-btn ${f.shift === s ? 'active' : ''}" data-shift="${s}">${s}</button>`).join('')}
+                  </div>
+                </div>
+                <div class="field">
+                  <label>餐飲經驗</label>
+                  <div class="choice-group">
+                    ${EXP_LIST.map(e => `<button type="button" class="choice-btn ${f.exp === e ? 'active' : ''}" data-exp="${e}">${e}</button>`).join('')}
+                  </div>
+                </div>
+                <div class="field">
+                  <label>初步狀態</label>
+                  <select id="fmStatus" class="select">
+                    ${STATUS_LIST.map(st => `<option value="${st}" ${f.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+                  </select>
+                </div>
+                <div class="field" style="margin-bottom:0;">
+                  <label>一句話備註</label>
+                  <input type="text" id="fmNote" class="input" placeholder="如：住岡山很近、面試很客氣" value="${esc(f.note)}" />
+                </div>
+              </div>
+            </details>
+
+            <button type="button" class="btn btn-primary btn-block" id="btnCalcNow">⚡ 馬上幫我算配對</button>
+          </div>
+
+          <!-- 即時結果卡 -->
+          <div class="card" id="resultCard">
+            <div class="result-banner ${ev.light}">
+              <div>
+                <div style="font-size:18px;font-weight:900;">${ev.lightEmoji} ${ev.lightLabel}</div>
+                <div style="font-size:15px;font-weight:800;margin-top:4px;">${cInfo.emoji} ${ch.G}號 ${cInfo.name}｜${cInfo.tagline}</div>
+                <div class="small" style="margin-top:3px;opacity:0.9;">推薦星等：${'★'.repeat(ev.stars)}${'☆'.repeat(5 - ev.stars)}（純生命數字配對）</div>
+              </div>
+              <div class="score-circle">
+                <div class="num">${ev.score}</div>
+                <div class="lbl">配對分</div>
+              </div>
+            </div>
+
+            <div class="callout ${ev.light}" style="margin-bottom:10px;">
+              <strong>為什麼適合（或要注意）？</strong><br/>
+              ${esc(ev.summary)}
+              ${ev.pracTags.length ? `<div class="chip-row" style="margin-top:6px;">${ev.pracTags.map(t => `<span class="tag tag-primary">${esc(t)}</span>`).join('')}</div>` : ''}
+            </div>
+
+            <div class="info-grid">
+              <div class="info-box">
+                <h4>🍜 建議崗位</h4>
+                <div class="chip-row">${cInfo.bestPositions.map(p => `<span class="tag tag-green">${esc(p)}</span>`).join('')}</div>
+              </div>
+              <div class="info-box">
+                <h4>✨ 他做得最好的事</h4>
+                <ul>${cInfo.strengths.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
+              </div>
+              <div class="info-box">
+                <h4>⚠️ 要特別留意</h4>
+                <ul>${cInfo.watchOut.map(w => `<li>${esc(w)}</li>`).join('')}</ul>
+              </div>
+              <div class="info-box">
+                <h4>💬 店長帶人小撇步</h4>
+                <p><strong>給他：</strong>${esc(cInfo.expectation)}<br/><strong>這樣講：</strong>${esc(cInfo.talkTip)}</p>
+              </div>
+            </div>
+
+            <div class="info-box" style="margin-bottom:10px;">
+              <h4>🎤 面試可以直接問這 2 題</h4>
+              <ol style="margin:4px 0 0;padding-left:20px;font-size:14px;">
+                ${cInfo.interviewQs.map(q => `<li style="margin-bottom:4px;">${esc(q)}</li>`).join('')}
+              </ol>
+            </div>
+
+            <div class="cta-row">
+              <button type="button" class="btn btn-primary" id="btnSaveCand">${isSavedMatch ? '✓ 已儲存（點此更新）' : '💾 存進儲存名單'}</button>
+              <button type="button" class="btn btn-green" id="btnAddCompare">${inCompare ? '✓ 已在比較清單' : '⚖️ 加入比較'} (${store.compareIds.length}/4)</button>
+              <button type="button" class="btn" id="btnResetForm">↺ 清空下一位</button>
+            </div>
+
+            <details class="fold">
+              <summary>點我看詳細「房子圖」與分數怎麼算 ▼</summary>
+              <div class="fold-body">
+                <div class="two-col">
+                  <div>
+                    ${renderHouseSVG(ch, `${f.name || '這位應徵者'} (${ch.formatted})`)}
+                  </div>
+                  <div>
+                    <div class="callout" style="margin-bottom:10px;">
+                      <strong>🧮 配對分數組成明細（${ev.score} 分）：</strong>
+                      <ul style="margin:6px 0 0;padding-left:18px;font-size:13px;">
+                        ${ev.breakdown.map(b => `<li>${esc(b)}</li>`).join('')}
+                      </ul>
+                    </div>
+                    <div class="callout" style="margin-bottom:10px;">
+                      <strong>📊 三軸風格簡單對比</strong>
+                      <div style="margin-top:6px;">${renderDualAxis(oh.G, ch.G, store.owner.name, f.name || '應徵者')}</div>
+                    </div>
+                    <div class="small muted">
+                      7 碼重複出現次數：${[1,2,3,4,5,6,7,8,9].filter(n => ch.counts[n] > 0).map(n => `<strong>${n}</strong>(${ch.counts[n]}次)`).join('、')}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </div>
+        `;
+
+        // 事件綁定
+        document.getElementById('btnGoBoss').addEventListener('click', () => switchTab('boss'));
+        document.getElementById('btnCancelEditForm')?.addEventListener('click', () => {
+          ui.form.editingId = null;
+          ui.form.name = '';
+          ui.form.note = '';
+          renderMatchTab();
+        });
+        document.getElementById('fmName').addEventListener('input', e => { ui.form.name = e.target.value; });
+        document.getElementById('fmYear').addEventListener('change', e => {
+          ui.form.year = parseInt(e.target.value, 10);
+          const md = maxDaysInMonth(ui.form.year, ui.form.month);
+          if (ui.form.day > md) ui.form.day = md;
+          ui.form.hasCalculated = true;
+          renderMatchTab();
+        });
+        document.getElementById('fmMonth').addEventListener('change', e => {
+          ui.form.month = parseInt(e.target.value, 10);
+          const md = maxDaysInMonth(ui.form.year, ui.form.month);
+          if (ui.form.day > md) ui.form.day = md;
+          ui.form.hasCalculated = true;
+          renderMatchTab();
+        });
+        document.getElementById('fmDay').addEventListener('change', e => {
+          ui.form.day = parseInt(e.target.value, 10);
+          ui.form.hasCalculated = true;
+          renderMatchTab();
+        });
+        document.getElementById('fmQuickDob').addEventListener('input', e => {
+          const val = e.target.value.trim();
+          ui.form.quickDob = val;
+          const digits = val.replace(/\D/g, '');
+          if (digits.length === 8) {
+            const yy = parseInt(digits.slice(0, 4), 10);
+            const mm = parseInt(digits.slice(4, 6), 10);
+            const dd = parseInt(digits.slice(6, 8), 10);
+            const fixed = clampDate(yy, mm, dd);
+            ui.form.year = fixed.year;
+            ui.form.month = fixed.month;
+            ui.form.day = fixed.day;
+            ui.form.hasCalculated = true;
+            renderMatchTab();
+          }
+        });
+        el.querySelectorAll('[data-shift]').forEach(b => {
+          b.addEventListener('click', () => {
+            ui.form.shift = (ui.form.shift === b.dataset.shift) ? '' : b.dataset.shift;
+            renderMatchTab();
+          });
+        });
+        el.querySelectorAll('[data-exp]').forEach(b => {
+          b.addEventListener('click', () => {
+            ui.form.exp = (ui.form.exp === b.dataset.exp) ? '' : b.dataset.exp;
+            renderMatchTab();
+          });
+        });
+        document.getElementById('fmStatus')?.addEventListener('change', e => { ui.form.status = e.target.value; });
+        document.getElementById('fmNote')?.addEventListener('input', e => { ui.form.note = e.target.value; });
+        document.getElementById('btnCalcNow').addEventListener('click', () => {
+          ui.form.hasCalculated = true;
+          renderMatchTab();
+          document.getElementById('resultCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+
+        const upsertCurrent = () => {
+          const name = (ui.form.name || '').trim();
+          if (!name) {
+            showToast('請先填寫「應徵者姓名 / 暱稱」再儲存喔！');
+            document.getElementById('fmName').focus();
+            return null;
+          }
+          const payload = {
+            name,
+            year: ui.form.year,
+            month: ui.form.month,
+            day: ui.form.day,
+            shift: ui.form.shift,
+            exp: ui.form.exp,
+            note: (ui.form.note || '').trim(),
+            status: ui.form.status || '考慮中',
+            updatedAt: Date.now()
+          };
+          if (ui.form.editingId) {
+            const idx = store.candidates.findIndex(x => x.id === ui.form.editingId);
+            if (idx >= 0) {
+              store.candidates[idx] = Object.assign({}, store.candidates[idx], payload);
+              saveStore();
+              return store.candidates[idx];
+            }
+          }
+          const created = Object.assign({ id: 'cand_' + Date.now() + '_' + Math.floor(Math.random()*999) }, payload);
+          store.candidates.unshift(created);
+          ui.form.editingId = created.id;
+          saveStore();
+          return created;
+        };
+
+        document.getElementById('btnSaveCand').addEventListener('click', () => {
+          const saved = upsertCurrent();
+          if (!saved) return;
+          updateNavBadge();
+          renderMatchTab();
+          showToast(`已儲存「${saved.name}」到名單！`);
+        });
+
+        document.getElementById('btnAddCompare').addEventListener('click', () => {
+          const saved = upsertCurrent();
+          if (!saved) return;
+          if (store.compareIds.includes(saved.id)) {
+            showToast(`「${saved.name}」已經在比較清單囉`);
+            return;
+          }
+          if (store.compareIds.length >= 4) {
+            showToast('最多只能同時比較 4 人，請先去「比較與儲存」移出一位');
+            return;
+          }
+          store.compareIds.push(saved.id);
+          saveStore();
+          updateNavBadge();
+          renderMatchTab();
+          showToast(`已儲存並加入比較 (${store.compareIds.length}/4)`);
+        });
+
+        document.getElementById('btnResetForm').addEventListener('click', () => {
+          ui.form = { editingId: null, name: '', year: 2000, month: 5, day: 12, quickDob: '', shift: '', exp: '', note: '', status: '考慮中', hasCalculated: false };
+          renderMatchTab();
+        });
+      }
+
+      /* =========================================================
+       * 8. 分頁 2：比較與儲存（雙視圖切換）
+       * ========================================================= */
+      function renderCompareTab() {
+        const el = document.getElementById('tab-compare');
+        el.innerHTML = `
+          <div class="seg-toggle">
+            <button type="button" class="seg-btn ${ui.compareSub === 'board' ? 'active' : ''}" data-sub="board">
+              👥 並排比較 <span class="seg-count">${store.compareIds.length}/4</span>
+            </button>
+            <button type="button" class="seg-btn ${ui.compareSub === 'saved' ? 'active' : ''}" data-sub="saved">
+              💾 已儲存名單 <span class="seg-count">${store.candidates.length}</span>
+            </button>
+          </div>
+          <div id="compareSubBody"></div>
+        `;
+        el.querySelectorAll('[data-sub]').forEach(b => {
+          b.addEventListener('click', () => {
+            ui.compareSub = b.dataset.sub;
+            renderCompareTab();
+          });
+        });
+
+        if (ui.compareSub === 'board') renderCompareBoard();
+        else renderSavedList();
+      }
+
+      function renderCompareBoard() {
+        const body = document.getElementById('compareSubBody');
+        if (store.candidates.length < 2) {
+          body.innerHTML = `
+            <div class="empty-state">
+              <div style="font-size:38px;margin-bottom:8px;">⚖️</div>
+              <h3 style="margin:0 0 6px;">還差一點就能並排比較！</h3>
+              <p class="muted small" style="margin:0 0 14px;">目前儲存名單有 <strong>${store.candidates.length}</strong> 位應徵者（預設不預載測試資料）。<br/>至少存 2 位就能在這裡一鍵看誰最合拍喔！</p>
+              <button type="button" class="btn btn-primary" id="btnEmptyGoMatch">⚡ 去「立即配對」新增應徵者</button>
+            </div>
+          `;
+          document.getElementById('btnEmptyGoMatch').addEventListener('click', () => switchTab('match'));
+          return;
+        }
+
+        const oh = calcHologram(store.owner.year, store.owner.month, store.owner.day);
+        const selected = store.compareIds
+          .map(id => store.candidates.find(c => c.id === id))
+          .filter(Boolean)
+          .map(c => {
+            const h = calcHologram(c.year, c.month, c.day);
+            const ev = evalPair(oh, h, c);
+            return { c, h, ev, info: NUM_DB[h.G], age: calcAge(c.year, c.month, c.day) };
+          });
+
+        // 找出目前推薦最高者
+        let top = null;
+        if (selected.length > 0) {
+          top = [...selected].sort((a, b) => (b.ev.stars - a.ev.stars) || (b.ev.score - a.ev.score))[0];
+        }
+
+        body.innerHTML = `
+          <div class="card" style="margin-bottom:12px;">
+            <div class="section-title">
+              <span>選擇要比誰（最多勾 4 位，已選 ${selected.length}/4）</span>
+              ${selected.length ? '<button type="button" class="btn btn-sm" id="btnClearCmp">清空比較</button>' : ''}
+            </div>
+            <div class="choice-group">
+              ${store.candidates.map(c => {
+                const h = calcHologram(c.year, c.month, c.day);
+                const on = store.compareIds.includes(c.id);
+                return `<button type="button" class="choice-btn ${on ? 'active' : ''}" data-toggle-cmp="${c.id}">${on ? '✓ ' : ''}${esc(c.name)} (${h.G}號)</button>`;
+              }).join('')}
+            </div>
+          </div>
+
+          ${selected.length === 0 ? `
+            <div class="empty-state">
+              <p class="muted" style="margin:0;">請點選上方人名，勾選 2～4 位開始並排比較！</p>
+            </div>
+          ` : `
+            ${top ? `
+              <div class="callout yellow" style="margin-bottom:12px;border-width:1.5px;">
+                <strong>🏆 目前推薦優先面試／錄取：${esc(top.c.name)}（${top.h.G}號 ${top.info.name}・${top.ev.score}分）</strong><br/>
+                <span class="small">${esc(top.ev.summary)}</span>
+              </div>
+            ` : ''}
+
+            <div class="table-scroll">
+              <table class="cmp-table">
+                <tbody>
+                  <tr>
+                    <td>對象</td>
+                    ${selected.map(x => `<td><strong>${esc(x.c.name)}</strong><div class="small muted">${x.h.formatted} (${x.age}歲)</div><div class="tag tag-primary" style="margin-top:4px;">${esc(x.c.status)}</div></td>`).join('')}
+                  </tr>
+                  <tr>
+                    <td>主性格 / 入口</td>
+                    ${selected.map(x => `<td><strong>${x.info.emoji} ${x.h.G}號 ${x.info.name}</strong><div class="small muted">入口碼：${x.h.A}號 ${NUM_DB[x.h.A].name}</div></td>`).join('')}
+                  </tr>
+                  <tr>
+                    <td>燈號 & 分數</td>
+                    ${selected.map(x => `<td><span class="tag tag-${x.ev.light}">${x.ev.lightEmoji} ${x.ev.relText}</span><div style="font-size:22px;font-weight:900;margin-top:4px;">${x.ev.score} 分</div></td>`).join('')}
+                  </tr>
+                  <tr>
+                    <td>實務條件</td>
+                    ${selected.map(x => `<td class="small">${x.ev.stars ? '★'.repeat(x.ev.stars) + '☆'.repeat(5 - x.ev.stars) : ''}<br/>班別：${esc(x.c.shift || '未填')}<br/>經驗：${esc(x.c.exp || '未填')}</td>`).join('')}
+                  </tr>
+                  <tr>
+                    <td>建議崗位</td>
+                    ${selected.map(x => `<td><div class="chip-row">${x.info.bestPositions.map(p => `<span class="tag">${esc(p)}</span>`).join('')}</div></td>`).join('')}
+                  </tr>
+                  <tr>
+                    <td>跟店長合拍嗎</td>
+                    ${selected.map(x => `<td class="small">${esc(x.ev.summary)}</td>`).join('')}
+                  </tr>
+                  <tr>
+                    <td>亮點 vs 注意</td>
+                    ${selected.map(x => `<td class="small">✅ ${esc(x.info.strengths[0])}<br/>⚠️ ${esc(x.info.watchOut[0])}</td>`).join('')}
+                  </tr>
+                  <tr>
+                    <td>備註</td>
+                    ${selected.map(x => `<td class="small muted">${esc(x.c.note || '—')}</td>`).join('')}
+                  </tr>
+                  <tr>
+                    <td>快速操作</td>
+                    ${selected.map(x => `<td>
+                      <select class="select" style="min-height:36px;font-size:12px;margin-bottom:6px;" data-cmp-status="${x.c.id}">
+                        ${STATUS_LIST.map(st => `<option value="${st}" ${x.c.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+                      </select>
+                      <button type="button" class="btn btn-sm btn-danger" style="width:100%;" data-remove-cmp="${x.c.id}">移出比較</button>
+                    </td>`).join('')}
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="chip-row" style="margin-top:12px;">
+              <button type="button" class="btn btn-primary btn-sm" id="btnCopyCmpText">📋 複製比較結果文字（可貼 LINE）</button>
+            </div>
+          `}
+        `;
+
+        body.querySelectorAll('[data-toggle-cmp]').forEach(b => {
+          b.addEventListener('click', () => {
+            const id = b.dataset.toggleCmp;
+            if (store.compareIds.includes(id)) {
+              store.compareIds = store.compareIds.filter(x => x !== id);
+            } else {
+              if (store.compareIds.length >= 4) { showToast('最多只能同時勾選 4 位喔！'); return; }
+              store.compareIds.push(id);
+            }
+            saveStore();
+            renderCompareTab();
+          });
+        });
+        document.getElementById('btnClearCmp')?.addEventListener('click', () => {
+          store.compareIds = [];
+          saveStore();
+          renderCompareTab();
+        });
+        body.querySelectorAll('[data-remove-cmp]').forEach(b => {
+          b.addEventListener('click', () => {
+            store.compareIds = store.compareIds.filter(x => x !== b.dataset.removeCmp);
+            saveStore();
+            renderCompareTab();
+          });
+        });
+        body.querySelectorAll('[data-cmp-status]').forEach(sel => {
+          sel.addEventListener('change', e => {
+            const c = store.candidates.find(x => x.id === sel.dataset.cmpStatus);
+            if (c) { c.status = e.target.value; saveStore(); showToast(`已更新「${c.name}」狀態為 ${c.status}`); }
+          });
+        });
+        document.getElementById('btnCopyCmpText')?.addEventListener('click', () => {
+          const lines = [`【豚將拉麵岡山店・應徵者比較】店長基準：${store.owner.name}(${oh.G}號${NUM_DB[oh.G].name})`];
+          selected.forEach((x, idx) => {
+            lines.push(`${idx+1}. ${x.c.name}｜${x.h.G}號${x.info.name}｜${x.ev.lightEmoji} ${x.ev.score}分｜${x.c.status}｜${x.c.shift||'班別未填'}｜${x.c.exp||'經驗未填'}`);
+          });
+          copyText(lines.join('\n'));
+          showToast('已複製比較文字，可以直接貼給 LINE！');
+        });
+      }
+
+      function renderSavedList() {
+        const body = document.getElementById('compareSubBody');
+        if (store.candidates.length === 0) {
+          body.innerHTML = `
+            <div class="empty-state">
+              <div style="font-size:40px;margin-bottom:8px;">📋</div>
+              <h3 style="margin:0 0 6px;">目前還沒有儲存任何應徵者</h3>
+              <p class="muted small" style="margin:0 0 14px;">（沒有預載測試資料）<br/>去「立即配對」輸入第一位應徵者的生日，就能在這裡管理和比較囉！</p>
+              <button type="button" class="btn btn-primary" id="btnSavedGoMatch">⚡ 去新增第一位應徵者</button>
+            </div>
+          `;
+          document.getElementById('btnSavedGoMatch').addEventListener('click', () => switchTab('match'));
+          return;
+        }
+
+        const oh = calcHologram(store.owner.year, store.owner.month, store.owner.day);
+        const f = ui.filter;
+        const q = f.q.trim().toLowerCase();
+
+        let list = store.candidates.map(c => {
+          const h = calcHologram(c.year, c.month, c.day);
+          const ev = evalPair(oh, h, c);
+          return { c, h, ev, info: NUM_DB[h.G], age: calcAge(c.year, c.month, c.day) };
+        }).filter(x => {
+          if (f.status !== 'all' && x.c.status !== f.status) return false;
+          if (q) {
+            const blob = `${x.c.name} ${x.c.note || ''} ${x.h.G}號 ${x.info.name}`.toLowerCase();
+            if (!blob.includes(q)) return false;
+          }
+          return true;
+        });
+
+        const statusRank = { '優先錄取': 0, '約面試': 1, '考慮中': 2, '暫不考慮': 3 };
+        list.sort((a, b) => {
+          if (f.sort === 'newest') return (b.c.updatedAt || 0) - (a.c.updatedAt || 0);
+          if (f.sort === 'status') return (statusRank[a.c.status] ?? 9) - (statusRank[b.c.status] ?? 9);
+          if (f.sort === 'num_asc') return a.h.G - b.h.G;
+          return b.ev.score - a.ev.score;
+        });
+
+        body.innerHTML = `
+          <div class="card" style="margin-bottom:12px;">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+              <input type="text" id="svSearch" class="input" style="flex:1;min-width:170px;" placeholder="搜尋姓名、備註或幾號人..." value="${esc(f.q)}" />
+              <select id="svSort" class="select" style="width:auto;min-width:140px;">
+                <option value="score_desc" ${f.sort === 'score_desc' ? 'selected' : ''}>分數高到低</option>
+                <option value="newest" ${f.sort === 'newest' ? 'selected' : ''}>最新儲存</option>
+                <option value="status" ${f.sort === 'status' ? 'selected' : ''}>狀態優先</option>
+                <option value="num_asc" ${f.sort === 'num_asc' ? 'selected' : ''}>號碼 1→9</option>
+              </select>
+            </div>
+            <div class="choice-group">
+              ${['all', ...STATUS_LIST].map(st => `<button type="button" class="choice-btn ${f.status === st ? 'active' : ''}" data-sv-status="${st}">${st === 'all' ? '全部' : st}</button>`).join('')}
+            </div>
+          </div>
+
+          ${list.map(({ c, h, ev, info, age }) => {
+            const inCmp = store.compareIds.includes(c.id);
+            return `
+              <div class="saved-card ${ev.light}">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+                  <div>
+                    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                      <strong style="font-size:17px;">${esc(c.name)}</strong>
+                      <span class="small muted">${age}歲</span>
+                      <span class="tag tag-${ev.light}">${ev.lightEmoji} ${ev.relText}</span>
+                    </div>
+                    <div class="chip-row" style="margin-top:4px;">
+                      <span class="tag">${info.emoji} ${h.G}號 ${info.name}</span>
+                      <span class="tag">入口 ${h.A}號</span>
+                      ${c.shift ? `<span class="tag">${esc(c.shift)}</span>` : ''}
+                      ${c.exp ? `<span class="tag">${esc(c.exp)}</span>` : ''}
+                    </div>
+                  </div>
+                  <div style="text-align:right;">
+                    <div style="font-size:24px;font-weight:900;line-height:1;">${ev.score}</div>
+                    <div class="small muted">${'★'.repeat(ev.stars)}</div>
+                  </div>
+                </div>
+                <div class="small" style="margin-top:8px;">
+                  ${esc(ev.summary)}
+                  ${c.note ? `<div class="muted" style="margin-top:4px;">📝 備註：${esc(c.note)}</div>` : ''}
+                </div>
+                <div class="chip-row" style="margin-top:10px;justify-content:space-between;">
+                  <div class="chip-row">
+                    <select class="select" style="min-height:36px;font-size:12px;width:auto;" data-item-status="${c.id}">
+                      ${STATUS_LIST.map(st => `<option value="${st}" ${c.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+                    </select>
+                    <button type="button" class="btn btn-sm ${inCmp ? 'btn-green' : ''}" data-item-cmp="${c.id}">${inCmp ? '✓ 比較中' : '⚖️ 加入比較'}</button>
+                    <button type="button" class="btn btn-sm" data-item-edit="${c.id}">✏️ 編輯</button>
+                  </div>
+                  <button type="button" class="btn btn-sm btn-danger" data-item-del="${c.id}">🗑️ 刪除</button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+
+          <div class="card" style="margin-top:14px;">
+            <div class="section-title small">💾 資料備份與匯出</div>
+            <div class="chip-row">
+              <button type="button" class="btn btn-sm" id="btnExportCsv">📄 匯出 Excel (CSV)</button>
+              <button type="button" class="btn btn-sm" id="btnExportJson">💾 備份檔案 (JSON)</button>
+              <button type="button" class="btn btn-sm" id="btnImportJson">📂 匯入備份</button>
+              <button type="button" class="btn btn-sm" id="btnCopyList">📋 複製名單摘要</button>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('svSearch').addEventListener('input', e => {
+          ui.filter.q = e.target.value;
+          const pos = e.target.selectionStart;
+          renderSavedList();
+          const ni = document.getElementById('svSearch');
+          if (ni) { ni.focus(); ni.setSelectionRange(pos, pos); }
+        });
+        document.getElementById('svSort').addEventListener('change', e => { ui.filter.sort = e.target.value; renderSavedList(); });
+        body.querySelectorAll('[data-sv-status]').forEach(b => b.addEventListener('click', () => { ui.filter.status = b.dataset.svStatus; renderSavedList(); }));
+        body.querySelectorAll('[data-item-status]').forEach(sel => {
+          sel.addEventListener('change', e => {
+            const c = store.candidates.find(x => x.id === sel.dataset.itemStatus);
+            if (c) { c.status = e.target.value; saveStore(); showToast(`已更新狀態：${c.status}`); }
+          });
+        });
+        body.querySelectorAll('[data-item-cmp]').forEach(b => {
+          b.addEventListener('click', () => {
+            const id = b.dataset.itemCmp;
+            if (store.compareIds.includes(id)) {
+              store.compareIds = store.compareIds.filter(x => x !== id);
+            } else {
+              if (store.compareIds.length >= 4) { showToast('最多只能同時比較 4 位喔！'); return; }
+              store.compareIds.push(id);
+            }
+            saveStore();
+            renderCompareTab();
+          });
+        });
+        body.querySelectorAll('[data-item-edit]').forEach(b => {
+          b.addEventListener('click', () => {
+            const c = store.candidates.find(x => x.id === b.dataset.itemEdit);
+            if (!c) return;
+            ui.form = {
+              editingId: c.id, name: c.name, year: c.year, month: c.month, day: c.day,
+              quickDob: '', shift: c.shift || '', exp: c.exp || '', note: c.note || '', status: c.status || '考慮中', hasCalculated: true
+            };
+            switchTab('match');
+          });
+        });
+        body.querySelectorAll('[data-item-del]').forEach(b => {
+          b.addEventListener('click', () => {
+            const id = b.dataset.itemDel;
+            const target = store.candidates.find(x => x.id === id);
+            if (!target) return;
+            ui.lastDeleted = { item: target, wasInCmp: store.compareIds.includes(id) };
+            store.candidates = store.candidates.filter(x => x.id !== id);
+            store.compareIds = store.compareIds.filter(x => x !== id);
+            saveStore();
+            updateNavBadge();
+            renderCompareTab();
+            showToast(`已刪除「${target.name}」`, () => {
+              if (!ui.lastDeleted) return;
+              store.candidates.unshift(ui.lastDeleted.item);
+              if (ui.lastDeleted.wasInCmp && store.compareIds.length < 4) store.compareIds.push(ui.lastDeleted.item.id);
+              ui.lastDeleted = null;
+              saveStore();
+              updateNavBadge();
+              renderCompareTab();
+            });
+          });
+        });
+
+        document.getElementById('btnExportCsv').addEventListener('click', exportCsv);
+        document.getElementById('btnExportJson').addEventListener('click', exportJson);
+        document.getElementById('btnImportJson').addEventListener('click', () => document.getElementById('jsonImportInput').click());
+        document.getElementById('btnCopyList').addEventListener('click', () => {
+          const lines = [`【豚將拉麵岡山店・應徵者名單】共 ${store.candidates.length} 人`];
+          list.forEach((x, i) => lines.push(`${i+1}. ${x.c.name}(${x.age}歲)｜${x.h.G}號${x.info.name}｜${x.ev.score}分｜${x.c.status}`));
+          copyText(lines.join('\n'));
+          showToast('已複製名單摘要！');
+        });
+      }
+
+      /* =========================================================
+       * 9. 分頁 3：店長檔案
+       * ========================================================= */
+      function renderBossTab() {
+        const el = document.getElementById('tab-boss');
+        const oh = calcHologram(store.owner.year, store.owner.month, store.owner.day);
+        const oInfo = NUM_DB[oh.G];
+
+        el.innerHTML = `
+          <div class="card">
+            <div class="section-title">👑 主配對基準：${esc(store.owner.name)}（${oh.formatted}）</div>
+            <div class="two-col">
+              <div>${renderHouseSVG(oh, `${store.owner.name} (${oh.formatted})`)}</div>
+              <div style="display:flex;flex-direction:column;gap:10px;justify-content:center;">
+                <div class="callout orange">
+                  <strong>主性格 ${oh.G}號 ${oInfo.emoji}${oInfo.name}</strong>（佔 60%）<br/>
+                  ${esc(oInfo.shopStyle)}
+                </div>
+                <div class="callout">
+                  <strong>✨ 強項：</strong>${esc(oInfo.strengths.join('、'))}<br/>
+                  <strong>⚠️ 提醒：</strong>${esc(oInfo.watchOut.join('、'))}<br/>
+                  <strong>💡 避坑：</strong>${esc(oInfo.avoidTip)}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:14px;">
+            <div class="section-title">🤝 店長最容易合作愉快的夥伴地圖</div>
+            <div class="three-col">
+              <div class="callout green">
+                <strong>🟢 神隊友互補</strong>
+                <div class="chip-row" style="margin-top:6px;">
+                  ${oInfo.complementary.map(n => `<span class="tag tag-green">${NUM_DB[n].emoji} ${n}號 ${NUM_DB[n].name}</span>`).join('')}
+                </div>
+              </div>
+              <div class="callout yellow">
+                <strong>🟡 相處最順</strong>
+                <div class="chip-row" style="margin-top:6px;">
+                  ${oInfo.compatible.map(n => `<span class="tag tag-yellow">${NUM_DB[n].emoji} ${n}號 ${NUM_DB[n].name}</span>`).join('')}
+                </div>
+              </div>
+              <div class="callout orange">
+                <strong>🟠 分工講清楚</strong>
+                <div class="chip-row" style="margin-top:6px;">
+                  ${[1,2,3,4,5,6,7,8,9].filter(n => !oInfo.complementary.includes(n) && !oInfo.compatible.includes(n)).map(n => `<span class="tag tag-orange">${NUM_DB[n].emoji} ${n}號 ${NUM_DB[n].name}</span>`).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <details class="fold">
+            <summary>想換成別人當主配對基準嗎？點此修改 ▼</summary>
+            <div class="fold-body">
+              <div class="field">
+                <label>基準姓名</label>
+                <input type="text" id="bossNameIn" class="input" value="${esc(store.owner.name)}" />
+              </div>
+              <div class="field">
+                <label>基準西元生日</label>
+                <div class="dob-grid">
+                  <select id="bossY" class="select">${Array.from({length:66},(_,i)=>2015-i).map(y=>`<option value="${y}" ${y===store.owner.year?'selected':''}>${y}年</option>`).join('')}</select>
+                  <select id="bossM" class="select">${Array.from({length:12},(_,i)=>i+1).map(m=>`<option value="${m}" ${m===store.owner.month?'selected':''}>${m}月</option>`).join('')}</select>
+                  <select id="bossD" class="select">${Array.from({length:31},(_,i)=>i+1).map(d=>`<option value="${d}" ${d===store.owner.day?'selected':''}>${d}日</option>`).join('')}</select>
+                </div>
+              </div>
+              <div class="chip-row">
+                <button type="button" class="btn btn-primary btn-sm" id="btnSaveBoss">儲存並重算全站配對</button>
+                <button type="button" class="btn btn-sm" id="btnResetBoss">一鍵恢復黃聖晏 1988/11/20</button>
+              </div>
+            </div>
+          </details>
+        `;
+
+        document.getElementById('btnSaveBoss').addEventListener('click', () => {
+          const fixed = clampDate(document.getElementById('bossY').value, document.getElementById('bossM').value, document.getElementById('bossD').value);
+          store.owner = {
+            name: document.getElementById('bossNameIn').value.trim() || '店長',
+            role: '主要配對基準',
+            year: fixed.year, month: fixed.month, day: fixed.day
+          };
+          saveStore();
+          renderBossTab();
+          showToast('已更新主配對基準，全站配對分已重算！');
+        });
+        document.getElementById('btnResetBoss').addEventListener('click', () => {
+          store.owner = Object.assign({}, DEFAULT_OWNER);
+          saveStore();
+          renderBossTab();
+          showToast('已恢復黃聖晏 (1988/11/20)');
+        });
+      }
+
+      /* =========================================================
+       * 10. 分頁 4：1～9 速查
+       * ========================================================= */
+      function renderAtlasTab() {
+        const el = document.getElementById('tab-atlas');
+        const oh = calcHologram(store.owner.year, store.owner.month, store.owner.day);
+        const oInfo = NUM_DB[oh.G];
+        const info = NUM_DB[ui.atlasNum];
+
+        const relOf = (n) => {
+          if (oInfo.complementary.includes(n)) return 'green';
+          if (oInfo.compatible.includes(n)) return 'yellow';
+          return 'orange';
+        };
+
+        const curRel = relOf(info.num);
+        const curRelText = curRel === 'green' ? '🟢 跟店長最互補' : (curRel === 'yellow' ? '🟡 跟店長最合拍' : '🟠 需清楚分工磨合');
+
+        el.innerHTML = `
+          <div class="atlas-grid">
+            ${[1,2,3,4,5,6,7,8,9].map(n => `
+              <button type="button" class="atlas-tile ${ui.atlasNum === n ? 'active' : ''}" data-atlas="${n}">
+                <span class="atlas-dot ${relOf(n)}"></span>
+                <span class="em">${NUM_DB[n].emoji}</span>
+                <span>${n}號 ${NUM_DB[n].name}</span>
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;">
+              <div>
+                <h2 style="margin:0;font-size:20px;">${info.emoji} ${info.num}號・${info.name}（${info.archetype}）</h2>
+                <div class="muted small" style="margin-top:3px;">${info.tagline}</div>
+              </div>
+              <span class="tag tag-${curRel}">${curRelText}</span>
+            </div>
+
+            <div class="callout ${curRel}" style="margin:12px 0;">
+              <strong>🍜 在拉麵店的樣子：</strong>${esc(info.shopStyle)}
+              <div class="chip-row" style="margin-top:6px;">
+                ${info.bestPositions.map(p => `<span class="tag">${esc(p)}</span>`).join('')}
+              </div>
+            </div>
+
+            <div class="info-grid">
+              <div class="info-box">
+                <h4>💎 怎麼給他動力（期待）</h4>
+                <p>${esc(info.expectation)}</p>
+              </div>
+              <div class="info-box">
+                <h4>🚨 快要卡關的警訊</h4>
+                <p>${esc(info.lowEnergySign)}</p>
+              </div>
+            </div>
+
+            <div class="info-box">
+              <h4>💬 店長一句話溝通示範</h4>
+              <p>${esc(info.talkTip)}</p>
+            </div>
+
+            <details class="fold">
+              <summary>更多課程重點與三軸風格 ▼</summary>
+              <div class="fold-body">
+                <p class="small" style="margin-top:0;"><strong>避坑提醒：</strong>${esc(info.avoidTip)}（${esc(info.axis.note)}）</p>
+                ${renderDualAxis(oh.G, info.num, store.owner.name, `${info.num}號${info.name}`)}
+              </div>
+            </details>
+          </div>
+        `;
+
+        el.querySelectorAll('[data-atlas]').forEach(b => {
+          b.addEventListener('click', () => {
+            ui.atlasNum = parseInt(b.dataset.atlas, 10);
+            renderAtlasTab();
+          });
+        });
+      }
+
+      /* =========================================================
+       * 11. 匯出 / 匯入 / 離線下載
+       * ========================================================= */
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+        } else fallbackCopy(text);
+      }
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+
+      function exportCsv() {
+        const oh = calcHologram(store.owner.year, store.owner.month, store.owner.day);
+        const header = ['姓名','生日','實歲','主性格','入口碼','關係','純數字配對分','星等','狀態','班別','經驗','備註'];
+        const rows = store.candidates.map(c => {
+          const h = calcHologram(c.year, c.month, c.day);
+          const ev = evalPair(oh, h, c);
+          return [c.name, h.formatted, calcAge(c.year, c.month, c.day), `${h.G}號${NUM_DB[h.G].name}`, h.A, ev.relText, ev.score, ev.stars, c.status, c.shift || '', c.exp || '', c.note || '']
+            .map(v => `"${String(v).replace(/"/g, '""')}"`).join(',');
+        });
+        const csv = '\uFEFF' + [header.join(','), ...rows].join('\r\n');
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+        a.download = '豚將岡山店_生命數字配對名單.csv';
+        a.click();
+        showToast('已匯出 Excel 檔（CSV）');
+      }
+
+      function exportJson() {
+        const json = JSON.stringify({ owner: store.owner, candidates: store.candidates, compareIds: store.compareIds }, null, 2);
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([json], { type: 'application/json;charset=utf-8' }));
+        a.download = `豚將岡山店_配對備份_${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        showToast('已匯出 JSON 備份檔');
+      }
+
+      function openSaveToPhoneModal() {
+        const root = document.getElementById('modalRoot');
+        root.innerHTML = `
+          <div class="modal-backdrop" id="saveModalBg">
+            <div class="modal">
+              <div class="modal-head">
+                <strong>⬇️ 把 App 存到手機離線用</strong>
+                <button type="button" class="close-x" id="btnCloseSaveModal">×</button>
+              </div>
+              <div class="modal-body">
+                <button type="button" class="btn btn-primary btn-block" id="btnDoDownloadHtml" style="margin-bottom:14px;">📲 一鍵下載單檔 App (.html)</button>
+                <div class="callout green" style="margin-bottom:10px;">
+                  <strong>🤖 Android（Chrome / 三星瀏覽器）加到主畫面：</strong>
+                  <ol style="margin:6px 0 0;padding-left:20px;font-size:13.5px;">
+                    <li>點上方按鈕下載 <code>豚將岡山店_生命數字配對App.html</code></li>
+                    <li>用 Chrome 開啟這個檔案</li>
+                    <li>右上角「⋮」→「加到主畫面」，完成！</li>
+                  </ol>
+                </div>
+                <div class="callout yellow">
+                  <strong>🍎 iPhone（Safari）加到主畫面：</strong>
+                  <ol style="margin:6px 0 0;padding-left:20px;font-size:13.5px;">
+                    <li>下載後從「檔案」App 點開此 HTML 檔</li>
+                    <li>點右下角「分享」圖示</li>
+                    <li>選擇「加入主畫面」，離線也能用！</li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        const close = () => { root.innerHTML = ''; };
+        document.getElementById('btnCloseSaveModal').addEventListener('click', close);
+        document.getElementById('saveModalBg').addEventListener('click', e => { if (e.target.id === 'saveModalBg') close(); });
+        document.getElementById('btnDoDownloadHtml').addEventListener('click', () => {
+          const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([html], { type: 'text/html;charset=utf-8' }));
+          a.download = '豚將岡山店_生命數字配對App.html';
+          a.click();
+          showToast('已開始下載離線單檔 HTML！');
+        });
+      }
+
+      /* =========================================================
+       * 12. 啟動
+       * ========================================================= */
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+      document.getElementById('btnSaveToPhone').addEventListener('click', openSaveToPhoneModal);
+      document.getElementById('jsonImportInput').addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const r = new FileReader();
+        r.onload = () => {
+          try {
+            const p = JSON.parse(r.result);
+            if (!p || !Array.isArray(p.candidates)) throw new Error('bad format');
+            store.candidates = p.candidates;
+            if (p.owner && p.owner.year) store.owner = p.owner;
+            if (Array.isArray(p.compareIds)) store.compareIds = p.compareIds.slice(0, 4);
+            saveStore();
+            renderActiveTab();
+            showToast('成功匯入備份資料！');
+          } catch (err) {
+            showToast('匯入失敗：檔案格式不正確');
+          }
+        };
+        r.readAsText(file);
+        e.target.value = '';
+      });
+
+      renderActiveTab();
+    })();
+  </script>
+</body>
+</html>
