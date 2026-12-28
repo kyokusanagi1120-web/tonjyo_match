@@ -141,28 +141,148 @@
       justify-content: center;
     }
 
+    /* 3-way Segmented Tabs inside 比較與儲存 */
+    .seg-tabs-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 4px;
+      gap: 4px;
+      margin-bottom: 14px;
+    }
+    .seg-tabs-3 .seg-btn {
+      font-size: 12.5px;
+      padding: 6px 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Clickable Saved & History Cards */
+    .saved-card.clickable,
+    .hist-card {
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .saved-card.clickable:hover,
+    .hist-card:hover {
+      border-color: var(--primary);
+      box-shadow: 0 5px 18px rgba(200, 90, 39, 0.12);
+    }
+    .hist-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      box-shadow: var(--shadow);
+    }
+    .hist-card + .hist-card { margin-top: 10px; }
+    .hist-card.green { border-left-color: var(--green); }
+    .hist-card.yellow { border-left-color: var(--yellow); }
+    .hist-card.red { border-left-color: var(--red); }
+
+    /* Detail Modal 4 Sub-tabs */
+    .modal-lg { max-width: 720px; }
+    .modal-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 8px 12px;
+      background: var(--surface-soft);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .modal-tab-btn {
+      min-height: 40px;
+      border: none;
+      background: transparent;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 4px 2px;
+    }
+    .modal-tab-btn.active {
+      background: var(--surface);
+      color: var(--primary-dark);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+
+    /* Score Bars inside Detail Modal */
+    .score-bar-row { margin-bottom: 10px; }
+    .score-bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .score-bar-track {
+      height: 10px;
+      background: #ECE5DA;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .score-bar-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+    }
+
+    /* 3x3 Nine Grid */
+    .nine-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      max-width: 240px;
+      margin: 8px auto;
+    }
+    .nine-cell {
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .nine-cell.empty { background: #F5F2ED; color: #AEAEB2; border-style: dashed; }
+    .nine-cell.has { background: var(--primary-soft); border-color: #EBB89B; color: var(--primary-dark); }
+    .nine-cell.multi { background: var(--yellow-bg); border-color: var(--yellow-border); color: var(--yellow); }
+    .nine-cell .n { font-size: 20px; font-weight: 900; line-height: 1; }
+    .nine-cell .c { font-size: 10px; font-weight: 700; margin-top: 2px; }
+
+    /* Desktop navigation layout */
     @media (min-width: 820px) {
       .nav-bar {
         position: sticky;
-        top: 63px;
+        top: 60px;
         bottom: auto;
         border-top: none;
         border-bottom: 1px solid var(--border);
         box-shadow: none;
         display: flex;
         justify-content: center;
-        gap: 12px;
+        gap: 10px;
         padding: 0 16px;
       }
       .nav-btn {
         flex-direction: row;
         gap: 6px;
         min-height: 48px;
-        padding: 10px 22px;
-        font-size: 15px;
+        padding: 10px 18px;
+        font-size: 14.5px;
       }
       .nav-btn.active::before {
-        top: auto; bottom: 0; left: 10%; right: 10%;
+        top: auto;
+        bottom: 0;
+        left: 12%;
+        right: 12%;
         border-radius: 3px 3px 0 0;
       }
       .nav-badge {
@@ -171,6 +291,7 @@
       }
     }
 
+    /* Core layout & typography */
     .container {
       max-width: 1040px;
       margin: 0 auto;
@@ -179,8 +300,10 @@
     @media (min-width: 820px) {
       .container { padding: 20px 20px 56px; }
     }
+    .muted { color: var(--muted); }
+    .small { font-size: 13px; }
 
-    /* Buttons (min-height >= 44px) */
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -195,8 +318,8 @@
       font-weight: 700;
       font-size: 14px;
       cursor: pointer;
+      transition: background 0.14s ease, transform 0.12s ease;
       white-space: nowrap;
-      transition: background 0.15s ease, transform 0.1s ease;
     }
     .btn:hover { background: var(--surface-soft); }
     .btn:active { transform: scale(0.98); }
@@ -204,10 +327,10 @@
     .btn-primary:hover { background: var(--primary-dark); }
     .btn-green { background: var(--green); border-color: var(--green); color: #fff; }
     .btn-danger { background: var(--red-bg); border-color: var(--red-border); color: var(--red); }
-    .btn-sm { min-height: 44px; padding: 6px 12px; font-size: 13px; }
+    .btn-sm { min-height: 36px; padding: 4px 10px; font-size: 13px; border-radius: 9px; }
     .btn-block { width: 100%; }
 
-    /* Cards & Layout */
+    /* Cards & sections */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -217,7 +340,7 @@
     }
     .card + .card { margin-top: 14px; }
     .section-title {
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 800;
       margin: 0 0 10px;
       display: flex;
@@ -226,51 +349,71 @@
       gap: 8px;
       flex-wrap: wrap;
     }
-    .muted { color: var(--muted); }
-    .small { font-size: 13px; }
-    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 
-    /* Boss Banner */
+    /* Boss baseline banner */
     .boss-bar {
       background: linear-gradient(135deg, #FFFDF9 0%, #FBF0E4 100%);
-      border: 1px solid #EAD6BF;
+      border: 1px solid #EBD7C0;
       border-radius: var(--radius);
       padding: 12px 14px;
       margin-bottom: 12px;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
+      flex-wrap: wrap;
     }
-    .boss-bar strong { color: var(--primary-dark); }
 
-    /* Tags */
-    .tag {
+    /* Mode switches & segmented button base */
+    .mode-switch {
       display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 3px 9px;
-      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 10px;
+      border-radius: 7px;
       font-size: 12px;
       font-weight: 700;
-      background: var(--surface-soft);
-      color: var(--text);
-      border: 1px solid transparent;
-      white-space: nowrap;
+      color: var(--muted);
+      cursor: pointer;
     }
-    .tag-primary { background: var(--primary-soft); color: var(--primary-dark); border-color: #F0C7A9; }
-    .tag-green { background: var(--green-bg); color: var(--green); border-color: var(--green-border); }
-    .tag-yellow { background: var(--yellow-bg); color: var(--yellow); border-color: var(--yellow-border); }
-    .tag-red { background: var(--red-bg); color: var(--red); border-color: var(--red-border); }
-    .tag-dark { background: #2D333B; color: #fff; }
+    .mode-btn.active {
+      background: var(--surface);
+      color: var(--primary-dark);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+    .seg-btn {
+      min-height: 42px;
+      border: none;
+      background: transparent;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 13.5px;
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--primary-dark);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
 
-    /* Form */
+    /* Forms & dual calendar DOB selector */
     .field { margin-bottom: 12px; }
     .field label {
       display: block;
-      font-size: 14px;
-      font-weight: 700;
+      font-size: 13.5px;
+      font-weight: 800;
       margin-bottom: 5px;
     }
     .input, .select, .textarea {
@@ -289,99 +432,90 @@
       background: #fff;
     }
     .textarea { min-height: 76px; resize: vertical; }
-
-    /* Segmented Control (西元 / 民國) */
     .cal-switch {
-      display: grid;
+      display: inline-grid;
       grid-template-columns: 1fr 1fr;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 4px;
-      gap: 4px;
-      margin-bottom: 10px;
-    }
-    .cal-btn {
-      min-height: 44px;
-      border: none;
-      background: transparent;
-      border-radius: 9px;
-      font-weight: 800;
-      font-size: 15px;
-      color: var(--muted);
-      cursor: pointer;
-    }
-    .cal-btn.active {
-      background: var(--primary);
-      color: #fff;
-      box-shadow: 0 2px 6px rgba(200, 109, 45, 0.28);
-    }
-
-    .dob-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 8px;
-    }
-    .dob-year-row {
-      width: 100%;
-    }
-    .dob-hint {
-      margin-top: 8px;
-      background: var(--surface-soft);
-      border-radius: 10px;
-      padding: 8px 11px;
-      font-size: 13px;
-      color: var(--text);
-    }
-    .minor-warn {
-      margin-top: 6px;
-      background: var(--red-bg);
-      border: 1px solid var(--red-border);
-      color: var(--red);
-      border-radius: 10px;
-      padding: 7px 11px;
-      font-size: 13px;
-      font-weight: 700;
-    }
-    .smart-tip {
-      margin-top: 6px;
-      font-size: 12.5px;
-      color: var(--primary-dark);
-      font-weight: 700;
-    }
-
-    /* Mode Switch */
-    .mode-switch {
-      display: inline-flex;
       background: var(--surface-soft);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 3px;
       gap: 3px;
+      margin-bottom: 8px;
+      width: 100%;
+      max-width: 220px;
     }
-    .mode-btn {
-      min-height: 38px;
+    .cal-btn {
+      min-height: 36px;
       border: none;
       background: transparent;
       border-radius: 8px;
-      padding: 4px 12px;
-      font-size: 13px;
-      font-weight: 700;
+      font-size: 13.5px;
+      font-weight: 800;
       color: var(--muted);
       cursor: pointer;
     }
-    .mode-btn.active {
+    .cal-btn.active {
       background: var(--surface);
       color: var(--primary-dark);
-      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+    .dob-year-row { margin-bottom: 8px; }
+    .dob-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .dob-hint {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .smart-tip {
+      margin-top: 6px;
+      font-size: 12.5px;
+      color: var(--green);
+      font-weight: 700;
+    }
+    .minor-warn {
+      margin-top: 6px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: var(--red-bg);
+      border: 1px solid var(--red-border);
+      color: var(--red);
+      font-size: 12.5px;
+      font-weight: 700;
     }
 
-    /* Choice Pills */
+    /* Collapsible fold sections */
+    details.fold {
+      margin-top: 12px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: #FFFDFB;
+      overflow: hidden;
+    }
+    details.fold summary {
+      padding: 11px 14px;
+      font-weight: 800;
+      font-size: 13.5px;
+      cursor: pointer;
+      list-style: none;
+      color: var(--primary-dark);
+      background: var(--surface-soft);
+    }
+    details.fold summary::-webkit-details-marker { display: none; }
+    details.fold .fold-body { padding: 12px 14px; }
+
+    /* Choice chips & tags */
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .choice-group { display: flex; flex-wrap: wrap; gap: 6px; }
     .choice-btn {
-      min-height: 44px;
-      padding: 6px 13px;
+      min-height: 38px;
+      padding: 5px 12px;
       border-radius: 999px;
       border: 1.5px solid var(--border);
       background: var(--surface);
@@ -395,11 +529,28 @@
       border-color: var(--primary);
       color: #fff;
     }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .tag-primary { background: var(--primary-soft); color: var(--primary-dark); border-color: #F0C7A9; }
+    .tag-green { background: var(--green-bg); color: var(--green); border-color: var(--green-border); }
+    .tag-yellow { background: var(--yellow-bg); color: var(--yellow); border-color: var(--yellow-border); }
+    .tag-red { background: var(--red-bg); color: var(--red); border-color: var(--red-border); }
 
-    /* Result Banner */
+    /* Result banner, callouts, info boxes & grid */
     .result-banner {
       border-radius: 14px;
-      padding: 15px;
+      padding: 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -411,197 +562,132 @@
     .result-banner.yellow { background: var(--yellow-bg); border-color: var(--yellow-border); color: var(--yellow); }
     .result-banner.red { background: var(--red-bg); border-color: var(--red-border); color: var(--red); }
     .score-circle {
-      width: 76px;
-      height: 76px;
+      width: 74px;
+      height: 74px;
       border-radius: 50%;
       background: #fff;
-      border: 3px solid currentColor;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.07);
+      border: 3px solid currentColor;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
     }
-    .score-circle .num { font-size: 27px; font-weight: 900; line-height: 1; }
+    .score-circle .num { font-size: 26px; font-weight: 900; line-height: 1; }
     .score-circle .lbl { font-size: 11px; font-weight: 800; }
-
-    /* Grids */
+    .callout {
+      border-radius: 12px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 13.5px;
+    }
+    .callout.green { background: var(--green-bg); border-color: var(--green-border); }
+    .callout.yellow { background: var(--yellow-bg); border-color: var(--yellow-border); }
+    .callout.red { background: var(--red-bg); border-color: var(--red-border); }
     .two-col { display: grid; grid-template-columns: 1fr; gap: 10px; }
-    @media (min-width: 680px) { .two-col { grid-template-columns: 1fr 1fr; } }
-
+    @media (min-width: 720px) { .two-col { grid-template-columns: 1fr 1fr; } }
     .info-box {
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
+      border-radius: 13px;
+      padding: 11px 12px;
     }
-    .info-box h4 { margin: 0 0 4px; font-size: 14px; font-weight: 800; }
-    .info-box p, .info-box ul { margin: 0; font-size: 14px; }
-    .info-box ul { padding-left: 18px; }
-
+    .info-box h4 { margin: 0 0 5px; font-size: 14px; font-weight: 800; }
+    .info-box p { margin: 0; font-size: 13.5px; }
     .cta-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 8px;
       margin-top: 12px;
     }
-    @media (min-width: 600px) {
-      .cta-grid { grid-template-columns: 1.2fr 1.2fr 0.8fr; }
-    }
+    @media (min-width: 600px) { .cta-grid { grid-template-columns: repeat(3, 1fr); } }
 
-    /* Fold (details) */
-    details.fold {
-      margin-top: 12px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: #FFFDFB;
-      overflow: hidden;
-    }
-    details.fold summary {
-      min-height: 46px;
-      padding: 10px 14px;
-      font-weight: 800;
-      font-size: 14px;
-      cursor: pointer;
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--surface-soft);
-      color: var(--primary-dark);
-    }
-    details.fold summary::-webkit-details-marker { display: none; }
-    details.fold .fold-body { padding: 14px; }
-
-    /* House SVG */
+    /* House SVG & axis bars */
     .house-wrap { display: flex; justify-content: center; }
     .house-svg { width: 100%; max-width: 310px; height: auto; display: block; }
-
-    /* Spectrum */
     .spec-row { margin-bottom: 10px; }
     .spec-head { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
     .spec-track { position: relative; height: 12px; background: #EAE2D6; border-radius: 999px; }
     .spec-dot {
-      position: absolute; top: 50%; transform: translate(-50%, -50%);
-      width: 14px; height: 14px; border-radius: 50%;
-      border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.28);
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
     }
     .spec-dot.boss { background: var(--primary); z-index: 2; }
     .spec-dot.cand { background: var(--green); z-index: 3; width: 12px; height: 12px; }
 
-    /* Sub-tabs inside 比較與儲存 */
-    .seg-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 4px;
-      gap: 4px;
-      margin-bottom: 14px;
-    }
-    .seg-btn {
-      min-height: 44px;
-      border: none;
-      background: transparent;
-      border-radius: 10px;
-      font-weight: 800;
-      font-size: 14px;
-      color: var(--muted);
-      cursor: pointer;
-    }
-    .seg-btn.active {
-      background: var(--surface);
-      color: var(--primary-dark);
-      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
-    }
-
-    /* Compare Cards (Horizontal scroll on mobile) */
-    .cmp-scroll {
-      display: flex;
-      gap: 12px;
-      overflow-x: auto;
-      padding-bottom: 8px;
-      -webkit-overflow-scrolling: touch;
-    }
-    .cmp-card {
-      min-width: 248px;
-      flex: 1 0 248px;
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-      box-shadow: var(--shadow);
-    }
-    .cmp-card.green { border-top: 5px solid var(--green); }
-    .cmp-card.yellow { border-top: 5px solid var(--yellow); }
-    .cmp-card.red { border-top: 5px solid var(--red); }
-
-    /* Saved Cards */
+    /* Saved list, compare cards & empty state */
     .saved-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-left: 5px solid var(--border);
       border-radius: var(--radius);
-      padding: 14px;
+      padding: 13px 14px;
       box-shadow: var(--shadow);
     }
     .saved-card + .saved-card { margin-top: 10px; }
     .saved-card.green { border-left-color: var(--green); }
     .saved-card.yellow { border-left-color: var(--yellow); }
     .saved-card.red { border-left-color: var(--red); }
+    .cmp-scroll {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 10px;
+    }
+    .cmp-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px;
+      box-shadow: var(--shadow);
+    }
+    .cmp-card.green { border-top-color: var(--green); }
+    .cmp-card.yellow { border-top-color: var(--yellow); }
+    .cmp-card.red { border-top-color: var(--red); }
+    .empty-state {
+      text-align: center;
+      padding: 32px 16px;
+      background: var(--surface);
+      border: 1.5px dashed var(--border);
+      border-radius: var(--radius);
+    }
 
-    /* Atlas 3x3 */
+    /* Atlas 3x3 grid */
     .atlas-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .atlas-tile {
-      min-height: 76px;
       border: 1.5px solid var(--border);
       background: var(--surface);
-      border-radius: 14px;
-      padding: 8px 4px;
+      border-radius: 13px;
+      padding: 10px 6px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
       gap: 2px;
       font-weight: 800;
       font-size: 13px;
     }
-    .atlas-tile .em { font-size: 22px; }
+    .atlas-tile .em { font-size: 20px; }
     .atlas-tile.active {
       background: var(--primary);
       border-color: var(--primary);
       color: #fff;
     }
 
-    /* Callout & Empty */
-    .callout {
-      border-radius: 12px;
-      padding: 11px 13px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      font-size: 14px;
-    }
-    .callout.green { background: var(--green-bg); border-color: var(--green-border); }
-    .callout.yellow { background: var(--yellow-bg); border-color: var(--yellow-border); }
-    .callout.red { background: var(--red-bg); border-color: var(--red-border); }
-
-    .empty-state {
-      text-align: center;
-      padding: 36px 18px;
-      background: var(--surface);
-      border: 1.5px dashed var(--border);
-      border-radius: var(--radius);
-    }
-
-    /* Modal */
+    /* Modals & Toast */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -612,42 +698,40 @@
       align-items: flex-end;
       justify-content: center;
     }
-    @media (min-width: 700px) {
-      .modal-backdrop { align-items: center; padding: 20px; }
-    }
+    @media (min-width: 700px) { .modal-backdrop { align-items: center; padding: 20px; } }
     .modal {
       background: var(--surface);
       width: 100%;
       max-width: 600px;
-      max-height: 92vh;
-      border-radius: 20px 20px 0 0;
+      max-height: 90vh;
+      border-radius: 18px 18px 0 0;
       display: flex;
       flex-direction: column;
       overflow: hidden;
       box-shadow: var(--shadow-lg);
     }
-    @media (min-width: 700px) { .modal { border-radius: 20px; } }
+    @media (min-width: 700px) { .modal { border-radius: 18px; } }
     .modal-head {
-      padding: 13px 16px;
+      padding: 13px 15px;
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       background: #FFFDF9;
     }
-    .modal-body { padding: 16px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    .modal-body { padding: 14px 15px 20px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
     .close-x {
-      width: 38px;
-      height: 38px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       border: 1px solid var(--border);
       background: var(--surface);
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 800;
       cursor: pointer;
+      flex-shrink: 0;
     }
-
-    /* Toast */
     .toast {
       position: fixed;
       bottom: calc(76px + env(safe-area-inset-bottom));
@@ -657,7 +741,7 @@
       color: #fff;
       padding: 10px 16px;
       border-radius: 999px;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       z-index: 120;
       display: inline-flex;
@@ -671,11 +755,12 @@
       background: var(--primary);
       color: #fff;
       border-radius: 999px;
-      padding: 4px 12px;
+      padding: 3px 10px;
       font-size: 12px;
       font-weight: 800;
       cursor: pointer;
     }
+
     .hidden { display: none !important; }
   </style>
 </head>
@@ -724,6 +809,8 @@
        * ========================================================= */
       const STORAGE_KEY = 'tonjyo_match_v2_empty';
       const CAL_MODE_KEY = 'tonjyo_cal_mode';
+      const HISTORY_KEY = 'tonjyo_match_history_v1';
+      const MAX_HISTORY = 100;
 
       const BOSS = {
         name: '黃聖晏',
@@ -737,6 +824,31 @@
       const EXP_OPTS = ['無經驗但肯學', '有餐飲經驗', '內場煮麵熟手'];
       const SHIFT_OPTS = ['早班', '晚班', '假日', '彈性'];
       const COMMUTE_OPTS = ['10分鐘內', '10～25分鐘', '25分鐘以上'];
+
+      /* 流年主題表 (1～9) */
+      const YEAR_THEMES = {
+        1: { title: '播種・新開始', work: '適合開啟新專案或轉換跑道，主動爭取表現機會。', love: '展現真實自我，關係會有新的進展。', money: '適合規劃新的收入來源或投資學習。', care: '保持衝勁也要記得定期休息，避免過度透支。' },
+        2: { title: '合作・醞釀期', work: '多與團隊配合、累積信任，不急著硬衝。', love: '重視傾聽與包容，適合深化彼此默契。', money: '穩健守財為主，避免衝動合夥投資。', care: '留意情緒起伏，適時找信任的人聊聊。' },
+        3: { title: '創意・表達年', work: '靈感豐富、人緣佳，適合行銷溝通與服務表現。', love: '氣氛輕鬆活潑，多安排有趣互動。', money: '社交開銷可能增加，記得抓好預算。', care: '注意喉嚨與睡眠，避免太晚還過度亢奮。' },
+        4: { title: '扎根・重秩序', work: '把 SOP 與基本功打穩，努力會換來長期安心。', love: '穩定務實，用行動給對方安全感。', money: '適合建立儲蓄計畫與檢視固定支出。', care: '別把自己繃太緊，記得伸展放鬆筋骨。' },
+        5: { title: '變化・突破年', work: '環境或排班可能出現新彈性，保持開放心態。', love: '新鮮感重要，給彼此適當的空間。', money: '變動機會多，重要財務決定多想一天。', care: '規律飲食作息，避免作息大亂。' },
+        6: { title: '責任・照顧年', work: '承擔更多團隊或家庭責任，注重品質與口碑。', love: '適合談穩定與未來規劃，避免過度挑剔。', money: '家庭或健康支出增加，量力而為。', care: '學會說「我先做到這裡」，別一人扛全部。' },
+        7: { title: '沉澱・學習年', work: '適合進修技術、檢視流程效率，不急於擴張。', love: '需要多一點獨處思考空間，真誠溝通最關鍵。', money: '適合研究理財知識，保守為上。', care: '多接觸自然光與靜心活動，減少內耗。' },
+        8: { title: '收穫・掌權年', work: '抗壓與展現實力的好時機，成果容易被看見。', love: '避免太強勢或愛面子，多說溫暖的話。', money: '財運與業績動能強，但也須防大進大出。', care: '注意肩頸與腸胃壓力，適度運動抒壓。' },
+        9: { title: '總結・斷捨離', work: '整理告一段落的工作與習慣，迎接明年新循環。', love: '放下舊心結與執著，讓關係更輕鬆。', money: '整理帳目與不必要訂閱，為新開始騰空間。', care: '允許自己放慢腳步，好好睡眠與補充能量。' }
+      };
+
+      /* 八條連線定義 */
+      const NINE_LINES = [
+        { nums: [1, 2, 3], name: '1-2-3 藝術創意線', desc: '表達力與美感佳，想法豐富。' },
+        { nums: [4, 5, 6], name: '4-5-6 組織執行線', desc: '兼顧規範、彈性與品質把關。' },
+        { nums: [7, 8, 9], name: '7-8-9 貴人領導線', desc: '有洞察力且易獲長輩貴人相助。' },
+        { nums: [1, 4, 7], name: '1-4-7 務實理財線', desc: '腳踏實地、重視實際成果。' },
+        { nums: [2, 5, 8], name: '2-5-8 情感表達線', desc: '感受細膩、口語與人際互動自然。' },
+        { nums: [3, 6, 9], name: '3-6-9 智慧靈感線', desc: '聰明敏銳，抓重點速度很快。' },
+        { nums: [1, 5, 9], name: '1-5-9 目標行動線', desc: '鎖定目標後行動力強、不輕言放棄。' },
+        { nums: [3, 5, 7], name: '3-5-7 人緣溝通線', desc: '健談有趣，容易跟各種人打成一片。' }
+      ];
 
       /* =========================================================
        * 2. 1～9 號人完整課程資料庫（拉麵店白話版）
@@ -862,7 +974,7 @@
       };
 
       /* =========================================================
-       * 3. 狀態讀寫（完全不預載任何應徵者）
+       * 3. 狀態讀寫（完全不預載任何應徵者與歷史紀錄）
        * ========================================================= */
       function loadStore() {
         try {
@@ -880,6 +992,23 @@
         return { candidates: [], compareIds: [] };
       }
 
+      function loadHistory() {
+        try {
+          const raw = localStorage.getItem(HISTORY_KEY);
+          if (raw) {
+            const p = JSON.parse(raw);
+            if (Array.isArray(p)) return p;
+          }
+        } catch (e) {}
+        return [];
+      }
+
+      function saveHistory() {
+        try {
+          localStorage.setItem(HISTORY_KEY, JSON.stringify(historyList.slice(0, MAX_HISTORY)));
+        } catch (e) {}
+      }
+
       function loadCalMode() {
         try {
           const m = localStorage.getItem(CAL_MODE_KEY);
@@ -889,6 +1018,8 @@
       }
 
       const store = loadStore();
+      let historyList = loadHistory();
+
       function saveStore() {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch (e) {}
       }
@@ -898,7 +1029,7 @@
 
       const ui = {
         activeTab: 'match',
-        compareSub: 'board',   // board | saved
+        compareSub: 'board',   // board | saved | history
         calMode: loadCalMode(), // ad | roc
         scoreMode: 'all',      // 'all' (含實務加權) | 'pure' (純生命數字)
         atlasNum: 3,
@@ -916,11 +1047,114 @@
           status: '考慮中'
         },
         filter: { q: '', status: 'all', sort: 'score_desc' },
+        histFilter: { q: '', status: 'all' },
+        detailModal: null,     // { person, tab: 'house' | 'match' | 'year' | 'main', source: 'saved' | 'compare' | 'history' | 'quick' }
         editDraft: null,
         editSmartTip: '',
         lastDeleted: null,
-        undoTimer: null
+        lastHistDeleted: null,
+        undoTimer: null,
+        histDebounce: null
       };
+
+      /* 記錄查詢歷史（去重合併同生日+同姓名並累加 count） */
+      function addHistoryRecord(payload) {
+        const name = String(payload.name || '').trim();
+        const year = payload.year;
+        const month = payload.month;
+        const day = payload.day;
+        const now = Date.now();
+        const idx = historyList.findIndex(h =>
+          h.year === year && h.month === month && h.day === day && (h.name || '') === name
+        );
+        if (idx >= 0) {
+          const prev = historyList[idx];
+          const updated = Object.assign({}, prev, {
+            exp: payload.exp || prev.exp || '',
+            commute: payload.commute || prev.commute || '',
+            shift: payload.shift || prev.shift || '',
+            note: payload.note || prev.note || '',
+            queriedAt: now,
+            count: (prev.count || 1) + 1
+          });
+          historyList.splice(idx, 1);
+          historyList.unshift(updated);
+        } else {
+          historyList.unshift({
+            id: 'h_' + now + '_' + Math.floor(Math.random() * 999),
+            name,
+            year, month, day,
+            exp: payload.exp || '',
+            commute: payload.commute || '',
+            shift: payload.shift || '',
+            note: payload.note || '',
+            queriedAt: now,
+            count: 1
+          });
+        }
+        if (historyList.length > MAX_HISTORY) historyList = historyList.slice(0, MAX_HISTORY);
+        saveHistory();
+      }
+
+      function scheduleHistoryAutoSave() {
+        clearTimeout(ui.histDebounce);
+        ui.histDebounce = setTimeout(() => {
+          addHistoryRecord(ui.form);
+          if (ui.activeTab === 'compare' && ui.compareSub === 'history') renderCompare();
+        }, 2200);
+      }
+
+      function formatRelTime(ts) {
+        const diffSec = Math.floor((Date.now() - (ts || Date.now())) / 1000);
+        if (diffSec < 60) return '剛剛';
+        if (diffSec < 3600) return `${Math.floor(diffSec / 60)} 分鐘前`;
+        if (diffSec < 86400) return `${Math.floor(diffSec / 3600)} 小時前`;
+        const d = new Date(ts);
+        return `${d.getFullYear()}/${pad2(d.getMonth() + 1)}/${pad2(d.getDate())} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+      }
+
+      function calcMasterNumbers(h) {
+        const sums = [
+          h.digits.d1 + h.digits.d2,
+          h.digits.m1 + h.digits.m2,
+          h.digits.y1 + h.digits.y2,
+          h.digits.y3 + h.digits.y4,
+          h.A + h.B,
+          h.C + h.D,
+          h.E + h.F,
+          h.E + h.G,
+          h.F + h.G,
+          h.L1 + h.L2,
+          h.R1 + h.R2,
+          h.digits.y1 + h.digits.y2 + h.digits.y3 + h.digits.y4 + h.digits.m1 + h.digits.m2 + h.digits.d1 + h.digits.d2
+        ];
+        const found = [];
+        [11, 22, 33].forEach(m => { if (sums.includes(m)) found.push(m); });
+        return found;
+      }
+
+      function calcNineGrid(h) {
+        const core = [h.A, h.B, h.C, h.D, h.E, h.F, h.G];
+        const counts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0 };
+        core.forEach(n => { if (counts[n] !== undefined) counts[n]++; });
+        const missing = [1,2,3,4,5,6,7,8,9].filter(n => counts[n] === 0);
+        const multi = [1,2,3,4,5,6,7,8,9].filter(n => counts[n] >= 2);
+        const lines = NINE_LINES.filter(l => l.nums.every(n => counts[n] > 0));
+        return { counts, missing, multi, lines };
+      }
+
+      function calcPersonalCycles(birthMonth, birthDay) {
+        const now = new Date();
+        const curY = now.getFullYear();
+        const curM = now.getMonth() + 1;
+        const curD = now.getDate();
+        const sumY = (y) => String(y).split('').reduce((a, b) => a + Number(b), 0);
+        const pyCur = red(sumY(curY) + birthMonth + birthDay);
+        const pyNext = red(sumY(curY + 1) + birthMonth + birthDay);
+        const pm = red(pyCur + curM);
+        const pd = red(pm + curD);
+        return { curY, curM, curD, pyCur, pyNext, pm, pd };
+      }
 
       /* =========================================================
        * 4. 日期與西元／民國雙制轉換工具
@@ -1401,9 +1635,13 @@
             </div>
 
             <div class="cta-grid">
-              <button type="button" class="btn btn-primary" id="btnSaveCand">💾 存入名單</button>
-              <button type="button" class="btn btn-green" id="btnSaveAndCmp">⚖️ 加入並排比較 (${store.compareIds.length}/4)</button>
-              <button type="button" class="btn" id="btnClearForm">↺ 清空重算</button>
+              <button type="button" class="btn btn-primary" id="btnMatchRecord">⚡ 立即配對（並記入紀錄）</button>
+              <button type="button" class="btn btn-green" id="btnSaveCand">💾 存入名單</button>
+              <button type="button" class="btn" id="btnOpenSelfDetail">📖 查看完整生命數字</button>
+            </div>
+            <div class="chip-row" style="margin-top:8px;">
+              <button type="button" class="btn btn-sm" style="flex:1;" id="btnSaveAndCmp">⚖️ 存入並加入比較 (${store.compareIds.length}/4)</button>
+              <button type="button" class="btn btn-sm" id="btnClearForm">↺ 清空重算</button>
             </div>
 
             <details class="fold">
@@ -1454,14 +1692,20 @@
         document.getElementById('fmNote')?.addEventListener('input', e => { ui.form.note = e.target.value; });
         document.getElementById('fmYear').addEventListener('change', e => {
           const c = clampYmd(e.target.value, ui.form.month, ui.form.day);
-          ui.form.year = c.year; ui.form.day = c.day; ui.smartTip = ''; renderMatch();
+          ui.form.year = c.year; ui.form.day = c.day; ui.smartTip = '';
+          scheduleHistoryAutoSave();
+          renderMatch();
         });
         document.getElementById('fmMonth').addEventListener('change', e => {
           const c = clampYmd(ui.form.year, e.target.value, ui.form.day);
-          ui.form.month = c.month; ui.form.day = c.day; ui.smartTip = ''; renderMatch();
+          ui.form.month = c.month; ui.form.day = c.day; ui.smartTip = '';
+          scheduleHistoryAutoSave();
+          renderMatch();
         });
         document.getElementById('fmDay').addEventListener('change', e => {
-          ui.form.day = parseInt(e.target.value, 10); ui.smartTip = ''; renderMatch();
+          ui.form.day = parseInt(e.target.value, 10); ui.smartTip = '';
+          scheduleHistoryAutoSave();
+          renderMatch();
         });
         document.getElementById('fmQuick').addEventListener('input', e => {
           ui.form.quick = e.target.value;
@@ -1469,6 +1713,7 @@
           if (res) {
             ui.form.year = res.year; ui.form.month = res.month; ui.form.day = res.day;
             ui.smartTip = res.tip;
+            addHistoryRecord(ui.form);
             renderMatch();
             const qEl = document.getElementById('fmQuick');
             if (qEl) { qEl.focus(); qEl.setSelectionRange(qEl.value.length, qEl.value.length); }
@@ -1501,12 +1746,22 @@
           return item;
         };
 
+        document.getElementById('btnMatchRecord').addEventListener('click', () => {
+          addHistoryRecord(ui.form);
+          showToast('已配對並寫入「查詢歷史紀錄」！');
+        });
+        document.getElementById('btnOpenSelfDetail').addEventListener('click', () => {
+          addHistoryRecord(ui.form);
+          openDetailModal(Object.assign({}, ui.form, { name: ui.form.name || '目前輸入對象' }), 'quick', 'house');
+        });
         document.getElementById('btnSaveCand').addEventListener('click', () => {
           const saved = saveCurrent();
+          addHistoryRecord(saved);
           showToast(`已存入名單：${saved.name}`);
         });
         document.getElementById('btnSaveAndCmp').addEventListener('click', () => {
           const saved = saveCurrent();
+          addHistoryRecord(saved);
           if (store.compareIds.length >= 4) {
             showToast('已存入名單！比較區已滿 4 人，請先去移出一位');
             return;
@@ -1524,14 +1779,15 @@
       }
 
       /* =========================================================
-       * 9. 分頁 2：比較與儲存
+       * 9. 分頁 2：比較與儲存（並排比較｜已儲存名單｜查詢歷史紀錄）
        * ========================================================= */
       function renderCompare() {
         const el = document.getElementById('tab-compare');
         el.innerHTML = `
-          <div class="seg-tabs">
+          <div class="seg-tabs-3">
             <button type="button" class="seg-btn ${ui.compareSub === 'board' ? 'active' : ''}" data-csub="board">並排比較 (${store.compareIds.length}/4)</button>
             <button type="button" class="seg-btn ${ui.compareSub === 'saved' ? 'active' : ''}" data-csub="saved">已儲存名單 (${store.candidates.length})</button>
+            <button type="button" class="seg-btn ${ui.compareSub === 'history' ? 'active' : ''}" data-csub="history">查詢紀錄 (${historyList.length})</button>
           </div>
           <div id="cmpBody"></div>
         `;
@@ -1539,7 +1795,8 @@
           ui.compareSub = b.dataset.csub; renderCompare();
         }));
         if (ui.compareSub === 'board') renderCmpBoard();
-        else renderSavedList();
+        else if (ui.compareSub === 'saved') renderSavedList();
+        else renderHistoryList();
       }
 
       function renderCmpBoard() {
@@ -1593,8 +1850,8 @@
               ${chosen.map(x => `
                 <div class="cmp-card ${x.ev.light}">
                   <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">
-                    <div>
-                      <strong style="font-size:17px;">${esc(x.c.name)}</strong>
+                    <div style="cursor:pointer;" data-cmp-detail="${x.c.id}">
+                      <strong style="font-size:17px;color:var(--primary-dark);text-decoration:underline;">${esc(x.c.name)} ›</strong>
                       <div class="small muted">${x.age} 歲・${esc(x.c.status)}</div>
                     </div>
                     <div style="font-size:24px;font-weight:900;">${x.ev.score}</div>
@@ -1607,7 +1864,7 @@
                   </div>
                   <div class="small" style="margin-bottom:6px;"><strong>適合崗位：</strong>${x.info.roles.join('、')}</div>
                   <div class="small" style="margin-bottom:6px;"><strong>優點：</strong>${x.info.high}</div>
-                  <div class="small" style="margin-bottom:10px;"><strong>留意：</strong>${x.info.low}</div>
+                  <button type="button" class="btn btn-sm btn-block" style="margin-bottom:6px;" data-cmp-detail="${x.c.id}">🔍 查看完整生命數字</button>
                   <button type="button" class="btn btn-danger btn-sm btn-block" data-rm-cmp="${x.c.id}">移出比較</button>
                 </div>
               `).join('')}
@@ -1624,106 +1881,117 @@
           }
           saveStore(); renderCompare();
         }));
-        document.getElementById('btnClearCmpAll')?.addEventListener('click', () => {
-          store.compareIds = []; saveStore(); renderCompare();
-        });
+        body.querySelectorAll('[data-cmp-detail]').forEach(el => el.addEventListener('click', () => {
+          const c = store.candidates.find(x => x.id === el.dataset.cmpDetail);
+          if (c) openDetailModal(c, 'compare', 'house');
+        }));
         body.querySelectorAll('[data-rm-cmp]').forEach(b => b.addEventListener('click', () => {
           store.compareIds = store.compareIds.filter(x => x !== b.dataset.rmCmp);
           saveStore(); renderCompare();
         }));
+        document.getElementById('btnClearCmpAll')?.addEventListener('click', () => {
+          store.compareIds = [];
+          saveStore();
+          renderCompare();
+        });
       }
 
+      /* (B) 已儲存名單分頁（可點選查看全息生命數字詳情） */
       function renderSavedList() {
         const body = document.getElementById('cmpBody');
         if (store.candidates.length === 0) {
           body.innerHTML = `
             <div class="empty-state">
               <div style="font-size:38px;margin-bottom:8px;">📋</div>
-              <h3 style="margin:0 0 6px;">名單目前是空的</h3>
-              <p class="muted small" style="margin:0 0 14px;">所有新增的資料只保存在你這台手機瀏覽器中，不預載任何測試資料。</p>
-              <button type="button" class="btn btn-primary" id="btnGoMatch2">⚡ 去新增第一位應徵者</button>
+              <h3 style="margin:0 0 6px;">還沒有儲存任何應徵者</h3>
+              <p class="muted small" style="margin:0 0 14px;">先到「快速配對」輸入生日並按「存入名單」，就能在這裡管理、篩選並點開查看完整生命數字！</p>
+              <div class="chip-row" style="justify-content:center;">
+                <button type="button" class="btn btn-primary" id="btnGoMatchSaved">⚡ 前往快速配對</button>
+                <button type="button" class="btn" id="btnImpJsonEmpty">📂 匯入 JSON 備份</button>
+              </div>
             </div>
           `;
-          document.getElementById('btnGoMatch2').addEventListener('click', () => switchTab('match'));
+          document.getElementById('btnGoMatchSaved')?.addEventListener('click', () => switchTab('match'));
+          document.getElementById('btnImpJsonEmpty')?.addEventListener('click', () => document.getElementById('jsonImportInput').click());
           return;
         }
 
         const f = ui.filter;
         const q = f.q.trim().toLowerCase();
-        let list = store.candidates.map(c => {
+        const statusRank = { '錄取': 0, '已邀面試': 1, '考慮中': 2, '暫不考慮': 3 };
+
+        const list = store.candidates.map(c => {
           const h = calcHolo(c.year, c.month, c.day);
           const ev = evalPair(h, c, ui.scoreMode);
           return { c, h, ev, info: NUM_DB[h.G], age: calcAges(c.year, c.month, c.day).actual };
         }).filter(x => {
-          if (f.status === 'green' && x.ev.light !== 'green') return false;
-          if (f.status === 'yellow' && x.ev.light !== 'yellow') return false;
-          if (f.status === 'red' && x.ev.light !== 'red') return false;
-          if (STATUS_OPTS.includes(f.status) && x.c.status !== f.status) return false;
+          if (f.status !== 'all' && x.c.status !== f.status) return false;
           if (q) {
-            const blob = `${x.c.name} ${x.c.note || ''} ${fmtDual(x.c.year, x.c.month, x.c.day)} ${x.h.G}號 ${x.info.name}`.toLowerCase();
+            const blob = `${x.c.name} ${x.c.note || ''} ${x.c.status} ${fmtDual(x.c.year, x.c.month, x.c.day)} ${x.h.G}號 ${x.info.name}`.toLowerCase();
             if (!blob.includes(q)) return false;
           }
           return true;
-        });
-
-        list.sort((a, b) => {
+        }).sort((a, b) => {
           if (f.sort === 'newest') return (b.c.updatedAt || 0) - (a.c.updatedAt || 0);
-          if (f.sort === 'name') return a.c.name.localeCompare(b.c.name, 'zh-Hant');
+          if (f.sort === 'status') return (statusRank[a.c.status] ?? 9) - (statusRank[b.c.status] ?? 9);
+          if (f.sort === 'num_asc') return a.h.G - b.h.G;
           return b.ev.score - a.ev.score;
         });
-
-        const filterChips = [
-          { id: 'all', label: '全部' },
-          { id: 'green', label: '🟢推薦' },
-          { id: 'yellow', label: '🟡觀察' },
-          { id: 'red', label: '🔴留意' },
-          { id: '已邀面試', label: '已邀面試' },
-          { id: '錄取', label: '錄取' },
-          { id: '暫不考慮', label: '暫不考慮' }
-        ];
 
         body.innerHTML = `
           <div class="card" style="margin-bottom:12px;">
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-              <input type="text" id="svQ" class="input" style="flex:1;min-width:160px;" placeholder="搜尋姓名、生日、幾號人..." value="${esc(f.q)}" />
-              <select id="svSort" class="select" style="width:auto;min-width:130px;">
-                <option value="score_desc" ${f.sort === 'score_desc' ? 'selected' : ''}>分數高低</option>
-                <option value="newest" ${f.sort === 'newest' ? 'selected' : ''}>最新加入</option>
-                <option value="name" ${f.sort === 'name' ? 'selected' : ''}>姓名排序</option>
+              <input type="text" id="svQ" class="input" style="flex:1;min-width:170px;" placeholder="搜尋姓名、西元/民國生日、備註或號碼..." value="${esc(f.q)}" />
+              <select id="svSort" class="select" style="width:auto;min-width:140px;">
+                <option value="score_desc" ${f.sort === 'score_desc' ? 'selected' : ''}>分數高到低</option>
+                <option value="newest" ${f.sort === 'newest' ? 'selected' : ''}>最新儲存</option>
+                <option value="status" ${f.sort === 'status' ? 'selected' : ''}>狀態優先</option>
+                <option value="num_asc" ${f.sort === 'num_asc' ? 'selected' : ''}>號碼 1→9</option>
               </select>
             </div>
             <div class="choice-group">
-              ${filterChips.map(fc => `<button type="button" class="choice-btn ${f.status === fc.id ? 'active' : ''}" data-svf="${fc.id}">${fc.label}</button>`).join('')}
+              ${['all', ...STATUS_OPTS].map(st => `<button type="button" class="choice-btn ${f.status === st ? 'active' : ''}" data-svf="${st}">${st === 'all' ? '全部' : st}</button>`).join('')}
             </div>
           </div>
 
-          ${list.map(({ c, h, ev, info, age }) => {
+          ${list.length === 0 ? `<div class="empty-state"><p class="muted" style="margin:0;">沒有符合篩選條件的應徵者</p></div>` : list.map(({ c, h, ev, info, age }) => {
             const inCmp = store.compareIds.includes(c.id);
             return `
-              <div class="saved-card ${ev.light}">
+              <div class="saved-card clickable ${ev.light}" data-sv-card="${c.id}">
                 <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
-                  <div>
+                  <div style="min-width:0;">
                     <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                       <strong style="font-size:17px;">${esc(c.name)}</strong>
                       <span class="small muted">${age} 歲</span>
-                      <span class="tag tag-${ev.light}">${ev.lightEmoji} ${ev.score} 分</span>
+                      <span class="tag tag-${ev.light}">${ev.lightEmoji} ${ev.relLabel}</span>
                       <span class="tag">${esc(c.status)}</span>
+                      ${age < 18 ? '<span class="tag tag-red">未滿18歲</span>' : ''}
                     </div>
-                    <div class="small muted" style="margin-top:3px;">${fmtDual(c.year, c.month, c.day)}｜主 ${h.G}號 ${info.emoji}${info.name}</div>
+                    <div class="small muted" style="margin-top:3px;">${fmtDual(c.year, c.month, c.day)}</div>
                     <div class="chip-row" style="margin-top:5px;">
+                      <span class="tag">${info.emoji} 主 ${h.G} ${info.name}</span>
+                      <span class="tag">入口 ${h.A}</span>
                       ${c.exp ? `<span class="tag">${esc(c.exp)}</span>` : ''}
                       ${c.commute ? `<span class="tag">${esc(c.commute)}</span>` : ''}
                       ${c.shift ? `<span class="tag">${esc(c.shift)}</span>` : ''}
                     </div>
-                    ${c.note ? `<div class="small muted" style="margin-top:4px;">📝 ${esc(c.note)}</div>` : ''}
                   </div>
+                  <div style="text-align:right;flex-shrink:0;">
+                    <div style="font-size:24px;font-weight:900;line-height:1;">${ev.score}</div>
+                    <div class="small muted">配對分</div>
+                  </div>
+                </div>
+                <div class="small" style="margin-top:8px;">
+                  ${esc(ev.summary)}
+                  ${c.note ? `<div class="muted" style="margin-top:4px;">📝 備註：${esc(c.note)}</div>` : ''}
                 </div>
                 <div class="chip-row" style="margin-top:10px;justify-content:space-between;">
                   <div class="chip-row">
+                    <button type="button" class="btn btn-primary btn-sm" data-sv-detail="${c.id}">查看生命數字詳情 ›</button>
                     <button type="button" class="btn btn-sm ${inCmp ? 'btn-green' : ''}" data-sv-cmp="${c.id}">${inCmp ? '✓ 比較中' : '⚖️ 加比較'}</button>
                     <button type="button" class="btn btn-sm" data-sv-edit="${c.id}">✏️ 編輯</button>
                   </div>
-                  <button type="button" class="btn btn-sm btn-danger" data-sv-del="${c.id}">🗑️ 刪除</button>
+                  <button type="button" class="btn btn-danger btn-sm" data-sv-del="${c.id}">刪除</button>
                 </div>
               </div>
             `;
@@ -1746,8 +2014,24 @@
           const ni = document.getElementById('svQ');
           if (ni) { ni.focus(); ni.setSelectionRange(pos, pos); }
         });
-        document.getElementById('svSort').addEventListener('change', e => { ui.filter.sort = e.target.value; renderSavedList(); });
-        body.querySelectorAll('[data-svf]').forEach(b => b.addEventListener('click', () => { ui.filter.status = b.dataset.svf; renderSavedList(); }));
+        document.getElementById('svSort').addEventListener('change', e => {
+          ui.filter.sort = e.target.value;
+          renderSavedList();
+        });
+        body.querySelectorAll('[data-svf]').forEach(b => b.addEventListener('click', () => {
+          ui.filter.status = b.dataset.svf;
+          renderSavedList();
+        }));
+
+        body.querySelectorAll('[data-sv-card]').forEach(card => card.addEventListener('click', (e) => {
+          if (e.target.closest('button')) return;
+          const c = store.candidates.find(x => x.id === card.dataset.svCard);
+          if (c) openDetailModal(c, 'saved', 'house');
+        }));
+        body.querySelectorAll('[data-sv-detail]').forEach(b => b.addEventListener('click', () => {
+          const c = store.candidates.find(x => x.id === b.dataset.svDetail);
+          if (c) openDetailModal(c, 'saved', 'house');
+        }));
         body.querySelectorAll('[data-sv-cmp]').forEach(b => b.addEventListener('click', () => {
           const id = b.dataset.svCmp;
           if (store.compareIds.includes(id)) store.compareIds = store.compareIds.filter(x => x !== id);
@@ -1776,6 +2060,436 @@
         document.getElementById('btnExpCsv').addEventListener('click', exportCsv);
         document.getElementById('btnExpJson').addEventListener('click', exportJson);
         document.getElementById('btnImpJson').addEventListener('click', () => document.getElementById('jsonImportInput').click());
+      }
+
+      /* 新增：(C) 查詢歷史紀錄分頁 */
+      function renderHistoryList() {
+        const body = document.getElementById('cmpBody');
+        if (historyList.length === 0) {
+          body.innerHTML = `
+            <div class="empty-state">
+              <div style="font-size:38px;margin-bottom:8px;">🕘</div>
+              <h3 style="margin:0 0 6px;">還沒有任何查詢歷史紀錄</h3>
+              <p class="muted small" style="margin:0 0 14px;">在「快速配對」輸入生日並按下「立即配對（並記入紀錄）」或使用快填後，紀錄就會自動保存在這裡（最多 100 筆）。</p>
+              <button type="button" class="btn btn-primary" id="btnGoMatchHist">⚡ 去快速配對</button>
+            </div>
+          `;
+          document.getElementById('btnGoMatchHist').addEventListener('click', () => switchTab('match'));
+          return;
+        }
+
+        const hf = ui.histFilter;
+        const q = hf.q.trim().toLowerCase();
+        const isAlreadySaved = (rec) => store.candidates.some(c =>
+          c.year === rec.year && c.month === rec.month && c.day === rec.day && (c.name || '') === (rec.name || '')
+        );
+
+        const list = historyList.map(rec => {
+          const h = calcHolo(rec.year, rec.month, rec.day);
+          const ev = evalPair(h, rec, ui.scoreMode);
+          const saved = isAlreadySaved(rec);
+          return { rec, h, ev, info: NUM_DB[h.G], age: calcAges(rec.year, rec.month, rec.day).actual, saved };
+        }).filter(x => {
+          if (hf.status === 'unsaved' && x.saved) return false;
+          if (['green', 'yellow', 'red'].includes(hf.status) && x.ev.light !== hf.status) return false;
+          if (q) {
+            const blob = `${x.rec.name || ''} ${x.rec.note || ''} ${fmtDual(x.rec.year, x.rec.month, x.rec.day)} ${x.h.G}號 ${x.info.name}`.toLowerCase();
+            if (!blob.includes(q)) return false;
+          }
+          return true;
+        });
+
+        const chips = [
+          { id: 'all', label: '全部' },
+          { id: 'unsaved', label: '尚未儲存' },
+          { id: 'green', label: '🟢 綠燈' },
+          { id: 'yellow', label: '🟡 黃燈' },
+          { id: 'red', label: '🔴 紅燈' }
+        ];
+
+        body.innerHTML = `
+          <div class="card" style="margin-bottom:12px;">
+            <div class="section-title">
+              <span>🕘 查詢歷史紀錄（共 ${historyList.length} 筆）</span>
+              <button type="button" class="btn btn-danger btn-sm" id="btnClearHistAll">清空全部紀錄</button>
+            </div>
+            <div style="margin-bottom:10px;">
+              <input type="text" id="hfQ" class="input" placeholder="搜尋姓名、西元/民國生日、備註或號碼..." value="${esc(hf.q)}" />
+            </div>
+            <div class="choice-group">
+              ${chips.map(c => `<button type="button" class="choice-btn ${hf.status === c.id ? 'active' : ''}" data-hff="${c.id}">${c.label}</button>`).join('')}
+            </div>
+          </div>
+
+          ${list.length === 0 ? `<div class="empty-state"><p class="muted" style="margin:0;">沒有符合篩選條件的歷史紀錄</p></div>` : list.map(({ rec, h, ev, info, age, saved }) => `
+            <div class="hist-card ${ev.light}" data-hcard="${rec.id}">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+                <div style="min-width:0;">
+                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                    <strong style="font-size:16px;">${esc(rec.name || '未命名查詢')}</strong>
+                    <span class="small muted">${age} 歲</span>
+                    ${age < 18 ? '<span class="tag tag-red">未滿18歲</span>' : ''}
+                    ${saved ? '<span class="tag tag-green">✓ 已儲存</span>' : '<span class="tag">未儲存</span>'}
+                    ${(rec.count || 1) >= 2 ? `<span class="tag tag-primary">查過 ${rec.count} 次</span>` : ''}
+                  </div>
+                  <div class="small muted" style="margin-top:3px;">
+                    ${fmtDual(rec.year, rec.month, rec.day)}｜${formatRelTime(rec.queriedAt)}
+                  </div>
+                  <div class="chip-row" style="margin-top:5px;">
+                    <span class="tag">${info.emoji} 主 ${h.G} ${info.name}</span>
+                    <span class="tag">入口 ${h.A}</span>
+                    <span class="tag tag-${ev.light}">${ev.lightEmoji} ${ev.score} 分</span>
+                  </div>
+                </div>
+              </div>
+              <div class="chip-row" style="margin-top:10px;justify-content:space-between;">
+                <div class="chip-row">
+                  <button type="button" class="btn btn-primary btn-sm" data-h-detail="${rec.id}">詳情 ›</button>
+                  <button type="button" class="btn btn-sm" data-h-load="${rec.id}">帶入配對</button>
+                  ${!saved ? `<button type="button" class="btn btn-green btn-sm" data-h-save="${rec.id}">＋ 存到名單</button>` : ''}
+                </div>
+                <button type="button" class="btn btn-danger btn-sm" data-h-del="${rec.id}">刪除</button>
+              </div>
+            </div>
+          `).join('')}
+        `;
+
+        document.getElementById('hfQ').addEventListener('input', e => {
+          ui.histFilter.q = e.target.value;
+          const pos = e.target.selectionStart;
+          renderHistoryList();
+          const ni = document.getElementById('hfQ');
+          if (ni) { ni.focus(); ni.setSelectionRange(pos, pos); }
+        });
+        body.querySelectorAll('[data-hff]').forEach(b => b.addEventListener('click', () => {
+          ui.histFilter.status = b.dataset.hff; renderHistoryList();
+        }));
+        document.getElementById('btnClearHistAll').addEventListener('click', () => {
+          openConfirmModal('確定清空全部查詢紀錄？', `即將移除 ${historyList.length} 筆查詢歷史紀錄（不會刪除「已儲存名單」）。`, () => {
+            const backup = historyList.slice();
+            historyList = [];
+            saveHistory();
+            renderCompare();
+            showToast('已清空全部查詢紀錄', () => {
+              historyList = backup;
+              saveHistory();
+              renderCompare();
+            });
+          });
+        });
+        body.querySelectorAll('[data-hcard]').forEach(card => card.addEventListener('click', (e) => {
+          if (e.target.closest('button')) return;
+          const rec = historyList.find(x => x.id === card.dataset.hcard);
+          if (rec) openDetailModal(rec, 'history', 'house');
+        }));
+        body.querySelectorAll('[data-h-detail]').forEach(b => b.addEventListener('click', () => {
+          const rec = historyList.find(x => x.id === b.dataset.hDetail);
+          if (rec) openDetailModal(rec, 'history', 'house');
+        }));
+        body.querySelectorAll('[data-h-load]').forEach(b => b.addEventListener('click', () => {
+          const rec = historyList.find(x => x.id === b.dataset.hLoad);
+          if (!rec) return;
+          ui.form = {
+            name: rec.name || '',
+            year: rec.year, month: rec.month, day: rec.day,
+            quick: '', exp: rec.exp || '', commute: rec.commute || '', shift: rec.shift || '',
+            note: rec.note || '', status: '考慮中'
+          };
+          switchTab('match');
+          showToast('已將歷史紀錄帶入快速配對！');
+        }));
+        body.querySelectorAll('[data-h-save]').forEach(b => b.addEventListener('click', () => {
+          const rec = historyList.find(x => x.id === b.dataset.hSave);
+          if (!rec) return;
+          const created = {
+            id: 'c_' + Date.now() + '_' + Math.floor(Math.random() * 999),
+            name: rec.name || `應徵者 ${store.candidates.length + 1}`,
+            year: rec.year, month: rec.month, day: rec.day,
+            exp: rec.exp || '', commute: rec.commute || '', shift: rec.shift || '',
+            note: rec.note || '', status: '考慮中', updatedAt: Date.now()
+          };
+          store.candidates.unshift(created);
+          saveStore();
+          updateNavBadge();
+          renderCompare();
+          showToast(`已存入名單：${created.name}`);
+        }));
+        body.querySelectorAll('[data-h-del]').forEach(b => b.addEventListener('click', () => {
+          const id = b.dataset.hDel;
+          const target = historyList.find(x => x.id === id);
+          if (!target) return;
+          ui.lastHistDeleted = target;
+          historyList = historyList.filter(x => x.id !== id);
+          saveHistory();
+          renderCompare();
+          showToast('已刪除 1 筆查詢紀錄', () => {
+            if (!ui.lastHistDeleted) return;
+            historyList.unshift(ui.lastHistDeleted);
+            ui.lastHistDeleted = null;
+            saveHistory();
+            renderCompare();
+          });
+        }));
+      }
+
+      /* 頁內二次確認彈窗（取代 native confirm） */
+      function openConfirmModal(title, desc, onConfirm) {
+        const root = document.getElementById('modalRoot');
+        root.innerHTML = `
+          <div class="modal-backdrop" id="cfBg">
+            <div class="modal" style="max-width:420px;">
+              <div class="modal-head">
+                <strong>${esc(title)}</strong>
+                <button type="button" class="close-x" id="cfClose">×</button>
+              </div>
+              <div class="modal-body">
+                <p style="margin:0 0 16px;">${esc(desc)}</p>
+                <div style="display:flex;gap:8px;">
+                  <button type="button" class="btn btn-danger" style="flex:1;" id="cfOk">確定執行</button>
+                  <button type="button" class="btn" style="flex:1;" id="cfCancel">取消</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        const close = () => { root.innerHTML = ''; };
+        document.getElementById('cfClose').addEventListener('click', close);
+        document.getElementById('cfCancel').addEventListener('click', close);
+        document.getElementById('cfBg').addEventListener('click', e => { if (e.target.id === 'cfBg') close(); });
+        document.getElementById('cfOk').addEventListener('click', () => { close(); onConfirm(); });
+      }
+
+      /* 全息生命數字詳細資料 Modal（4 子分頁） */
+      function openDetailModal(person, source, tab) {
+        ui.detailModal = { person: Object.assign({}, person), source: source || 'saved', tab: tab || 'house' };
+        renderDetailModal();
+      }
+
+      function renderDetailModal() {
+        const root = document.getElementById('modalRoot');
+        const dm = ui.detailModal;
+        if (!dm) { root.innerHTML = ''; return; }
+        const p = dm.person;
+        const h = calcHolo(p.year, p.month, p.day);
+        const ev = evalPair(h, p, ui.scoreMode);
+        const cInfo = NUM_DB[h.G];
+        const aInfo = NUM_DB[h.A];
+        const ages = calcAges(p.year, p.month, p.day);
+        const masters = calcMasterNumbers(h);
+        const grid = calcNineGrid(h);
+        const cyc = calcPersonalCycles(p.month, p.day);
+
+        const savedCand = store.candidates.find(x => x.id === p.id);
+        const inCmp = savedCand && store.compareIds.includes(savedCand.id);
+        const order = [3, 6, 9, 2, 5, 8, 1, 4, 7];
+
+        let tabHtml = '';
+        if (dm.tab === 'house') {
+          tabHtml = `
+            ${renderHouseSVG(h, `${p.name || '應徵者'} ${fmtAd(h.year, h.month, h.day)}（民國${h.year - 1911}年）`)}
+            <div class="callout" style="margin-top:10px;">
+              <strong>🧮 逐步計算明細（固定以西元 ${fmtAd(h.year, h.month, h.day)}）</strong>
+              <div class="small" style="margin-top:4px;">
+                底層四碼（各 5%）：入口 A=<strong>${h.A}</strong>(${h.digits.d1}+${h.digits.d2})、月 B=<strong>${h.B}</strong>(${h.digits.m1}+${h.digits.m2})、年前 C=<strong>${h.C}</strong>(${h.digits.y1}+${h.digits.y2})、年後 D=<strong>${h.D}</strong>${h.isYear2000 ? '（2000年特殊規則 D=5）' : `(${h.digits.y3}+${h.digits.y4})`}<br/>
+                中層兩碼（各 10%）：左合 E=<strong>${h.E}</strong>(A+B)、右合 F=<strong>${h.F}</strong>(C+D)<br/>
+                主性格（佔 60%）：G=<strong>${h.G}</strong>(E+F)｜屋頂：頂<strong>${h.roofApex}</strong>（左${h.roofLeft}、右${h.roofRight}）<br/>
+                左外圍 (L3 L1 L2)：<strong>${h.L3} ${h.L1} ${h.L2}</strong>｜右外圍 (R1 R2 R3)：<strong>${h.R1} ${h.R2} ${h.R3}</strong>
+              </div>
+              ${masters.length ? `<div class="tag tag-primary" style="margin-top:6px;">✨ 含大師數提示：${masters.join(' / ')}</div>` : ''}
+            </div>
+            <div class="card" style="margin-top:12px;">
+              <div class="section-title small">🔢 3×3 九宮格（核心 7 碼：${[h.A,h.B,h.C,h.D,h.E,h.F,h.G].join(', ')}）</div>
+              <div class="nine-grid">
+                ${order.map(n => {
+                  const cnt = grid.counts[n];
+                  const cls = cnt === 0 ? 'empty' : (cnt >= 2 ? 'multi' : 'has');
+                  return `<div class="nine-cell ${cls}"><div class="n">${n}</div><div class="c">${cnt === 0 ? '缺數' : cnt + ' 圈'}</div></div>`;
+                }).join('')}
+              </div>
+              <div class="small" style="margin-top:8px;">
+                <strong>缺數：</strong>${grid.missing.length ? grid.missing.join('、') : '無缺數（超完整）'}｜
+                <strong>重複數：</strong>${grid.multi.length ? grid.multi.map(n => `${n}(${grid.counts[n]}次)`).join('、') : '無'}
+              </div>
+              <div class="small" style="margin-top:6px;">
+                <strong>已形成連線：</strong>
+                ${grid.lines.length ? `<ul style="margin:4px 0 0;padding-left:18px;">${grid.lines.map(l => `<li><strong>${l.name}</strong>：${l.desc}</li>`).join('')}</ul>` : '無三碼連線'}
+              </div>
+            </div>
+          `;
+        } else if (dm.tab === 'match') {
+          tabHtml = `
+            <div class="callout ${ev.light}" style="margin-bottom:12px;">
+              <strong>${ev.lightEmoji} 與店長黃聖晏（1988/11/20 主3簡報筆 / 入口2便利貼 / 屋頂9）配對：${ev.score} 分</strong><br/>
+              <span class="small">${esc(ev.summary)}</span>
+            </div>
+            <div class="card" style="margin-bottom:12px;">
+              <div class="section-title small">📊 評分組成明細（純數字 ${ev.pureScore} 分 / 總分 ${ev.score} 分）</div>
+              ${ev.steps.map(s => `<div class="small" style="margin-bottom:4px;">• ${esc(s)}</div>`).join('')}
+            </div>
+            <div class="card" style="margin-bottom:12px;">
+              <div class="section-title small">⚖️ 雙人三軸性格光譜對比</div>
+              ${renderDualAxis(h.G, p.name || '應徵者')}
+            </div>
+            <div class="two-col">
+              <div class="info-box"><h4>🍜 適合拉麵店崗位</h4><div class="chip-row">${cInfo.roles.map(r => `<span class="tag tag-green">${esc(r)}</span>`).join('')}</div></div>
+              <div class="info-box"><h4>🤝 店長帶人撇步</h4><p>${esc(cInfo.bossTip)}</p></div>
+            </div>
+            <div class="info-box" style="margin-top:10px;">
+              <h4>🎤 面試建議問這題</h4>
+              <p>${esc(cInfo.interviewQ)}</p>
+            </div>
+          `;
+        } else if (dm.tab === 'year') {
+          const ytCur = YEAR_THEMES[cyc.pyCur];
+          const ytNext = YEAR_THEMES[cyc.pyNext];
+          tabHtml = `
+            <div class="two-col" style="margin-bottom:12px;">
+              <div class="callout green">
+                <strong>📅 今年流年（${cyc.curY}）：流年 ${cyc.pyCur}「${ytCur.title}」</strong>
+                <div class="small" style="margin-top:4px;">
+                  • 工作：${ytCur.work}<br/>
+                  • 感情：${ytCur.love}<br/>
+                  • 金錢：${ytCur.money}<br/>
+                  • 照顧：${ytCur.care}
+                </div>
+              </div>
+              <div class="callout yellow">
+                <strong>🚀 明年流年（${cyc.curY + 1}）：流年 ${cyc.pyNext}「${ytNext.title}」</strong>
+                <div class="small" style="margin-top:4px;">
+                  • 工作：${ytNext.work}<br/>
+                  • 感情：${ytNext.love}<br/>
+                  • 金錢：${ytNext.money}<br/>
+                  • 照顧：${ytNext.care}
+                </div>
+              </div>
+            </div>
+            <div class="info-box" style="margin-bottom:12px;">
+              <h4>⏱️ 當月流月（${cyc.curM} 月）與今日流日（${cyc.curD} 日）</h4>
+              <p class="small">當月流月：<strong>${cyc.pm} 號（${YEAR_THEMES[cyc.pm].title}）</strong>｜今日流日：<strong>${cyc.pd} 號（${YEAR_THEMES[cyc.pd].title}）</strong></p>
+            </div>
+            <div class="card">
+              <div class="section-title small">🧘 情緒與察覺指南（主性格 ${cInfo.num} 號・${cInfo.name}）</div>
+              <div class="small" style="line-height:1.65;">
+                <strong>• 高能量展現：</strong>${esc(cInfo.high)}<br/>
+                <strong>• 低能量提醒：</strong>${esc(cInfo.low)}<br/>
+                <strong>• 店長溝通避雷：</strong>${esc(cInfo.bossTip)}
+              </div>
+            </div>
+          `;
+        } else {
+          tabHtml = `
+            <div class="card" style="margin-bottom:12px;">
+              <h3 style="margin:0 0 6px;">${cInfo.emoji} 主性格 ${cInfo.num} 號・${cInfo.name}（${cInfo.keyword}）</h3>
+              <div class="muted small" style="margin-bottom:8px;">「${cInfo.quote}」</div>
+              <div class="two-col">
+                <div class="info-box"><h4>🌟 高能量狀態</h4><p>${esc(cInfo.high)}</p></div>
+                <div class="info-box"><h4>⚠️ 低能量提醒</h4><p>${esc(cInfo.low)}</p></div>
+              </div>
+              <div class="chip-row" style="margin-top:10px;">
+                <span class="tag tag-green">工作最互補：${cInfo.comp.join(' / ')} 號</span>
+                <span class="tag tag-yellow">相處最合拍：${cInfo.harm.join(' / ')} 號</span>
+              </div>
+            </div>
+            <div class="info-box">
+              <h4>🚪 入口碼 ${aInfo.num} 號・${aInfo.name}（第一印象與溝通入口）</h4>
+              <p class="small">${aInfo.emoji} 關鍵字：${aInfo.keyword}。「${aInfo.quote}」</p>
+            </div>
+          `;
+        }
+
+        root.innerHTML = `
+          <div class="modal-backdrop" id="dmBg">
+            <div class="modal modal-lg" role="dialog" aria-modal="true">
+              <div class="modal-head">
+                <div style="min-width:0;">
+                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                    <strong style="font-size:17px;">${esc(p.name || '未命名查詢')}</strong>
+                    <span class="tag tag-${ev.light}">${ev.lightEmoji} ${ev.score} 分</span>
+                    ${savedCand ? `<span class="tag tag-green">${esc(savedCand.status)}</span>` : '<span class="tag">未儲存</span>'}
+                  </div>
+                  <div class="small muted">${fmtDual(p.year, p.month, p.day)}｜實歲 ${ages.actual}・虛歲 ${ages.nominal} 歲</div>
+                </div>
+                <button type="button" class="close-x" id="dmClose" aria-label="關閉">×</button>
+              </div>
+              <div class="modal-tabs">
+                <button type="button" class="modal-tab-btn ${dm.tab === 'house' ? 'active' : ''}" data-dmt="house">房子圖</button>
+                <button type="button" class="modal-tab-btn ${dm.tab === 'match' ? 'active' : ''}" data-dmt="match">店長配對</button>
+                <button type="button" class="modal-tab-btn ${dm.tab === 'year' ? 'active' : ''}" data-dmt="year">流年情緒</button>
+                <button type="button" class="modal-tab-btn ${dm.tab === 'main' ? 'active' : ''}" data-dmt="main">主性格全解</button>
+              </div>
+              <div class="modal-body">
+                <div class="chip-row" style="margin-bottom:12px;">
+                  <button type="button" class="btn btn-sm" id="dmCopy">📋 複製文字卡</button>
+                  <button type="button" class="btn btn-sm" id="dmLoadMatch">⚡ 帶入快速配對</button>
+                  ${savedCand
+                    ? `<button type="button" class="btn btn-sm" id="dmEdit">✏️ 編輯</button>
+                       <button type="button" class="btn btn-sm ${inCmp ? 'btn-green' : ''}" id="dmCmp">${inCmp ? '✓ 比較中' : '⚖️ 加比較'}</button>`
+                    : `<button type="button" class="btn btn-primary btn-sm" id="dmSaveNew">＋ 存到名單</button>`}
+                </div>
+                ${tabHtml}
+              </div>
+            </div>
+          </div>
+        `;
+
+        const close = () => { ui.detailModal = null; root.innerHTML = ''; };
+        document.getElementById('dmClose').addEventListener('click', close);
+        document.getElementById('dmBg').addEventListener('click', e => { if (e.target.id === 'dmBg') close(); });
+        root.querySelectorAll('[data-dmt]').forEach(b => b.addEventListener('click', () => {
+          ui.detailModal.tab = b.dataset.dmt;
+          renderDetailModal();
+        }));
+        document.getElementById('dmCopy').addEventListener('click', () => {
+          const text = `【豚將岡山店・生命數字配對卡】\n姓名：${p.name || '未命名查詢'}\n生日：${fmtDual(p.year, p.month, p.day)}（實歲${ages.actual}歲）\n主性格：${h.G}號 ${cInfo.name}｜入口碼：${h.A}號 ${aInfo.name}\n配對分數：${ev.score}分（${ev.lightText}）\n適合崗位：${cInfo.roles.join('、')}\n建議：${ev.summary}`;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => showToast('已複製文字卡，可貼到 LINE！'));
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+            showToast('已複製文字卡，可貼到 LINE！');
+          }
+        });
+        document.getElementById('dmLoadMatch').addEventListener('click', () => {
+          ui.form = {
+            name: p.name || '', year: p.year, month: p.month, day: p.day,
+            quick: '', exp: p.exp || '', commute: p.commute || '', shift: p.shift || '',
+            note: p.note || '', status: p.status || '考慮中'
+          };
+          close();
+          switchTab('match');
+          showToast('已帶入快速配對！');
+        });
+        document.getElementById('dmEdit')?.addEventListener('click', () => {
+          const id = savedCand.id;
+          close();
+          openEditModal(id);
+        });
+        document.getElementById('dmCmp')?.addEventListener('click', () => {
+          if (inCmp) store.compareIds = store.compareIds.filter(x => x !== savedCand.id);
+          else {
+            if (store.compareIds.length >= 4) { showToast('最多只能同時比較 4 位喔！'); return; }
+            store.compareIds.push(savedCand.id);
+          }
+          saveStore();
+          renderDetailModal();
+          if (ui.activeTab === 'compare') renderCompare();
+        });
+        document.getElementById('dmSaveNew')?.addEventListener('click', () => {
+          const created = {
+            id: 'c_' + Date.now() + '_' + Math.floor(Math.random() * 999),
+            name: p.name || `應徵者 ${store.candidates.length + 1}`,
+            year: p.year, month: p.month, day: p.day,
+            exp: p.exp || '', commute: p.commute || '', shift: p.shift || '',
+            note: p.note || '', status: '考慮中', updatedAt: Date.now()
+          };
+          store.candidates.unshift(created);
+          saveStore();
+          updateNavBadge();
+          ui.detailModal.person = Object.assign({}, created);
+          renderDetailModal();
+          if (ui.activeTab === 'compare') renderCompare();
+          showToast(`已存入名單：${created.name}`);
+        });
       }
 
       /* 編輯應徵者彈窗（同樣支援西元／民國無縫切換） */
@@ -1946,11 +2660,12 @@
       }
 
       function exportJson() {
+        const payload = { candidates: store.candidates, compareIds: store.compareIds, history: historyList };
         const a = document.createElement('a');
-        a.href = URL.createObjectURL(new Blob([JSON.stringify(store, null, 2)], { type: 'application/json;charset=utf-8' }));
+        a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' }));
         a.download = `tonjyo_backup_${new Date().toISOString().slice(0, 10)}.json`;
         a.click();
-        showToast('已匯出 JSON 備份');
+        showToast('已匯出 JSON 備份（含名單與查詢紀錄）');
       }
 
       function openDownloadModal() {
@@ -2001,9 +2716,18 @@
         r.onload = () => {
           try {
             const p = JSON.parse(r.result);
-            if (!p || !Array.isArray(p.candidates)) throw new Error('bad');
-            store.candidates = p.candidates;
-            if (Array.isArray(p.compareIds)) store.compareIds = p.compareIds.slice(0, 4);
+            if (Array.isArray(p)) {
+              store.candidates = p;
+            } else if (p && Array.isArray(p.candidates)) {
+              store.candidates = p.candidates;
+              if (Array.isArray(p.compareIds)) store.compareIds = p.compareIds.slice(0, 4);
+              if (Array.isArray(p.history)) {
+                historyList = p.history.slice(0, MAX_HISTORY);
+                saveHistory();
+              }
+            } else {
+              throw new Error('bad');
+            }
             saveStore(); renderActive();
             showToast('成功匯入 JSON 備份！');
           } catch (err) {
@@ -2012,6 +2736,13 @@
         };
         r.readAsText(file);
         e.target.value = '';
+      });
+
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && ui.detailModal) {
+          ui.detailModal = null;
+          document.getElementById('modalRoot').innerHTML = '';
+        }
       });
 
       renderActive();
